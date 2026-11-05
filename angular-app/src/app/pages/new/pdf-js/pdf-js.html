@@ -1,0 +1,53 @@
+<section aria-labelledby="pdf-title">
+  <h1 id="pdf-title">PDF.js demo</h1>
+  <p>
+    Preview the two-page sample or open a PDF from your device. Files stay in
+    your browser.
+  </p>
+  <div class="toolbar">
+    <button type="button" (click)="loadSample()" [disabled]="busy()">
+      Load sample PDF
+    </button>
+    <label for="pdf-file">Open a PDF</label>
+    <input
+      id="pdf-file"
+      type="file"
+      accept="application/pdf,.pdf"
+      (change)="openFile($event)"
+      [disabled]="busy()"
+    />
+  </div>
+  <p>{{ fileName() }}</p>
+  <nav class="toolbar" aria-label="PDF pages">
+    <button
+      type="button"
+      (click)="changePage(-1)"
+      [disabled]="busy() || pageNumber() <= 1"
+    >
+      Previous
+    </button>
+    <span role="status">Page {{ pageNumber() }} of {{ pageCount() }}</span>
+    <button
+      type="button"
+      (click)="changePage(1)"
+      [disabled]="busy() || pageNumber() >= pageCount()"
+    >
+      Next
+    </button>
+  </nav>
+  @if (busy()) {
+  <p role="status">Loading PDF...</p>
+  } @if (error()) {
+  <p role="alert">{{ error() }}</p>
+  }
+  <div class="preview" [attr.aria-busy]="busy()">
+    <canvas
+      #pdfCanvas
+      [hidden]="pageNumber() === 0"
+      role="img"
+      [attr.aria-label]="fileName() + ', page ' + pageNumber()"
+    >
+      PDF preview. This demo renders pages as images.
+    </canvas>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  padding: 2rem;
+}
+section {
+  max-width: 70rem;
+  margin: auto;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+.preview {
+  overflow: auto;
+  padding: 1rem;
+  background: #e5e7eb;
+  border-radius: 0.5rem;
+}
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  background: white;
+  box-shadow: 0 2px 8px #0003;
+}
+canvas[hidden] {
+  display: none;
+}
+[role='alert'] {
+  color: #b42318;
+}

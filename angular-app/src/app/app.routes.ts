@@ -4,6 +4,12 @@ import { TemplatesContainerBtn } from './pages/templates-container-btn/templates
 
 export const appRoutes: Route[] = [
   {
+    path: 'new/pdf-js',
+    title: 'PDF.js demo',
+    loadComponent: () =>
+      import('./pages/new/pdf-js/pdf-js').then((m) => m.PdfJs),
+  },
+  {
     path: 'issue/dropdown',
     title: 'DS01-3902 | BmbDropdown',
     loadComponent: () =>
