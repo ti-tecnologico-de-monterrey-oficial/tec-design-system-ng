@@ -1,0 +1,188 @@
+app-pdf-js {
+  .pdf-toolbar {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    gap: var(--bmb-gap-m);
+  }
+  .pdf-toolbar-main,
+  .pdf-toolbar-navigation,
+  .pdf-toolbar-actions,
+  .pdf-toolbar-icons,
+  .pdf-toolbar-search,
+  .pdf-toolbar-search-options,
+  .pdf-toolbar-annotations,
+  .pdf-toolbar-edit-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--bmb-gap-s);
+  }
+  .pdf-toolbar-main {
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--bmb-gap-m);
+  }
+  .pdf-toolbar-navigation {
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--bmb-gap-m);
+  }
+  .pdf-toolbar-field {
+    min-width: 0;
+    width: 9rem;
+    flex: 0 1 9rem;
+  }
+  .pdf-toolbar-actions,
+  .pdf-toolbar-edit-actions {
+    flex-wrap: wrap;
+    min-height: 3rem;
+  }
+  .pdf-toolbar-icons {
+    flex-wrap: nowrap;
+    min-height: 3rem;
+  }
+  .pdf-toolbar-actions > .pdf-toolbar-icons + .pdf-toolbar-icons,
+  .pdf-toolbar-edit-actions > .pdf-toolbar-icons + .pdf-toolbar-icons {
+    border-inline-start: 1px solid var(--general-contrasts-container-outline);
+    padding-inline-start: var(--bmb-padding-s);
+  }
+  .pdf-toolbar .bmb_paginator {
+    position: static;
+    margin: 0;
+  }
+  .pdf-toolbar .bmb_paginator-btn {
+    width: 2rem;
+  }
+  .pdf-toolbar .bmb_paginator-text {
+    margin-inline-end: var(--bmb-margin-s);
+  }
+  .pdf-toolbar-row {
+    margin: 0;
+    min-width: 0;
+    padding-block-start: var(--bmb-padding-m);
+    border-block-start: 1px solid var(--general-contrasts-container-outline);
+  }
+  .pdf-toolbar-search {
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+  .pdf-toolbar-search-input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    max-width: 24rem;
+  }
+  .pdf-toolbar-search-options {
+    flex-wrap: wrap;
+    min-height: 3rem;
+    margin-inline-start: auto;
+    gap: var(--bmb-gap-m);
+  }
+  .pdf-toolbar-match-count {
+    min-height: 3rem;
+    display: flex;
+    align-items: center;
+  }
+  .pdf-toolbar-match-count:empty {
+    display: none;
+  }
+  .pdf-toolbar-heading {
+    margin: 0 0 var(--bmb-margin-s);
+  }
+  .pdf-toolbar-document {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bmb-gap-m);
+  }
+  .pdf-toolbar-document .pdf-toolbar-field {
+    width: 100%;
+  }
+  .pdf-toolbar-annotations {
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--bmb-gap-m);
+  }
+  .pdf-toolbar-annotations > .pdf-toolbar-field {
+    flex: 1 1 10rem;
+    max-width: 16rem;
+    width: auto;
+  }
+  .pdf-toolbar-edit-actions {
+    margin-inline-start: auto;
+  }
+  @media (max-width: 48rem) {
+    .pdf-toolbar-main {
+      justify-content: center;
+    }
+    .pdf-toolbar-navigation,
+    .pdf-toolbar-actions {
+      justify-content: center;
+      width: 100%;
+    }
+    .pdf-toolbar-search-options {
+      margin-inline-start: 0;
+    }
+    .pdf-toolbar-document {
+      grid-template-columns: 1fr;
+    }
+    .pdf-toolbar-search-input {
+      max-width: none;
+      flex-basis: 100%;
+    }
+  }
+  .pdf-bamboo-panel {
+    width: 100%;
+    max-height: 26rem;
+    overflow: auto;
+  }
+  .pdf-bamboo-viewport {
+    position: relative;
+    width: 100%;
+  }
+  .pdf-bamboo-viewport:fullscreen {
+    background: var(--containers-main);
+  }
+  .pdf-bamboo-enhanced {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    min-height: 0;
+  }
+  .pdf-bamboo-preparing {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .pdf-bamboo-viewport:fullscreen .pdf-bamboo-enhanced {
+    height: 100vh !important;
+  }
+  .pdf-bamboo-scroll {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    background: var(--containers-main);
+  }
+  .pdf-bamboo-hand {
+    cursor: grab;
+    user-select: none;
+  }
+  .pdf-bamboo-scroll {
+    background: var(--pdf-preview-background);
+  }
+  .pdfViewer {
+    padding: var(--pdf-preview-padding);
+  }
+  .pdfViewer .page {
+    margin-inline: auto;
+    box-shadow: var(--pdf-preview-shadow);
+    border-radius: var(--pdf-preview-radius);
+    border: var(--pdf-preview-border);
+  }
+  .pdf-bamboo-hand:active {
+    cursor: grabbing;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}

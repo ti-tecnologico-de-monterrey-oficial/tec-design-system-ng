@@ -48,9 +48,15 @@
             "glob": "wasm/**/*",
             "input": "node_modules/pdfjs-dist",
             "output": "assets/pdfjs"
+          },
+          {
+            "glob": "**/*",
+            "input": "node_modules/pdfjs-dist/web/images",
+            "output": "assets/pdfjs/images"
           }
         ],
         "styles": [
+          "node_modules/pdfjs-dist/web/pdf_viewer.css",
           "shared/assets/styles/mainTEC.scss",
           "angular-app/src/styles.scss"
         ]
@@ -123,9 +129,15 @@
             "glob": "wasm/**/*",
             "input": "node_modules/pdfjs-dist",
             "output": "assets/pdfjs"
+          },
+          {
+            "glob": "**/*",
+            "input": "node_modules/pdfjs-dist/web/images",
+            "output": "assets/pdfjs/images"
           }
         ],
         "styles": [
+          "node_modules/pdfjs-dist/web/pdf_viewer.css",
           "angular-app/src/styles.scss",
           "shared/assets/styles/mainSB.scss",
           "shared/assets/styles/tokens/theme.scss"

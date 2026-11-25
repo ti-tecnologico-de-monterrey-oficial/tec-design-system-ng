@@ -10,6 +10,14 @@ export const appRoutes: Route[] = [
       import('./pages/new/pdf-js/pdf-js').then((m) => m.PdfJs),
   },
   {
+    path: 'directives/full-text',
+    title: 'DS01-3901 | FullTextDirective',
+    loadComponent: () =>
+      import('./pages/directives/full-text-directive/full-text-directive').then(
+        ({ FullTextDirective }) => FullTextDirective,
+      ),
+  },
+  {
     path: 'issue/dropdown',
     title: 'DS01-3902 | BmbDropdown',
     loadComponent: () =>
