@@ -1,21 +1,21 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { BmbBadgeComponent } from '../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
+import { BmbBadgeComponent } from '../../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
 import {
   BmbCardComponent,
   BmbCardContentComponent,
   BmbCardHeaderComponent,
-} from '../../../ui-angular/src/lib/components/bmb-card/bmb-card.component';
-import { BmbDividerComponent } from '../../../ui-angular/src/lib/components/bmb-divider/bmb-divider.component';
-import { BmbSimpleTextComponent } from '../../../ui-angular/src/lib/components/bmb-simple-text/bmb-simple-text.component';
-import { BmbTextLinkComponent } from '../../../ui-angular/src/lib/components/bmb-text-link/bmb-text-link.component';
-import { BmbTitleComponent } from '../../../ui-angular/src/lib/components/bmb-title/bmb-title.component';
-import { BmbLayoutDirective } from '../../../ui-angular/src/lib/directives/bmb-layout/bmb-layout.directive';
-import { BmbLayoutItemDirective } from '../../../ui-angular/src/lib/directives/bmb-layout/bmb-layout-item.directive';
-import { BmbVerticalLayoutDirective } from '../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout.directive';
-import { BmbVerticalLayoutItemDirective } from '../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout-item.directive';
+} from '../../../../ui-angular/src/lib/components/bmb-card/bmb-card.component';
+import { BmbDividerComponent } from '../../../../ui-angular/src/lib/components/bmb-divider/bmb-divider.component';
+import { BmbSimpleTextComponent } from '../../../../ui-angular/src/lib/components/bmb-simple-text/bmb-simple-text.component';
+import { BmbTextLinkComponent } from '../../../../ui-angular/src/lib/components/bmb-text-link/bmb-text-link.component';
+import { BmbTitleComponent } from '../../../../ui-angular/src/lib/components/bmb-title/bmb-title.component';
+import { BmbLayoutDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-layout.directive';
+import { BmbLayoutItemDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-layout-item.directive';
+import { BmbVerticalLayoutDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout.directive';
+import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout-item.directive';
 
 @Component({
-  selector: 'bamboo-inicio',
+  selector: 'bamboo-home',
   standalone: true,
   imports: [
     BmbBadgeComponent,
@@ -113,7 +113,7 @@ import { BmbVerticalLayoutItemDirective } from '../../../ui-angular/src/lib/dire
     </div>
   `,
 })
-export class InicioComponent {
+export class HomeComponent {
   // bmb-text-link trata las rutas relativas con routerLink, que no existe en Astro.
   // Una URL absoluta genera un <a href> normal.
   enlaceAbsoluto(ruta: string): string {

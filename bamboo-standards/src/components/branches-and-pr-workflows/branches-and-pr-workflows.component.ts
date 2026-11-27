@@ -1,24 +1,24 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { BmbAccordionSimpleTextComponent } from '../../../ui-angular/src/lib/components/bmb-accordion/bmb-accordion-simple-text/bmb-accordion-simple-text.component';
-import { BmbBadgeComponent } from '../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
+import { BmbAccordionSimpleTextComponent } from '../../../../ui-angular/src/lib/components/bmb-accordion/bmb-accordion-simple-text/bmb-accordion-simple-text.component';
+import { BmbBadgeComponent } from '../../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
 import {
   BmbCardComponent,
   BmbCardContentComponent,
   BmbCardFooterComponent,
   BmbCardHeaderComponent,
-} from '../../../ui-angular/src/lib/components/bmb-card/bmb-card.component';
-import { BmbLayoutDirective } from '../../../ui-angular/src/lib/directives/bmb-layout/bmb-layout.directive';
-import { BmbLayoutItemDirective } from '../../../ui-angular/src/lib/directives/bmb-layout/bmb-layout-item.directive';
-import { BmbVerticalLayoutDirective } from '../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout.directive';
-import { BmbVerticalLayoutItemDirective } from '../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout-item.directive';
-import { BmbDividerComponent } from '../../../ui-angular/src/lib/components/bmb-divider/bmb-divider.component';
-import { BmbSimpleTextComponent } from '../../../ui-angular/src/lib/components/bmb-simple-text/bmb-simple-text.component';
-import { BmbTagComponent } from '../../../ui-angular/src/lib/components/bmb-tags/bmb-tags.component';
-import { BmbTextLinkComponent } from '../../../ui-angular/src/lib/components/bmb-text-link/bmb-text-link.component';
-import { BmbTitleComponent } from '../../../ui-angular/src/lib/components/bmb-title/bmb-title.component';
+} from '../../../../ui-angular/src/lib/components/bmb-card/bmb-card.component';
+import { BmbLayoutDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-layout.directive';
+import { BmbLayoutItemDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-layout-item.directive';
+import { BmbVerticalLayoutDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout.directive';
+import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout-item.directive';
+import { BmbDividerComponent } from '../../../../ui-angular/src/lib/components/bmb-divider/bmb-divider.component';
+import { BmbSimpleTextComponent } from '../../../../ui-angular/src/lib/components/bmb-simple-text/bmb-simple-text.component';
+import { BmbTagComponent } from '../../../../ui-angular/src/lib/components/bmb-tags/bmb-tags.component';
+import { BmbTextLinkComponent } from '../../../../ui-angular/src/lib/components/bmb-text-link/bmb-text-link.component';
+import { BmbTitleComponent } from '../../../../ui-angular/src/lib/components/bmb-title/bmb-title.component';
 
 @Component({
-  selector: 'bamboo-flujo-ramas',
+  selector: 'bamboo-branches-and-pr-workflows',
   standalone: true,
   imports: [
     BmbAccordionSimpleTextComponent,
@@ -126,7 +126,7 @@ import { BmbTitleComponent } from '../../../ui-angular/src/lib/components/bmb-ti
     </div>
   `,
 })
-export class FlujoRamasComponent {
+export class BranchesAndPrWorkflowsComponent {
   readonly pasos = [
     {
       numero: 1,

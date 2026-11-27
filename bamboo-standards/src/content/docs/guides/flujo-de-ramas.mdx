@@ -4,7 +4,7 @@ description: Pasos para integrar un ticket a develop pasando por feature-prod y 
 ---
 
 import { Image } from 'astro:assets';
-import { FlujoRamasComponent } from '../../../components/flujo-ramas.component';
+import { BranchesAndPrWorkflowsComponent } from '../../../components/branches-and-pr-workflows/branches-and-pr-workflows.component';
 import diagrama from '../../../assets/flujo-de-ramas.svg';
 import '../../../../../shared/assets/styles/mainTEC.scss';
 
@@ -15,4 +15,4 @@ Cada ticket sigue este flujo: la rama sale de `develop`, pasa primero por `featu
   alt="Diagrama del flujo: la rama DS-XXXX sale de develop, un primer PR la integra a feature-prod para pruebas y QA, y un segundo PR la integra a develop para el despliegue."
 />
 
-<FlujoRamasComponent client:only="angular" />
+<BranchesAndPrWorkflowsComponent client:only="angular" />

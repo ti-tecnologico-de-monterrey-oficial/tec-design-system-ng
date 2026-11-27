@@ -8,3 +8,11 @@ globalThis.fetch = jest.fn().mockResolvedValue({
   status: 200,
   text: () => Promise.resolve('<svg></svg>'),
 }) as unknown as typeof fetch;
+
+// El acordeón observa su contenido con ResizeObserver, que jsdom no incluye.
+class ResizeObserverMock {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+}
+globalThis.ResizeObserver = ResizeObserverMock;
