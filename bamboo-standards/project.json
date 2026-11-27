@@ -29,6 +29,14 @@
       "cache": true,
       "dependsOn": ["^build"]
     },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "bamboo-standards/jest.config.cts",
+        "tsConfig": "bamboo-standards/tsconfig.spec.json"
+      }
+    },
     "preview": {
       "executor": "@geekvetica/nx-astro:preview",
       "options": {},
