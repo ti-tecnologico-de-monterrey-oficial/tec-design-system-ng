@@ -48,7 +48,7 @@ describe('HomeComponent', () => {
 
     it('should link to the branch flow guide', () => {
       expect(component.destacadas.map((t) => t.enlace)).toContain(
-        '/guides/flujo-de-ramas/',
+        '/guides/branches-and-pr-workflows/',
       );
     });
 

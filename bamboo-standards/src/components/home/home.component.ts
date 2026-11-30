@@ -128,7 +128,7 @@ export class HomeComponent {
       descripcion:
         'Cómo llevar un ticket desde la rama de trabajo hasta develop pasando por feature-prod y QA.',
       enlaceTexto: 'Ver flujo',
-      enlace: '/guides/flujo-de-ramas/',
+      enlace: '/guides/branches-and-pr-workflows/',
     },
     {
       etiqueta: 'Guía',

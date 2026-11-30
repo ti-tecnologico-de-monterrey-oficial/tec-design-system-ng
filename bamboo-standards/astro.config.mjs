@@ -45,7 +45,7 @@ export default defineConfig({
           items: [
             // Each item here is one entry in the navigation menu.
             { label: 'Example Guide', slug: 'guides/example' },
-            { label: 'Flujo de ramas y PR', slug: 'guides/flujo-de-ramas' },
+            { label: 'Flujo de ramas y PR', slug: 'guides/branches-and-pr-workflows' },
           ],
         },
         {
