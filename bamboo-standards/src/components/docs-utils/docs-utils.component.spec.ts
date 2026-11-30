@@ -28,6 +28,38 @@ describe('DocsUtilsComponent', () => {
   });
 
   describe('datos', () => {
+    it('should render all 16 requested topics in order with anchor links', () => {
+      const expectedIds = [
+        'imports',
+        'types-and-interfaces',
+        'general-constants',
+        'page-structure',
+        'attribute-formatting-utilities',
+        'name-and-link-utilities',
+        'events',
+        'alerts-and-callout-blocks',
+        'dom-architecture-sections',
+        'code-examples-typescript--html--reactive-forms',
+        'general-component-descriptions',
+        'typography-and-design-tokens-foundations',
+        'angular-providers',
+        'description-generators-for-component-variants',
+        'color-list',
+        'documentation-checklist-internal-comment',
+      ];
+
+      expect(component.gruposOrdenados.map((group) => group.id)).toEqual(
+        expectedIds,
+      );
+      expect(
+        Array.from(host.querySelectorAll('ol a')).map((link) =>
+          link.getAttribute('href'),
+        ),
+      ).toEqual(expectedIds.map((id) => `#${id}`));
+      expect(host.textContent).toContain('1. Imports');
+      expect(host.textContent).toContain('16. Checklist de documentación');
+    });
+
     it('should define unique group ids', () => {
       const ids = component.grupos.map((g) => g.id);
       expect(new Set(ids).size).toBe(ids.length);
@@ -83,7 +115,7 @@ describe('DocsUtilsComponent', () => {
 
       const texto = host.textContent ?? '';
       expect(texto).toContain('Documentation utilities');
-      expect(texto).toContain('Constants');
+      expect(texto).toContain('General constants');
       expect(texto).toContain(
         'Each helper returns a Markdown string used in parameters.docs.description.component',
       );
@@ -99,7 +131,7 @@ describe('DocsUtilsComponent', () => {
     it('should render one card per group with its anchor id', () => {
       const cards = Array.from(host.querySelectorAll('bmb-card'));
       expect(cards.map((c) => c.getAttribute('id'))).toEqual(
-        component.grupos.map((g) => g.id),
+        component.gruposOrdenados.map((g) => g.id),
       );
     });
 
