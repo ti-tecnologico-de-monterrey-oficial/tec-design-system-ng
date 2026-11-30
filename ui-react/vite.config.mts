@@ -4,16 +4,30 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
 import * as path from 'path';
-import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
-import { nxCopyAssetsPlugin } from '@nx/vite/plugins/nx-copy-assets.plugin';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
   cacheDir: '../node_modules/.vite/ui-react',
+  resolve: {
+    tsconfigPaths: true,
+  },
   plugins: [
     react(),
-    nxViteTsPaths(),
-    nxCopyAssetsPlugin(['*.md']),
+    {
+      name: 'copy-root-markdown',
+      closeBundle() {
+        const outDir = path.resolve(import.meta.dirname, '../dist/ui-react');
+        fs.mkdirSync(outDir, { recursive: true });
+        for (const file of fs.readdirSync(import.meta.dirname)) {
+          if (file.endsWith('.md')) {
+            fs.copyFileSync(
+              path.join(import.meta.dirname, file),
+              path.join(outDir, file),
+            );
+          }
+        }
+      },
+    },
     {
       name: 'copy-shared-assets',
       closeBundle() {
@@ -37,10 +51,6 @@ export default defineConfig(() => ({
       pathsToAliases: false,
     }),
   ],
-  // Uncomment this if you are using workers.
-  // worker: {
-  //   plugins: () => [ nxViteTsPaths() ],
-  // },
   // Configuration for building your library.
   // See: https://vite.dev/guide/build.html#library-mode
   build: {
