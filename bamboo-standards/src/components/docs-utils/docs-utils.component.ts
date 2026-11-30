@@ -67,7 +67,7 @@ export interface IDocsUtilsGroup {
               bmbLayoutItem
               [colSm]="4"
               [colLg]="6"
-              type="outline"
+              type="normal"
               margin="none"
               borderRadius="m"
               [attr.id]="grupo.id"
@@ -170,6 +170,13 @@ export class DocsUtilsComponent {
           descripcion:
             'Unión de todas las listas de colores de la marca (base, MiTec, creative, semantic y alert).',
         },
+        {
+          nombre:
+            'SPACING_DESCRIPTION / TYPOGRAPHY_DESCRIPTION / FONT_FAMILY_DESCRIPTION / FULLSCREEN_DESC',
+          firma: 'string',
+          descripcion:
+            'Textos reutilizables para explicar espaciado, tipografía y la vista de pantalla completa.',
+        },
       ],
     },
     {
@@ -240,6 +247,12 @@ export class DocsUtilsComponent {
           descripcion:
             'Crea un enlace Markdown a la documentación de otra historia. Permite alias, ancla (urlId) y prefijo /?path=.',
         },
+        {
+          nombre: 'getAccordionDetail',
+          firma: '(title, content) => string',
+          descripcion:
+            'Envuelve contenido en el acordeón HTML de documentación usando details y summary.',
+        },
       ],
     },
     {
@@ -301,6 +314,12 @@ export class DocsUtilsComponent {
             'Sección Description con el contenido, el enlace a la documentación general y, opcionalmente, el aviso de obsoleto.',
         },
         {
+          nombre: 'getGeneralDocDescription',
+          firma: '(generalDocLink, generalDescription?) => string',
+          descripcion:
+            'Construye una referencia Markdown a documentación general con texto personalizable.',
+        },
+        {
           nombre: 'getGeneralComponentDescription',
           firma:
             '({ name, type, additional, alternativeDescription }) => string',
@@ -324,6 +343,24 @@ export class DocsUtilsComponent {
             '(componentName, additionalDescription, generalDocLink) => string',
           descripcion:
             'Descripción estándar de los campos de formulario: validaciones, mensajes de error y tooltips.',
+        },
+        {
+          nombre: 'getLandingGeneralDesc / getStandaloneGeneralDesc',
+          firma: '(name: string) => string',
+          descripcion:
+            'Descripciones para las plantillas de Landing y sitios Stand alone con sus enlaces de referencia.',
+        },
+        {
+          nombre: 'getAuxiliaryDescription',
+          firma: '(principal, auxiliary) => string',
+          descripcion:
+            'Explica cómo un elemento auxiliar complementa al componente principal.',
+        },
+        {
+          nombre: 'getGridGeneratorLink',
+          firma: '() => string',
+          descripcion:
+            'Genera la sección con el enlace a la herramienta de generación de grids.',
         },
         {
           nombre:
@@ -366,6 +403,13 @@ export class DocsUtilsComponent {
             'getFormExampleBlock / getReactiveFormTitle / getHTMLFormExampleTextBlock',
           firma: '(...) => string',
           descripcion: 'Ejemplos de formulario reactivo (TypeScript y HTML).',
+        },
+        {
+          nombre:
+            'getTypographyDetail / getVariableAndClassesSizes / getVariableDetail / getSandboxConsiderationsDocumentation',
+          firma: '(...) => string',
+          descripcion:
+            'Documentación de tipografía y variables CSS, incluyendo tamaños, clases y consideraciones del sandbox.',
         },
         {
           nombre:

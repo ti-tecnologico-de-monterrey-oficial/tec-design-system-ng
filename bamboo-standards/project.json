@@ -15,8 +15,11 @@
       "cache": false
     },
     "build": {
-      "executor": "@geekvetica/nx-astro:build",
-      "options": {},
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro build",
+        "cwd": "{projectRoot}"
+      },
       "inputs": [
         "default",
         "^default",
@@ -29,23 +32,21 @@
       "cache": true,
       "dependsOn": ["^build"]
     },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "bamboo-standards/jest.config.cts",
-        "tsConfig": "bamboo-standards/tsconfig.spec.json"
-      }
-    },
     "preview": {
-      "executor": "@geekvetica/nx-astro:preview",
-      "options": {},
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro preview",
+        "cwd": "{projectRoot}"
+      },
       "cache": false,
       "dependsOn": ["build"]
     },
     "check": {
-      "executor": "@geekvetica/nx-astro:check",
-      "options": {},
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro check",
+        "cwd": "{projectRoot}"
+      },
       "inputs": [
         "default",
         "^default",
@@ -57,8 +58,11 @@
       "dependsOn": ["sync"]
     },
     "sync": {
-      "executor": "@geekvetica/nx-astro:sync",
-      "options": {},
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro sync",
+        "cwd": "{projectRoot}"
+      },
       "inputs": [
         "{projectRoot}/src/content/**/*",
         {
