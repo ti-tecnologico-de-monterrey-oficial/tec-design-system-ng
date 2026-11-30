@@ -3,16 +3,12 @@ title: Flujo de ramas y Pull Requests
 description: Pasos para integrar un ticket a develop pasando por feature-prod y QA.
 ---
 
-import { Image } from 'astro:assets';
 import { BranchesAndPrWorkflowsComponent } from '../../../components/branches-and-pr-workflows/branches-and-pr-workflows.component';
-import diagrama from '../../../assets/flujo-de-ramas.svg';
+import workflowDiagram from '../../../assets/branch-workflow-es.svg';
 import '../../../../../shared/assets/styles/mainTEC.scss';
 
-Cada ticket sigue este flujo: la rama sale de `develop`, pasa primero por `feature-prod` (pruebas y QA) y regresa a `develop` para el despliegue.
-
-<Image
-  src={diagrama}
-  alt="Diagrama del flujo: la rama DS-XXXX sale de develop, un primer PR la integra a feature-prod para pruebas y QA, y un segundo PR la integra a develop para el despliegue."
+<BranchesAndPrWorkflowsComponent
+  locale="es"
+  workflowDiagramSrc={workflowDiagram.src}
+  client:load="angular"
 />
-
-<BranchesAndPrWorkflowsComponent locale="es" client:only="angular" />

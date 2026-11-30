@@ -3,16 +3,12 @@ title: Branch and Pull Request workflow
 description: Steps for moving a ticket from its feature branch through QA and into develop.
 ---
 
-import { Image } from 'astro:assets';
 import { BranchesAndPrWorkflowsComponent } from '../../../../components/branches-and-pr-workflows/branches-and-pr-workflows.component';
-import diagrama from '../../../../assets/flujo-de-ramas-en.svg';
+import workflowDiagram from '../../../../assets/branch-workflow-en.svg';
 import '../../../../../../shared/assets/styles/mainTEC.scss';
 
-Each ticket follows this workflow: branch from `develop`, merge into `feature-prod` for testing and QA, then merge into `develop` for deployment.
-
-<Image
-  src={diagrama}
-  alt="Workflow diagram: branch DS-XXXX starts from develop, a first pull request merges it into feature-prod for testing and QA, and a second pull request merges it into develop for deployment."
+<BranchesAndPrWorkflowsComponent
+  locale="en"
+  workflowDiagramSrc={workflowDiagram.src}
+  client:load="angular"
 />
-
-<BranchesAndPrWorkflowsComponent locale="en" client:only="angular" />

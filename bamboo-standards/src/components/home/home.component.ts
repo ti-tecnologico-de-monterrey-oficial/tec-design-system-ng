@@ -44,7 +44,7 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
 
       <div bmbVerticalLayoutItem>
         <div bmbLayout gapSize="m" margin="none">
-          @for (tarjeta of destacadas; track tarjeta.titulo) {
+          @for (featuredItem of featuredItems; track featuredItem.title) {
             <bmb-card
               bmbLayoutItem
               [colSm]="4"
@@ -55,22 +55,25 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
             >
               <bmb-card-header>
                 <bmb-badge
-                  [text]="tarjeta.etiqueta"
-                  [appearance]="tarjeta.color"
+                  [text]="featuredItem.category"
+                  [appearance]="featuredItem.appearance"
                 />
-                <bmb-title [componentTitle]="tarjeta.titulo" titleSize="4" />
+                <bmb-title
+                  [componentTitle]="featuredItem.title"
+                  titleSize="4"
+                />
               </bmb-card-header>
               <bmb-card-content>
                 <div bmbVerticalLayout gapSize="s">
                   <bmb-simple-text
                     bmbVerticalLayoutItem
-                    [text]="tarjeta.descripcion"
+                    [text]="featuredItem.description"
                     [showFullText]="true"
                   />
                   <bmb-text-link
                     bmbVerticalLayoutItem
-                    [textLink]="tarjeta.enlaceTexto"
-                    [link]="enlaceAbsoluto(tarjeta.enlace)"
+                    [textLink]="featuredItem.linkLabel"
+                    [link]="absoluteHref(featuredItem.href)"
                     target="_self"
                   />
                 </div>
@@ -91,24 +94,24 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
           />
           <div bmbVerticalLayoutItem>
             <div bmbLayout gapSize="m" margin="none">
-              @for (recurso of recursos; track recurso.titulo) {
+              @for (resource of resources; track resource.title) {
                 <div bmbLayoutItem [colSm]="4" [colLg]="6">
                   <div bmbVerticalLayout gapSize="xs">
                     <bmb-title
                       bmbVerticalLayoutItem
-                      [componentTitle]="recurso.titulo"
+                      [componentTitle]="resource.title"
                       titleSize="5"
                     />
                     <bmb-simple-text
                       bmbVerticalLayoutItem
-                      [text]="recurso.descripcion"
+                      [text]="resource.description"
                       [showFullText]="true"
                     />
                     <bmb-text-link
                       bmbVerticalLayoutItem
-                      [textLink]="recurso.enlaceTexto"
-                      [link]="recurso.enlace"
-                      [target]="recurso.target"
+                      [textLink]="resource.linkLabel"
+                      [link]="resource.href"
+                      [target]="resource.target"
                     />
                   </div>
                 </div>
@@ -139,73 +142,72 @@ export class HomeComponent {
         };
   }
 
-  // bmb-text-link trata las rutas relativas con routerLink, que no existe en Astro.
-  // Una URL absoluta genera un <a href> normal.
-  enlaceAbsoluto(ruta: string): string {
-    return new URL(ruta, window.location.origin).href;
+  // bmb-text-link handles relative paths through routerLink, which is not available in Astro.
+  // An absolute URL renders as a regular <a href>.
+  absoluteHref(path: string): string {
+    return new URL(path, window.location.origin).href;
   }
 
-  get destacadas() {
+  get featuredItems() {
     const english = this.locale === 'en';
     const prefix = english ? '/en' : '';
 
     return [
       {
-        etiqueta: english ? 'Guide' : 'Guía',
-        color: 'info',
-        titulo: english ? 'Branch and PR workflow' : 'Flujo de ramas y PR',
-        descripcion: english
+        category: english ? 'Guide' : 'Guía',
+        appearance: 'info',
+        title: english ? 'Branch and PR workflow' : 'Flujo de ramas y PR',
+        description: english
           ? 'Move a ticket from its working branch to develop through feature-prod and QA.'
           : 'Cómo llevar un ticket desde la rama de trabajo hasta develop pasando por feature-prod y QA.',
-        enlaceTexto: english ? 'View workflow' : 'Ver flujo',
-        enlace: `${prefix}/guides/branches-and-pr-workflows/`,
+        linkLabel: english ? 'View workflow' : 'Ver flujo',
+        href: `${prefix}/guides/branches-and-pr-workflows/`,
       },
       {
-        etiqueta: english ? 'Guide' : 'Guía',
-        color: 'success',
-        titulo: english ? 'Getting started' : 'Primeros pasos',
-        descripcion: english
+        category: english ? 'Guide' : 'Guía',
+        appearance: 'success',
+        title: english ? 'Getting started' : 'Primeros pasos',
+        description: english
           ? 'Learn how the technical guides are organized and how to navigate the documentation.'
           : 'Conoce la estructura de la documentación y cómo se organizan las guías técnicas.',
-        enlaceTexto: english ? 'Get started' : 'Empezar',
-        enlace: `${prefix}/guides/example/`,
+        linkLabel: english ? 'Get started' : 'Empezar',
+        href: `${prefix}/guides/example/`,
       },
       {
-        etiqueta: english ? 'Reference' : 'Referencia',
-        color: 'warning',
-        titulo: english ? 'Technical reference' : 'Referencia técnica',
-        descripcion: english
+        category: english ? 'Reference' : 'Referencia',
+        appearance: 'warning',
+        title: english ? 'Technical reference' : 'Referencia técnica',
+        description: english
           ? 'Find conventions, naming guidance, and implementation details for components.'
           : 'Consulta convenciones, nomenclaturas y detalles de implementación de los componentes.',
-        enlaceTexto: english ? 'View reference' : 'Ver referencia',
-        enlace: `${prefix}/reference/example/`,
+        linkLabel: english ? 'View reference' : 'Ver referencia',
+        href: `${prefix}/reference/example/`,
       },
     ];
   }
 
-  get recursos() {
+  get resources() {
     const english = this.locale === 'en';
 
     return [
       {
-        titulo: english ? 'Repository' : 'Repositorio',
-        descripcion: english
+        title: english ? 'Repository' : 'Repositorio',
+        description: english
           ? 'Source code for Bamboo’s Angular and React libraries.'
           : 'Código fuente de las librerías Angular y React de Bamboo.',
-        enlaceTexto: english ? 'Open on GitHub' : 'Abrir en GitHub',
-        enlace:
-          'https://github.com/ti-tecnologico-de-monterrey-oficial/tec-design-system-ng',
+        linkLabel: english ? 'Open on GitHub' : 'Abrir en GitHub',
+        href: 'https://github.com/ti-tecnologico-de-monterrey-oficial/tec-design-system-ng',
         target: '_blank' as const,
       },
       {
-        titulo: english
+        title: english
           ? 'Starlight documentation'
           : 'Documentación de Starlight',
-        descripcion: english
+        description: english
           ? 'Reference for the framework used to build this site.'
           : 'Referencia del framework con el que se construye este sitio.',
-        enlaceTexto: english ? 'Visit Starlight' : 'Ir a Starlight',
-        enlace: 'https://starlight.astro.build',
+        linkLabel: english ? 'Visit Starlight' : 'Ir a Starlight',
+        href: 'https://starlight.astro.build',
         target: '_blank' as const,
       },
     ];

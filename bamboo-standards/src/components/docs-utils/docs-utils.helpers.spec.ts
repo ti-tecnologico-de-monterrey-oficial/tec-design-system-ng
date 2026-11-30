@@ -50,7 +50,7 @@ import {
 } from '../../../../docs/utils/utils';
 
 describe('docs/utils/utils', () => {
-  describe('constantes', () => {
+  describe('constants', () => {
     it('should expose the table of contents configuration', () => {
       expect(TOC_OBJ).toEqual({
         title: 'On this page',
@@ -72,7 +72,7 @@ describe('docs/utils/utils', () => {
     });
   });
 
-  describe('estructura de página', () => {
+  describe('page structure', () => {
     it('should include Controls only in foundation stories', () => {
       expect(getPageStructureForFoundationStories()).toHaveLength(5);
       expect(getPageStructureForTemplateStories()).toHaveLength(4);
@@ -97,16 +97,16 @@ describe('docs/utils/utils', () => {
 
   describe('attributes / attributesText', () => {
     it('should format strings, objects and functions differently', () => {
-      const resultado = attributes({
+      const result = attributes({
         name: 'x',
         size: 4,
         data: { a: 1 },
         click: () => undefined,
       });
-      expect(resultado).toContain('name="x"');
-      expect(resultado).toContain("[size]='4'");
-      expect(resultado).toContain(`[data]='{"a":1}'`);
-      expect(resultado).toContain("(click)='click($event)'");
+      expect(result).toContain('name="x"');
+      expect(result).toContain("[size]='4'");
+      expect(result).toContain(`[data]='{"a":1}'`);
+      expect(result).toContain("(click)='click($event)'");
     });
 
     it('should leave test_text out of the attributes', () => {
@@ -120,22 +120,22 @@ describe('docs/utils/utils', () => {
 
   describe('getOnEvent', () => {
     it('should use MouseEvent by default', () => {
-      const evento = getOnEvent('click', 'onClick');
-      expect(evento.type).toBe('MouseEvent');
-      expect(evento.event_type).toBe('event: MouseEvent');
-      expect(evento.propertyValue).toBe('onClick($event)');
+      const event = getOnEvent('click', 'onClick');
+      expect(event.type).toBe('MouseEvent');
+      expect(event.event_type).toBe('event: MouseEvent');
+      expect(event.propertyValue).toBe('onClick($event)');
     });
 
     it('should omit the event parameter for void events', () => {
-      const evento = getOnEvent('close', 'onClose', 'void');
-      expect(evento.event_type).toBe('');
-      expect(evento.propertyValue).toBe('onClose()');
+      const event = getOnEvent('close', 'onClose', 'void');
+      expect(event.event_type).toBe('');
+      expect(event.propertyValue).toBe('onClose()');
     });
 
     it('should prefix the handler name when isHandle is true', () => {
-      const evento = getOnEvent('click', 'Click', 'MouseEvent', true);
-      expect(evento.propertyValue).toBe('handleClick($event)');
-      expect(evento.handleExample).toContain('handleClick(event: MouseEvent)');
+      const event = getOnEvent('click', 'Click', 'MouseEvent', true);
+      expect(event.propertyValue).toBe('handleClick($event)');
+      expect(event.handleExample).toContain('handleClick(event: MouseEvent)');
     });
 
     it('should include the additional block in the example', () => {
@@ -185,15 +185,15 @@ describe('docs/utils/utils', () => {
     });
   });
 
-  describe('alertas', () => {
+  describe('alerts', () => {
     it('should build a blockquote with type, title and content', () => {
-      const alerta = getAlertBlockquote('contenido', {
+      const alert = getAlertBlockquote('contenido', {
         title: 'Título',
         blockquoteType: BlockquoteType.note,
       });
-      expect(alerta).toContain('> [!NOTE]');
-      expect(alerta).toContain('Título');
-      expect(alerta).toContain('>contenido');
+      expect(alert).toContain('> [!NOTE]');
+      expect(alert).toContain('Título');
+      expect(alert).toContain('>contenido');
     });
 
     it('should wrap the title in bold when isRelevantTitle is true', () => {
@@ -226,12 +226,12 @@ describe('docs/utils/utils', () => {
     });
 
     it('should render the deprecated notice as a warning blockquote', () => {
-      const aviso = getDeprecatedDesc({
+      const notice = getDeprecatedDesc({
         type: 'component',
         isBlockquote: true,
       });
-      expect(aviso).toContain(BlockquoteType.warning);
-      expect(aviso).toContain(RELEVANT_TITLE.deprecated);
+      expect(notice).toContain(BlockquoteType.warning);
+      expect(notice).toContain(RELEVANT_TITLE.deprecated);
     });
 
     it('should describe TEC particularities by brand', () => {
@@ -242,7 +242,7 @@ describe('docs/utils/utils', () => {
     });
   });
 
-  describe('descripciones', () => {
+  describe('descriptions', () => {
     it('should describe a component with its tag', () => {
       expect(getGeneralComponentDescription({ name: 'badge' })).toContain(
         '`bmb-badge` is a',
@@ -256,11 +256,11 @@ describe('docs/utils/utils', () => {
     });
 
     it('should include the description section and the general doc link', () => {
-      const descripcion = getGeneralDescription('contenido', {
+      const description = getGeneralDescription('contenido', {
         generalDocLink: 'https://bamboo.tec.mx/x',
       });
-      expect(descripcion).toContain('## Description');
-      expect(descripcion).toContain('(https://bamboo.tec.mx/x)');
+      expect(description).toContain('## Description');
+      expect(description).toContain('(https://bamboo.tec.mx/x)');
     });
 
     it('should add the deprecated notice only when requested', () => {
@@ -284,7 +284,7 @@ describe('docs/utils/utils', () => {
     });
   });
 
-  describe('ejemplos de código', () => {
+  describe('code examples', () => {
     it('should include the provider in the providers array', () => {
       expect(getProviderBlockExample('BmbProvider')).toContain(
         'importProvidersFrom([BmbProvider',
@@ -296,7 +296,7 @@ describe('docs/utils/utils', () => {
     });
   });
 
-  describe('helpers complementarios de documentación', () => {
+  describe('additional documentation helpers', () => {
     it('should create contextual descriptions and reusable links', () => {
       expect(getLandingGeneralDesc('Principal')).toContain(
         'Landing - Principal',

@@ -27,7 +27,7 @@ describe('DocsUtilsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('datos', () => {
+  describe('data', () => {
     it('should render all 16 requested topics in order with anchor links', () => {
       const expectedIds = [
         'imports',
@@ -48,7 +48,7 @@ describe('DocsUtilsComponent', () => {
         'documentation-checklist-internal-comment',
       ];
 
-      expect(component.gruposOrdenados.map((group) => group.id)).toEqual(
+      expect(component.orderedSections.map((group) => group.id)).toEqual(
         expectedIds,
       );
       expect(
@@ -61,102 +61,108 @@ describe('DocsUtilsComponent', () => {
     });
 
     it('should define unique group ids', () => {
-      const ids = component.grupos.map((g) => g.id);
+      const ids = component.sections.map((section) => section.id);
       expect(new Set(ids).size).toBe(ids.length);
     });
 
     it('should have complete data in every group and helper', () => {
-      for (const grupo of component.grupos) {
-        expect(grupo.titulo).toBeTruthy();
-        expect(grupo.etiqueta).toBeTruthy();
-        expect(grupo.descripcion).toBeTruthy();
-        expect(grupo.helpers.length).toBeGreaterThan(0);
-        for (const helper of grupo.helpers) {
-          expect(helper.nombre).toBeTruthy();
-          expect(helper.firma).toBeTruthy();
-          expect(helper.descripcion).toBeTruthy();
+      for (const section of component.sections) {
+        expect(section.title).toBeTruthy();
+        expect(section.label).toBeTruthy();
+        expect(section.description).toBeTruthy();
+        expect(section.helpers.length).toBeGreaterThan(0);
+        for (const helper of section.helpers) {
+          expect(helper.name).toBeTruthy();
+          expect(helper.signature).toBeTruthy();
+          expect(helper.description).toBeTruthy();
         }
       }
     });
 
     it('should only document exports that exist in docs/utils/utils.ts', () => {
-      const exportados = Object.keys(docsUtils);
-      const nombres = component.grupos
-        .flatMap((g) => g.helpers)
-        .flatMap((h) => h.nombre.split(' / '))
-        .filter((n) => /^[A-Za-z_]+$/.test(n));
-      expect(nombres.length).toBeGreaterThan(0);
-      for (const nombre of nombres) {
-        expect(exportados).toContain(nombre);
+      const exports = Object.keys(docsUtils);
+      const helperNames = component.sections
+        .flatMap((section) => section.helpers)
+        .flatMap((helper) => helper.name.split(' / '))
+        .filter((helperName) => /^[A-Za-z_]+$/.test(helperName));
+      expect(helperNames.length).toBeGreaterThan(0);
+      for (const helperName of helperNames) {
+        expect(exports).toContain(helperName);
       }
     });
 
     it('should document every exported helper function', () => {
-      const helpersDocumentados = new Set(
-        component.grupos
-          .flatMap((grupo) => grupo.helpers)
-          .flatMap((helper) => helper.nombre.split(/\s*\/\s*/))
-          .filter((nombre) => /^[A-Za-z_]+$/.test(nombre)),
+      const documentedHelpers = new Set(
+        component.sections
+          .flatMap((section) => section.helpers)
+          .flatMap((helper) => helper.name.split(/\s*\/\s*/))
+          .filter((helperName) => /^[A-Za-z_]+$/.test(helperName)),
       );
-      const helpersExportados = Object.entries(docsUtils)
+      const exportedHelpers = Object.entries(docsUtils)
         .filter(([, value]) => typeof value === 'function')
-        .map(([nombre]) => nombre);
+        .map(([exportName]) => exportName);
 
       expect(
-        helpersExportados.filter((nombre) => !helpersDocumentados.has(nombre)),
+        exportedHelpers.filter(
+          (helperName) => !documentedHelpers.has(helperName),
+        ),
       ).toEqual([]);
     });
   });
 
-  describe('renderizado', () => {
+  describe('rendering', () => {
     it('should render English titles and helper descriptions', () => {
       fixture.componentRef.setInput('locale', 'en');
       fixture.detectChanges();
 
-      const texto = host.textContent ?? '';
-      expect(texto).toContain('Documentation utilities');
-      expect(texto).toContain('General constants');
-      expect(texto).toContain(
+      const textContent = host.textContent ?? '';
+      expect(textContent).toContain('Documentation utilities');
+      expect(textContent).toContain('General constants');
+      expect(textContent).toContain(
         'Each helper returns a Markdown string used in parameters.docs.description.component',
       );
-      expect(texto).toContain('Capitalizes the first letter');
+      expect(textContent).toContain('Capitalizes the first letter');
     });
 
     it('should render the title and subtitle', () => {
-      const texto = host.textContent ?? '';
-      expect(texto).toContain('Utilidades de documentación');
-      expect(texto).toContain('docs/utils/utils.ts');
+      const textContent = host.textContent ?? '';
+      expect(textContent).toContain('Utilidades de documentación');
+      expect(textContent).toContain('docs/utils/utils.ts');
     });
 
     it('should render one card per group with its anchor id', () => {
       const cards = Array.from(host.querySelectorAll('bmb-card'));
-      expect(cards.map((c) => c.getAttribute('id'))).toEqual(
-        component.gruposOrdenados.map((g) => g.id),
+      expect(cards.map((card) => card.getAttribute('id'))).toEqual(
+        component.orderedSections.map((section) => section.id),
       );
     });
 
     it('should render the badge and title of each group', () => {
-      const texto = host.textContent ?? '';
-      for (const grupo of component.grupos) {
-        expect(texto).toContain(grupo.etiqueta);
-        expect(texto).toContain(grupo.titulo);
+      const textContent = host.textContent ?? '';
+      for (const section of component.sections) {
+        expect(textContent).toContain(section.label);
+        expect(textContent).toContain(section.title);
       }
     });
 
     it('should render the name, signature and description of each helper', () => {
-      const texto = host.textContent ?? '';
-      for (const helper of component.grupos.flatMap((g) => g.helpers)) {
-        expect(texto).toContain(helper.nombre);
-        expect(texto).toContain(helper.descripcion);
+      const textContent = host.textContent ?? '';
+      for (const helper of component.sections.flatMap(
+        (section) => section.helpers,
+      )) {
+        expect(textContent).toContain(helper.name);
+        expect(textContent).toContain(helper.description);
       }
     });
 
     it('should render every signature inside a code element', () => {
-      const firmas = Array.from(host.querySelectorAll('code')).map((c) =>
-        c.textContent?.trim(),
+      const signatures = Array.from(host.querySelectorAll('code')).map((code) =>
+        code.textContent?.trim(),
       );
-      const total = component.grupos.flatMap((g) => g.helpers).length;
-      expect(firmas).toHaveLength(total);
+      const total = component.sections.flatMap(
+        (section) => section.helpers,
+      ).length;
+      expect(signatures).toHaveLength(total);
     });
   });
 
@@ -166,30 +172,28 @@ describe('DocsUtilsComponent', () => {
     });
 
     it('should use a vertical layout as the root container', () => {
-      const raiz = host.querySelector('div.not-content') as HTMLElement;
-      expect(raiz.classList).toContain('bmb_vertical-layout');
-      expect(raiz.classList).toContain('bmb_gap-l');
+      const root = host.querySelector('div.not-content') as HTMLElement;
+      expect(root.classList).toContain('bmb_vertical-layout');
+      expect(root.classList).toContain('bmb_gap-l');
     });
 
     it('should use the four layout directives', () => {
-      for (const directiva of [
+      for (const directive of [
         BmbLayoutDirective,
         BmbLayoutItemDirective,
         BmbVerticalLayoutDirective,
         BmbVerticalLayoutItemDirective,
       ]) {
         expect(
-          fixture.debugElement.queryAll(By.directive(directiva)).length,
+          fixture.debugElement.queryAll(By.directive(directive)).length,
         ).toBeGreaterThan(0);
       }
     });
 
-    it('should lay out the group cards in two columns on large screens', () => {
+    it('should stack the group cards as vertical layout items', () => {
       for (const card of Array.from(host.querySelectorAll('bmb-card'))) {
-        expect(card.classList).toContain('bmb_layout-item');
-        expect(card.classList).toContain('bmb_col-sm-4');
-        expect(card.classList).toContain('bmb_col-lg-6');
-        expect(card.parentElement?.classList).toContain('bmb_layout');
+        expect(card.classList).toContain('bmb_vertical-layout-item');
+        expect(card.parentElement?.classList).toContain('bmb_vertical-layout');
       }
     });
 

@@ -26,77 +26,89 @@ describe('BranchesAndPrWorkflowsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('datos', () => {
+  describe('data', () => {
     it('should define three consecutive steps', () => {
-      expect(component.pasos.map((p) => p.numero)).toEqual([1, 2, 3]);
+      expect(component.steps.map((step) => step.number)).toEqual([1, 2, 3]);
     });
 
     it('should have title, description and color in every step', () => {
-      for (const paso of component.pasos) {
-        expect(paso.titulo).toBeTruthy();
-        expect(paso.descripcion).toBeTruthy();
-        expect(['info', 'warning', 'success']).toContain(paso.color);
+      for (const step of component.steps) {
+        expect(step.title).toBeTruthy();
+        expect(step.description).toBeTruthy();
+        expect(['info', 'warning', 'success']).toContain(step.appearance);
       }
     });
 
     it('should describe the flow: develop -> feature-prod -> develop', () => {
-      const [uno, dos, tres] = component.pasos;
-      expect(uno.titulo).toContain('develop');
-      expect(dos.titulo).toContain('feature-prod');
-      expect(tres.titulo).toContain('develop');
+      const [firstStep, secondStep, thirdStep] = component.steps;
+      expect(firstStep.title).toContain('develop');
+      expect(secondStep.title).toContain('feature-prod');
+      expect(thirdStep.title).toContain('develop');
     });
 
     it('should define FAQ entries with title and text', () => {
-      expect(component.preguntas.length).toBeGreaterThan(0);
-      for (const faq of component.preguntas) {
-        expect(faq.titulo).toBeTruthy();
-        expect(faq.texto).toBeTruthy();
+      expect(component.questions.length).toBeGreaterThan(0);
+      for (const question of component.questions) {
+        expect(question.title).toBeTruthy();
+        expect(question.text).toBeTruthy();
       }
     });
   });
 
-  describe('renderizado', () => {
+  describe('rendering', () => {
     it('should render English workflow content and documentation link', () => {
       fixture.componentRef.setInput('locale', 'en');
+      fixture.componentRef.setInput('workflowDiagramSrc', '/assets/workflow.svg');
       fixture.detectChanges();
 
-      const texto = host.textContent ?? '';
-      expect(texto).toContain('Ticket workflow');
-      expect(texto).toContain('Step 1');
-      expect(texto).toContain('When can I delete the ticket branch?');
-      expect(host.querySelector('bmb-text-link a')?.getAttribute('href')).toBe(
+      const textContent = host.textContent ?? '';
+      expect(textContent).toContain('Ticket workflow');
+      expect(textContent).toContain(
+        'Each ticket follows this workflow: branch from develop',
+      );
+      expect(textContent).toContain('Step 1');
+      expect(textContent).toContain('When can I delete the ticket branch?');
+      expect(host.querySelector('bmb-image img')?.getAttribute('src')).toBe(
+        '/assets/workflow.svg',
+      );
+      expect(host.querySelector('bmb-image img')?.getAttribute('alt')).toBe(
+        'Workflow diagram: branch DS-XXXX starts from develop, a first pull request merges it into feature-prod for testing and QA, and a second pull request merges it into develop for deployment.',
+      );
+      expect(host.querySelector('.bmb_text-link a')?.getAttribute('href')).toBe(
         'https://docs.github.com/en/pull-requests',
       );
     });
 
     it('should render the main title and subtitle', () => {
-      const texto = host.textContent ?? '';
-      expect(texto).toContain('Flujo de trabajo por ticket');
-      expect(texto).toContain('Tres pasos para llevar un cambio');
+      const textContent = host.textContent ?? '';
+      expect(textContent).toContain('Flujo de trabajo por ticket');
+      expect(textContent).toContain('Tres pasos para llevar un cambio');
     });
 
     it('should render the three branch tags', () => {
-      const etiquetas = Array.from(host.querySelectorAll('bmb-tag')).map((t) =>
-        t.textContent?.trim(),
+      const tags = Array.from(host.querySelectorAll('bmb-tag')).map((tag) =>
+        tag.textContent?.trim(),
       );
-      expect(etiquetas).toHaveLength(3);
-      for (const rama of ['develop', 'DS-XXXX', 'feature-prod']) {
-        expect(etiquetas.some((e) => e?.includes(rama))).toBe(true);
+      expect(tags).toHaveLength(3);
+      for (const branchName of ['develop', 'DS-XXXX', 'feature-prod']) {
+        expect(tags.some((tagText) => tagText?.includes(branchName))).toBe(
+          true,
+        );
       }
     });
 
     it('should render one card per step', () => {
       expect(host.querySelectorAll('bmb-card')).toHaveLength(
-        component.pasos.length,
+        component.steps.length,
       );
     });
 
     it('should render badge, title and description of each step', () => {
-      const texto = host.textContent ?? '';
-      for (const paso of component.pasos) {
-        expect(texto).toContain(`Paso ${paso.numero}`);
-        expect(texto).toContain(paso.titulo);
-        expect(texto).toContain(paso.descripcion);
+      const textContent = host.textContent ?? '';
+      for (const step of component.steps) {
+        expect(textContent).toContain(`Paso ${step.number}`);
+        expect(textContent).toContain(step.title);
+        expect(textContent).toContain(step.description);
       }
     });
 
@@ -108,16 +120,16 @@ describe('BranchesAndPrWorkflowsComponent', () => {
     });
 
     it('should render one accordion per question', () => {
-      expect(host.querySelectorAll('bmb-accordion-simple-text')).toHaveLength(
-        component.preguntas.length,
+      expect(host.querySelectorAll('details.bmb_accordion-simple-text')).toHaveLength(
+        component.questions.length,
       );
     });
 
     it('should render the FAQ section title and every question', () => {
-      const texto = host.textContent ?? '';
-      expect(texto).toContain('Preguntas frecuentes');
-      for (const faq of component.preguntas) {
-        expect(texto).toContain(faq.titulo);
+      const textContent = host.textContent ?? '';
+      expect(textContent).toContain('Preguntas frecuentes');
+      for (const question of component.questions) {
+        expect(textContent).toContain(question.title);
       }
     });
 
@@ -126,12 +138,12 @@ describe('BranchesAndPrWorkflowsComponent', () => {
     });
 
     it('should render the external pull requests link in a new tab', () => {
-      const ancla = host.querySelector('bmb-text-link a') as HTMLAnchorElement;
-      expect(ancla.getAttribute('href')).toBe(
+      const anchor = host.querySelector('.bmb_text-link a') as HTMLAnchorElement;
+      expect(anchor.getAttribute('href')).toBe(
         'https://docs.github.com/es/pull-requests',
       );
-      expect(ancla.getAttribute('target')).toBe('_blank');
-      expect(ancla.getAttribute('rel')).toContain('noopener');
+      expect(anchor.getAttribute('target')).toBe('_blank');
+      expect(anchor.getAttribute('rel')).toContain('noopener');
     });
   });
 
@@ -141,37 +153,37 @@ describe('BranchesAndPrWorkflowsComponent', () => {
     });
 
     it('should use a vertical layout as the root container', () => {
-      const raiz = host.querySelector('div.not-content') as HTMLElement;
-      expect(raiz.classList).toContain('bmb_vertical-layout');
-      expect(raiz.classList).toContain('bmb_gap-m');
+      const root = host.querySelector('div.not-content') as HTMLElement;
+      expect(root.classList).toContain('bmb_vertical-layout');
+      expect(root.classList).toContain('bmb_gap-m');
     });
 
     it('should use the four layout directives', () => {
-      for (const directiva of [
+      for (const directive of [
         BmbLayoutDirective,
         BmbLayoutItemDirective,
         BmbVerticalLayoutDirective,
         BmbVerticalLayoutItemDirective,
       ]) {
         expect(
-          fixture.debugElement.queryAll(By.directive(directiva)).length,
+          fixture.debugElement.queryAll(By.directive(directive)).length,
         ).toBeGreaterThan(0);
       }
     });
 
     it('should mark every section of the root layout as a vertical item', () => {
-      const raiz = host.querySelector('div.not-content') as HTMLElement;
-      for (const hijo of Array.from(raiz.children)) {
-        expect(hijo.classList).toContain('bmb_vertical-layout-item');
+      const root = host.querySelector('div.not-content') as HTMLElement;
+      for (const child of Array.from(root.children)) {
+        expect(child.classList).toContain('bmb_vertical-layout-item');
       }
     });
 
     it('should center the branch tags in a horizontal layout', () => {
-      const etiqueta = host.querySelector('bmb-tag') as HTMLElement;
-      const fila = etiqueta.parentElement as HTMLElement;
-      expect(fila.classList).toContain('bmb_layout');
-      expect(fila.classList).toContain('bmb_justify-center');
-      expect(etiqueta.classList).toContain('bmb_layout-item');
+      const tag = host.querySelector('bmb-tag') as HTMLElement;
+      const row = tag.parentElement as HTMLElement;
+      expect(row.classList).toContain('bmb_layout');
+      expect(row.classList).toContain('bmb_justify-center');
+      expect(tag.classList).toContain('bmb_layout-item');
     });
 
     it('should stack the step cards as vertical layout items', () => {

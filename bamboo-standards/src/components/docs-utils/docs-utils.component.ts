@@ -14,18 +14,18 @@ import { BmbVerticalLayoutDirective } from '../../../../ui-angular/src/lib/direc
 import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/directives/bmb-layout/bmb-vertical-layout/bmb-vertical-layout-item.directive';
 
 export interface IDocsUtilsHelper {
-  nombre: string;
-  firma: string;
-  descripcion: string;
+  name: string;
+  signature: string;
+  description: string;
 }
 
-export interface IDocsUtilsGroup {
+export interface IDocsUtilsSection {
   id: string;
-  orden?: number;
-  titulo: string;
-  etiqueta: string;
+  order?: number;
+  title: string;
+  label: string;
   color: 'info' | 'success' | 'warning';
-  descripcion: string;
+  description: string;
   helpers: IDocsUtilsHelper[];
 }
 
@@ -59,9 +59,9 @@ export interface IDocsUtilsGroup {
       <div bmbVerticalLayoutItem>
         <bmb-title [componentTitle]="copy.contentsTitle" titleSize="4" />
         <ol>
-          @for (grupo of gruposOrdenados; track grupo.id) {
+          @for (section of orderedSections; track section.id) {
             <li>
-              <a [href]="'#' + grupo.id">{{ groupTitle(grupo) }}</a>
+              <a [href]="'#' + section.id">{{ groupTitle(section) }}</a>
             </li>
           }
         </ol>
@@ -71,12 +71,12 @@ export interface IDocsUtilsGroup {
 
       <div bmbVerticalLayoutItem>
         <div bmbVerticalLayout gapSize="m" margin="none">
-          @for (grupo of gruposOrdenados; track grupo.id) {
+          @for (section of orderedSections; track section.id) {
             <bmb-card
               bmbVerticalLayoutItem
               margin="none"
               [rowGrow]="1"
-              [attr.id]="grupo.id"
+              [attr.id]="section.id"
             >
               <bmb-card-header>
                 <section
@@ -88,12 +88,12 @@ export interface IDocsUtilsGroup {
                 >
                   <bmb-badge
                     bmbLayoutItem
-                    [text]="groupLabel(grupo)"
-                    [appearance]="grupo.color"
+                    [text]="groupLabel(section)"
+                    [appearance]="section.color"
                   />
                   <bmb-title
                     bmbLayoutItem
-                    [componentTitle]="sectionTitle(grupo)"
+                    [componentTitle]="sectionTitle(section)"
                     titleSize="4"
                   />
                 </section>
@@ -102,21 +102,23 @@ export interface IDocsUtilsGroup {
                 <div bmbVerticalLayout gapSize="m">
                   <bmb-simple-text
                     bmbVerticalLayoutItem
-                    [text]="groupDescription(grupo)"
+                    [text]="groupDescription(section)"
                     [showFullText]="true"
                   />
-                  @for (helper of grupo.helpers; track helper.nombre) {
+                  @for (helper of section.helpers; track helper.name) {
                     <div bmbVerticalLayoutItem class="helper">
                       <div bmbVerticalLayout gapSize="xs">
                         <bmb-title
                           bmbVerticalLayoutItem
-                          [componentTitle]="helper.nombre"
+                          [componentTitle]="helper.name"
                           titleSize="5"
                         />
-                        <code bmbVerticalLayoutItem>{{ helper.firma }}</code>
+                        <code bmbVerticalLayoutItem>{{
+                          helper.signature
+                        }}</code>
                         <bmb-simple-text
                           bmbVerticalLayoutItem
-                          [text]="helperDescription(grupo, helper)"
+                          [text]="helperDescription(section, helper)"
                           [showFullText]="true"
                         />
                       </div>
@@ -383,520 +385,515 @@ export class DocsUtilsComponent {
     },
   };
 
-  groupTitle(group: IDocsUtilsGroup): string {
+  groupTitle(group: IDocsUtilsSection): string {
     return this.locale === 'en'
-      ? (this.englishGroups[group.id]?.title ?? group.titulo)
-      : group.titulo;
+      ? (this.englishGroups[group.id]?.title ?? group.title)
+      : group.title;
   }
 
-  sectionTitle(group: IDocsUtilsGroup): string {
-    return group.orden
-      ? `${group.orden}. ${this.groupTitle(group)}`
+  sectionTitle(group: IDocsUtilsSection): string {
+    return group.order
+      ? `${group.order}. ${this.groupTitle(group)}`
       : this.groupTitle(group);
   }
 
-  groupLabel(group: IDocsUtilsGroup): string {
+  groupLabel(group: IDocsUtilsSection): string {
     return this.locale === 'en'
-      ? (this.englishGroups[group.id]?.label ?? group.etiqueta)
-      : group.etiqueta;
+      ? (this.englishGroups[group.id]?.label ?? group.label)
+      : group.label;
   }
 
-  groupDescription(group: IDocsUtilsGroup): string {
+  groupDescription(group: IDocsUtilsSection): string {
     return this.locale === 'en'
-      ? (this.englishGroups[group.id]?.description ?? group.descripcion)
-      : group.descripcion;
+      ? (this.englishGroups[group.id]?.description ?? group.description)
+      : group.description;
   }
 
-  helperDescription(group: IDocsUtilsGroup, helper: IDocsUtilsHelper): string {
+  helperDescription(
+    group: IDocsUtilsSection,
+    helper: IDocsUtilsHelper,
+  ): string {
     return this.locale === 'en'
-      ? (this.englishGroups[group.id]?.helpers[helper.nombre] ??
-          helper.descripcion)
-      : helper.descripcion;
+      ? (this.englishGroups[group.id]?.helpers[helper.name] ??
+          helper.description)
+      : helper.description;
   }
 
-  get gruposOrdenados(): IDocsUtilsGroup[] {
-    return [...this.grupos].sort(
-      (left, right) => (left.orden ?? 0) - (right.orden ?? 0),
+  get orderedSections(): IDocsUtilsSection[] {
+    return [...this.sections].sort(
+      (left, right) => (left.order ?? 0) - (right.order ?? 0),
     );
   }
 
-  readonly grupos: IDocsUtilsGroup[] = [
+  readonly sections: IDocsUtilsSection[] = [
     {
       id: 'general-constants',
-      orden: 3,
-      titulo: 'Constantes generales',
-      etiqueta: 'Base',
+      order: 3,
+      title: 'Constantes generales',
+      label: 'Base',
       color: 'info',
-      descripcion:
+      description:
         'Títulos y bloques reutilizados en todas las páginas de documentación.',
       helpers: [
         {
-          nombre: 'DESIGN_SYSTEM_TITLE y títulos de sección',
-          firma:
+          name: 'DESIGN_SYSTEM_TITLE and section title constants',
+          signature:
             'DESIGN_SYSTEM_TITLE, TECHNICAL_DOC_TITLE, TECHNICAL_DOC_REFERENCES, DESCRIPTION_TITLE, SPECIAL_SPECIFICATIONS_TITLE, STORIES_TITLE, TITLE_OF_CONTROLS, PREVIEW_TITLE, TOC_TITLE, SANDBOX_TITLE',
-          descripcion:
+          description:
             'Títulos públicos e internos de las secciones, incluida la referencia compartida a documentación técnica.',
         },
         {
-          nombre: 'FULLSCREEN_DESC',
-          firma: 'string',
-          descripcion:
+          name: 'FULLSCREEN_DESC',
+          signature: 'string',
+          description:
             'Nota reutilizable que explica la limitación visual de la vista fullscreen en Storybook.',
         },
         {
-          nombre: 'TOC_OBJ',
-          firma: '{ title, headingSelector }',
-          descripcion:
+          name: 'TOC_OBJ',
+          signature: '{ title, headingSelector }',
+          description:
             'Configuración de la tabla de contenido: toma los encabezados h2 y h3 bajo el título "On this page".',
         },
       ],
     },
     {
       id: 'page-structure',
-      orden: 4,
-      titulo: 'Estructura de página',
-      etiqueta: 'Storybook',
+      order: 4,
+      title: 'Estructura de página',
+      label: 'Storybook',
       color: 'success',
-      descripcion:
+      description:
         'Bloques de Storybook que componen el orden de una página de documentación.',
       helpers: [
         {
-          nombre: 'getPageStructureForFoundationStories',
-          firma: '() => unknown[]',
-          descripcion:
+          name: 'getPageStructureForFoundationStories',
+          signature: '() => unknown[]',
+          description:
             'Devuelve Title, Description, Heading de vista previa, Primary y Controls. Se usa en las historias de fundamentos.',
         },
         {
-          nombre: 'getPageStructureForTemplateStories',
-          firma: '() => unknown[]',
-          descripcion:
+          name: 'getPageStructureForTemplateStories',
+          signature: '() => unknown[]',
+          description:
             'Igual que la anterior, pero sin Controls. Se usa en las historias de plantillas.',
         },
       ],
     },
     {
       id: 'attribute-formatting-utilities',
-      orden: 5,
-      titulo: 'Utilidades de formato de atributos',
-      etiqueta: 'Utilidad',
+      order: 5,
+      title: 'Utilidades de formato de atributos',
+      label: 'Utilidad',
       color: 'warning',
-      descripcion:
+      description:
         'Funciones para dar formato a nombres y construir los atributos que se muestran en los ejemplos.',
       helpers: [
         {
-          nombre: 'attributes / attributesText',
-          firma: '(object: Record<string, unknown>) => string',
-          descripcion:
+          name: 'attributes / attributesText',
+          signature: '(object: Record<string, unknown>) => string',
+          description:
             'attributes arma los atributos de plantilla: texto como clave="valor", funciones como (clave)=\'clave($event)\' y el resto como [clave]. attributesText devuelve solo el valor de test_text.',
         },
       ],
     },
     {
       id: 'alerts-and-callout-blocks',
-      orden: 8,
-      titulo: 'Alertas y bloques callout',
-      etiqueta: 'Contenido',
+      order: 8,
+      title: 'Alertas y bloques callout',
+      label: 'Contenido',
       color: 'warning',
-      descripcion:
+      description:
         'Bloques de aviso (blockquote) y mensajes estándar que se repiten entre componentes.',
       helpers: [
         {
-          nombre: 'RELEVANT_TITLE / BlockquoteType',
-          firma: 'Alert headings and blockquote markers',
-          descripcion:
+          name: 'RELEVANT_TITLE / BlockquoteType',
+          signature: 'Alert headings and blockquote markers',
+          description:
             'Constantes para títulos de alerta y marcadores Warning, Note e Important/CALLOUT.',
         },
         {
-          nombre: 'getAlertBlockquote',
-          firma:
+          name: 'getAlertBlockquote',
+          signature:
             '(content, { title, blockquoteType, isRelevantTitle, isHeader }) => string',
-          descripcion:
+          description:
             'Base de todas las alertas: arma el blockquote con tipo, título y contenido.',
         },
         {
-          nombre: 'getDeprecatedDesc',
-          firma: '({ type, isHeaderL2, isBlockquote }) => string',
-          descripcion:
+          name: 'getDeprecatedDesc',
+          signature: '({ type, isHeaderL2, isBlockquote }) => string',
+          description:
             'Aviso de elemento obsoleto. Si el tipo es "property" agrega que se eliminará en versiones futuras.',
         },
         {
-          nombre:
-            'getEmptyStateMessage / getOutOfModalUseMessage / getActionMenuAlert',
-          firma: '() => string',
-          descripcion:
+          name: 'getEmptyStateMessage / getOutOfModalUseMessage / getActionMenuAlert',
+          signature: '() => string',
+          description:
             'Mensajes predefinidos: uso de empty state, implementar fuera de Modal y la etiqueta #actionMenuItem del Action menu.',
         },
         {
-          nombre: 'getTECParticularitiesMessage',
-          firma:
+          name: 'getTECParticularitiesMessage',
+          signature:
             '(element = "", { isParticularity, isSpecificRestriction }) => string',
-          descripcion:
+          description:
             'Advierte que un elemento es exclusivo de la marca TEC (o de TEC y TECMI) y no puede usarse en otras.',
         },
         {
-          nombre:
-            'getFullScreenDesc / getElementUsesDesc / getReferenceRecommendationForVariable',
-          firma: '(...) => string',
-          descripcion:
+          name: 'getFullScreenDesc / getElementUsesDesc / getReferenceRecommendationForVariable',
+          signature: '(...) => string',
+          description:
             'Notas de pantalla completa, de elemento usado en un ejemplo y de referencia a la documentación de variables.',
         },
       ],
     },
     {
       id: 'general-component-descriptions',
-      orden: 11,
-      titulo: 'Descripciones generales de componentes',
-      etiqueta: 'Contenido',
+      order: 11,
+      title: 'Descripciones generales de componentes',
+      label: 'Contenido',
       color: 'info',
-      descripcion:
+      description:
         'Piezas para armar la descripción general, las consideraciones y las referencias técnicas.',
       helpers: [
         {
-          nombre: 'getGeneralDescription',
-          firma: '(content, { generalDocLink, isDeprecated }) => string',
-          descripcion:
+          name: 'getGeneralDescription',
+          signature: '(content, { generalDocLink, isDeprecated }) => string',
+          description:
             'Sección Description con el contenido, el enlace a la documentación general y, opcionalmente, el aviso de obsoleto.',
         },
         {
-          nombre: 'getGeneralDocDescription',
-          firma: '(generalDocLink, generalDescription?) => string',
-          descripcion:
+          name: 'getGeneralDocDescription',
+          signature: '(generalDocLink, generalDescription?) => string',
+          description:
             'Construye una referencia Markdown a documentación general con texto personalizable.',
         },
         {
-          nombre: 'getGeneralComponentDescription',
-          firma:
+          name: 'getGeneralComponentDescription',
+          signature:
             '({ name, type, additional, alternativeDescription }) => string',
-          descripcion:
+          description:
             'Frase estándar "bmb-nombre es un componente Bamboo que permite...". Las directivas se escriben sin guion.',
         },
         {
-          nombre: 'getSpecialSpecifications',
-          firma: '(content, { showAdditionalBlockquote }) => string',
-          descripcion: 'Sección Considerations / Restrictions.',
+          name: 'getSpecialSpecifications',
+          signature: '(content, { showAdditionalBlockquote }) => string',
+          description: 'Sección Considerations / Restrictions.',
         },
         {
-          nombre: 'getTechnicalDocReferences / getTechnicalOneReference',
-          firma: '({ references, isFullScreenDesc }) / (title) => string',
-          descripcion:
+          name: 'getTechnicalDocReferences / getTechnicalOneReference',
+          signature: '({ references, isFullScreenDesc }) / (title) => string',
+          description:
             'Lista de enlaces a la documentación técnica. getTechnicalOneReference es el atajo para una sola referencia.',
         },
         {
-          nombre: 'getFieldDescription',
-          firma:
+          name: 'getFieldDescription',
+          signature:
             '(componentName, additionalDescription, generalDocLink) => string',
-          descripcion:
+          description:
             'Descripción estándar de los campos de formulario: validaciones, mensajes de error y tooltips.',
         },
         {
-          nombre: 'getLandingGeneralDesc / getStandaloneGeneralDesc',
-          firma: '(name: string) => string',
-          descripcion:
+          name: 'getLandingGeneralDesc / getStandaloneGeneralDesc',
+          signature: '(name: string) => string',
+          description:
             'Descripciones para las plantillas de Landing y sitios Stand alone con sus enlaces de referencia.',
         },
         {
-          nombre: 'getAuxiliaryDescription',
-          firma: '(principal, auxiliary) => string',
-          descripcion:
+          name: 'getAuxiliaryDescription',
+          signature: '(principal, auxiliary) => string',
+          description:
             'Explica cómo un elemento auxiliar complementa al componente principal.',
         },
         {
-          nombre: 'getGridGeneratorLink',
-          firma: '() => string',
-          descripcion:
+          name: 'getGridGeneratorLink',
+          signature: '() => string',
+          description:
             'Genera la sección con el enlace a la herramienta de generación de grids.',
         },
       ],
     },
     {
       id: 'code-examples-typescript--html--reactive-forms',
-      orden: 10,
-      titulo: 'Ejemplos de código (TypeScript / HTML / formularios reactivos)',
-      etiqueta: 'Código',
+      order: 10,
+      title: 'Ejemplos de código (TypeScript / HTML / formularios reactivos)',
+      label: 'Código',
       color: 'success',
-      descripcion:
+      description:
         'Bloques con la arquitectura DOM y los ejemplos TypeScript/HTML de uso.',
       helpers: [
         {
-          nombre:
-            'getBasicExampleBlock / getDescribeTypeTextBlock / getTypescriptExampleTextBlock',
-          firma: '(inputName, ...) => string',
-          descripcion:
+          name: 'getBasicExampleBlock / getDescribeTypeTextBlock / getTypescriptExampleTextBlock',
+          signature: '(inputName, ...) => string',
+          description:
             'Ejemplo básico: bloque TypeScript seguido del bloque HTML.',
         },
         {
-          nombre:
-            'getFormExampleBlock / getReactiveFormTitle / getHTMLFormExampleTextBlock',
-          firma: '(...) => string',
-          descripcion: 'Ejemplos de formulario reactivo (TypeScript y HTML).',
+          name: 'getFormExampleBlock / getReactiveFormTitle / getHTMLFormExampleTextBlock',
+          signature: '(...) => string',
+          description: 'Ejemplos de formulario reactivo (TypeScript y HTML).',
         },
       ],
     },
     {
       id: 'imports',
-      orden: 1,
-      titulo: 'Imports',
-      etiqueta: 'Source',
+      order: 1,
+      title: 'Imports',
+      label: 'Source',
       color: 'info',
-      descripcion:
+      description:
         'Módulos externos y utilidades compartidas que usa el archivo.',
       helpers: [
         {
-          nombre: 'Storybook documentation blocks',
-          firma:
+          name: 'Storybook documentation blocks',
+          signature:
             'Controls, Description, Heading, Primary, Title <- @storybook/addon-docs/blocks',
-          descripcion:
+          description:
             'Componentes que forman la página y vista previa de la documentación de Storybook.',
         },
         {
-          nombre: 'React element creation',
-          firma: 'createElement <- react',
-          descripcion:
+          name: 'React element creation',
+          signature: 'createElement <- react',
+          description:
             'Crea los elementos de Storybook devueltos por los helpers de estructura.',
         },
         {
-          nombre: 'Shared list formatter',
-          firma: 'getListingOnOneLine <- shared/logic/utils',
-          descripcion:
+          name: 'Shared list formatter',
+          signature: 'getListingOnOneLine <- shared/logic/utils',
+          description:
             'Formatea listados en una línea para los bloques de variables y fundamentos.',
         },
         {
-          nombre: 'Foundation color tokens',
-          firma:
+          name: 'Foundation color tokens',
+          signature:
             'BMB_*_COLOR_LIST <- shared/types/foundations/colors/color-type',
-          descripcion:
+          description:
             'Aporta las listas de color base, MiTec, creative, semantic y alert.',
         },
       ],
     },
     {
       id: 'types-and-interfaces',
-      orden: 2,
-      titulo: 'Tipos e interfaces',
-      etiqueta: 'API',
+      order: 2,
+      title: 'Tipos e interfaces',
+      label: 'API',
       color: 'success',
-      descripcion:
+      description:
         'Contratos exportados y tipos internos usados para modelar eventos, historias y variables.',
       helpers: [
         {
-          nombre: 'Contratos exportados',
-          firma:
+          name: 'Contratos exportados',
+          signature:
             'IBmbOnEvent · IBmbStoryLink · IBmbStoryType · IBmbOnEventType',
-          descripcion:
+          description:
             'Tipos disponibles para describir eventos, enlaces a historias, categorías de historia y eventos emitidos.',
         },
         {
-          nombre: 'Contratos internos',
-          firma: 'IBmbVariableDesc · IBmbParentArchitectureType',
-          descripcion:
+          name: 'Contratos internos',
+          signature: 'IBmbVariableDesc · IBmbParentArchitectureType',
+          description:
             'Interfaces privadas que describen variables de diseño y relaciones entre arquitecturas DOM.',
         },
       ],
     },
     {
       id: 'name-and-link-utilities',
-      orden: 6,
-      titulo: 'Utilidades de nombres y enlaces',
-      etiqueta: 'Utilidad',
+      order: 6,
+      title: 'Utilidades de nombres y enlaces',
+      label: 'Utilidad',
       color: 'warning',
-      descripcion:
+      description:
         'Normaliza nombres y crea enlaces o marcado plegable para la documentación.',
       helpers: [
         {
-          nombre: 'getFormatName',
-          firma: '(name, separator = "", replace = "") => string',
-          descripcion:
+          name: 'getFormatName',
+          signature: '(name, separator = "", replace = "") => string',
+          description:
             'Pone la primera letra en mayúscula y reemplaza el separador. Si recibe una expresión regular, solo aplica el reemplazo.',
         },
         {
-          nombre: 'generateLabel',
-          firma: '(inputName: string) => string',
-          descripcion:
+          name: 'generateLabel',
+          signature: '(inputName: string) => string',
+          description:
             'Convierte un nombre snake_case en una etiqueta con espacios.',
         },
         {
-          nombre: 'getStoryTitle',
-          firma: '(fullTitle: string) => string',
-          descripcion:
+          name: 'getStoryTitle',
+          signature: '(fullTitle: string) => string',
+          description:
             'Devuelve el último segmento del título de una historia.',
         },
         {
-          nombre: 'getStoryLink',
-          firma:
+          name: 'getStoryLink',
+          signature:
             '({ title, showFullLinkName, isPreURL, urlId, alias }) => string',
-          descripcion:
+          description:
             'Genera un enlace Markdown a otra historia; admite alias, ancla y prefijo de Storybook.',
         },
         {
-          nombre: 'getAccordionDetail',
-          firma: '(title, content) => string',
-          descripcion:
+          name: 'getAccordionDetail',
+          signature: '(title, content) => string',
+          description:
             'Envuelve contenido en el acordeón de documentación basado en details y summary.',
         },
       ],
     },
     {
       id: 'events',
-      orden: 7,
-      titulo: 'Eventos',
-      etiqueta: 'API',
+      order: 7,
+      title: 'Eventos',
+      label: 'API',
       color: 'info',
-      descripcion: 'Construcción de ejemplos para handlers y eventos.',
+      description: 'Construcción de ejemplos para handlers y eventos.',
       helpers: [
         {
-          nombre: 'getOnEvent',
-          firma:
+          name: 'getOnEvent',
+          signature:
             '(name, paramName, type = "MouseEvent", isHandle = false, additionalBlock = "") => IBmbOnEvent',
-          descripcion:
+          description:
             'Genera el handler y el valor de la propiedad. Con type="void" omite el parámetro $event.',
         },
       ],
     },
     {
       id: 'dom-architecture-sections',
-      orden: 9,
-      titulo: 'Secciones de arquitectura DOM',
-      etiqueta: 'Estructura',
+      order: 9,
+      title: 'Secciones de arquitectura DOM',
+      label: 'Estructura',
       color: 'success',
-      descripcion: 'Helpers que generan ejemplos de estructura DOM.',
+      description: 'Helpers que generan ejemplos de estructura DOM.',
       helpers: [
         {
-          nombre: 'getArchitectureSection',
-          firma:
+          name: 'getArchitectureSection',
+          signature:
             '(architectureBlock, { storyType, parentArchitecture }) => string',
-          descripcion:
+          description:
             'Crea la sección DOM Architecture, convierte el HTML en blockquote y enlaza las arquitecturas padre.',
         },
         {
-          nombre: 'getCheckboxOrRadialArchitecture',
-          firma: '(type: string) => string',
-          descripcion:
+          name: 'getCheckboxOrRadialArchitecture',
+          signature: '(type: string) => string',
+          description:
             'Devuelve el marcado de arquitectura compartido por checkbox y radial.',
         },
       ],
     },
     {
       id: 'typography-and-design-tokens-foundations',
-      orden: 12,
-      titulo: 'Tipografía y tokens de diseño (fundamentos)',
-      etiqueta: 'Fundamentos',
+      order: 12,
+      title: 'Tipografía y tokens de diseño (fundamentos)',
+      label: 'Fundamentos',
       color: 'info',
-      descripcion:
+      description:
         'Descripciones y ejemplos para tipografía, espaciado, variables CSS y fundamentos.',
       helpers: [
         {
-          nombre:
-            'SPACING_DESCRIPTION / TYPOGRAPHY_DESCRIPTION / FONT_FAMILY_DESCRIPTION',
-          firma: 'string',
-          descripcion:
+          name: 'SPACING_DESCRIPTION / TYPOGRAPHY_DESCRIPTION / FONT_FAMILY_DESCRIPTION',
+          signature: 'string',
+          description:
             'Textos reutilizables para explicar spacing, tipografía y la familia Poppins.',
         },
         {
-          nombre:
-            'getFoundationDescriptions / getHelpDescriptionForGeneratingVariables',
-          firma: '(element, ...) => string',
-          descripcion:
+          name: 'getFoundationDescriptions / getHelpDescriptionForGeneratingVariables',
+          signature: '(element, ...) => string',
+          description:
             'Genera descripciones de fundamentos y guía para la herramienta de variables.',
         },
         {
-          nombre: 'getTypographyDetail',
-          firma: '(isCompleteDetail = true) => string',
-          descripcion:
+          name: 'getTypographyDetail',
+          signature: '(isCompleteDetail = true) => string',
+          description:
             'Documenta la familia tipográfica y su escala de tamaños, en formato completo o compacto.',
         },
         {
-          nombre: 'getVariableDetail',
-          firma:
+          name: 'getVariableDetail',
+          signature:
             '(element, classes, list, definitionClass, size, ...) => string',
-          descripcion:
+          description:
             'Genera un ejemplo HTML de una variable o clase CSS y puede ilustrar estilos heredados.',
         },
         {
-          nombre: 'getVariableAndClassesSizes',
-          firma: '(element: string) => string',
-          descripcion:
+          name: 'getVariableAndClassesSizes',
+          signature: '(element: string) => string',
+          description:
             'Lista tamaños de espaciado y sus equivalencias aproximadas en píxeles.',
         },
         {
-          nombre: 'getSandboxConsiderationsDocumentation',
-          firma: '(element, introductionContent, content, ...) => string',
-          descripcion:
+          name: 'getSandboxConsiderationsDocumentation',
+          signature: '(element, introductionContent, content, ...) => string',
+          description:
             'Combina recomendaciones de variables, advertencias, detalles de implementación y la sección Sandbox.',
         },
       ],
     },
     {
       id: 'angular-providers',
-      orden: 13,
-      titulo: 'Providers de Angular',
-      etiqueta: 'Angular',
+      order: 13,
+      title: 'Providers de Angular',
+      label: 'Angular',
       color: 'success',
-      descripcion: 'Ejemplos de registro de providers Bamboo en Angular.',
+      description: 'Ejemplos de registro de providers Bamboo en Angular.',
       helpers: [
         {
-          nombre:
-            'getProviderBlockExample / getProviderExample / getProviderTypescriptExample',
-          firma: '(bambooProviderName, additionalDetail?) => string',
-          descripcion:
+          name: 'getProviderBlockExample / getProviderExample / getProviderTypescriptExample',
+          signature: '(bambooProviderName, additionalDetail?) => string',
+          description:
             'Genera el arreglo providers, un snippet breve o un ejemplo completo de app.config.ts.',
         },
       ],
     },
     {
       id: 'description-generators-for-component-variants',
-      orden: 14,
-      titulo: 'Generadores de descripción para variantes de componentes',
-      etiqueta: 'Componentes',
+      order: 14,
+      title: 'Generadores de descripción para variantes de componentes',
+      label: 'Componentes',
       color: 'warning',
-      descripcion:
+      description:
         'Generadores completos de documentación para variantes especializadas.',
       helpers: [
         {
-          nombre:
-            'getContainerButtonComponentDescription / getActionMenuItemComponentDescription',
-          firma:
+          name: 'getContainerButtonComponentDescription / getActionMenuItemComponentDescription',
+          signature:
             '({ selectorName, variantName, componentName, parentName? }) => string',
-          descripcion:
+          description:
             'Construye descripción general, restricciones y ejemplos para variantes de Container button y Action menu.',
         },
       ],
     },
     {
       id: 'color-list',
-      orden: 15,
-      titulo: 'Lista de colores',
-      etiqueta: 'Fundamentos',
+      order: 15,
+      title: 'Lista de colores',
+      label: 'Fundamentos',
       color: 'info',
-      descripcion: 'Tokens de color combinados para las herramientas de docs.',
+      description: 'Tokens de color combinados para las herramientas de docs.',
       helpers: [
         {
-          nombre: 'colorList',
-          firma: 'string[]',
-          descripcion:
+          name: 'colorList',
+          signature: 'string[]',
+          description:
             'Combina las listas de color base, MiTec, creative, semantic y alert.',
         },
       ],
     },
     {
       id: 'documentation-checklist-internal-comment',
-      orden: 16,
-      titulo: 'Checklist de documentación (comentario interno)',
-      etiqueta: 'Interno',
+      order: 16,
+      title: 'Checklist de documentación (comentario interno)',
+      label: 'Interno',
       color: 'warning',
-      descripcion:
+      description:
         'El comentario al final de utils.ts conserva la lista de verificación y snippets para autores de historias.',
       helpers: [
         {
-          nombre: 'Checklist de una historia',
-          firma:
+          name: 'Checklist de una historia',
+          signature:
             'TOC · Tabs · Name · Description · DOM · Restrictions · Forms · TS/HTML · Properties/Events · Variants',
-          descripcion:
+          description:
             'Verifica tabla de contenido, tabs, nombre, descripción, arquitectura DOM, restricciones, formularios reactivos, ejemplos, propiedades/eventos y plantillas de variantes.',
         },
         {
-          nombre: 'Snippets de metadatos',
-          firma: "controls.exclude · tags: ['!autodocs']",
-          descripcion:
+          name: 'Snippets de metadatos',
+          signature: "controls.exclude · tags: ['!autodocs']",
+          description:
             'El comentario también conserva plantillas de descripción y llamadas de ejemplo para helpers de eventos.',
         },
       ],
