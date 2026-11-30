@@ -1,11 +1,11 @@
 ---
-title: Example Reference
-description: A reference page in my new Starlight docs site.
+title: Referencia de ejemplo
+description: Página de referencia de la documentación técnica de Bamboo.
 ---
 
-Reference pages are ideal for outlining how things work in terse and clear terms.
-Less concerned with telling a story or addressing a specific use case, they should give a comprehensive outline of what you're documenting.
+Las páginas de referencia explican de forma concisa y clara cómo funciona algo.
+En lugar de centrarse en una historia o caso de uso, ofrecen una descripción completa del tema documentado.
 
-## Further reading
+## Lecturas adicionales
 
-- Read [about reference](https://diataxis.fr/reference/) in the Diátaxis framework
+- Consulta la sección sobre [documentación de referencia](https://diataxis.fr/reference/) del marco Diátaxis.

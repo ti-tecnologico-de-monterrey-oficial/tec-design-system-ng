@@ -56,6 +56,19 @@ describe('BranchesAndPrWorkflowsComponent', () => {
   });
 
   describe('renderizado', () => {
+    it('should render English workflow content and documentation link', () => {
+      fixture.componentRef.setInput('locale', 'en');
+      fixture.detectChanges();
+
+      const texto = host.textContent ?? '';
+      expect(texto).toContain('Ticket workflow');
+      expect(texto).toContain('Step 1');
+      expect(texto).toContain('When can I delete the ticket branch?');
+      expect(host.querySelector('bmb-text-link a')?.getAttribute('href')).toBe(
+        'https://docs.github.com/en/pull-requests',
+      );
+    });
+
     it('should render the main title and subtitle', () => {
       const texto = host.textContent ?? '';
       expect(texto).toContain('Flujo de trabajo por ticket');
@@ -63,8 +76,8 @@ describe('BranchesAndPrWorkflowsComponent', () => {
     });
 
     it('should render the three branch tags', () => {
-      const etiquetas = Array.from(host.querySelectorAll('bmb-tag')).map(
-        (t) => t.textContent?.trim(),
+      const etiquetas = Array.from(host.querySelectorAll('bmb-tag')).map((t) =>
+        t.textContent?.trim(),
       );
       expect(etiquetas).toHaveLength(3);
       for (const rama of ['develop', 'DS-XXXX', 'feature-prod']) {
@@ -88,8 +101,8 @@ describe('BranchesAndPrWorkflowsComponent', () => {
     });
 
     it('should render the steps in order', () => {
-      const badges = Array.from(host.querySelectorAll('bmb-badge')).map(
-        (b) => b.textContent?.trim(),
+      const badges = Array.from(host.querySelectorAll('bmb-badge')).map((b) =>
+        b.textContent?.trim(),
       );
       expect(badges).toEqual(['Paso 1', 'Paso 2', 'Paso 3']);
     });

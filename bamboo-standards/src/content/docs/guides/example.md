@@ -1,11 +1,11 @@
 ---
-title: Example Guide
-description: A guide in my new Starlight docs site.
+title: Guía de ejemplo
+description: Guía de introducción a la documentación técnica de Bamboo.
 ---
 
-Guides lead a user through a specific task they want to accomplish, often with a sequence of steps.
-Writing a good guide requires thinking about what your users are trying to do.
+Las guías ayudan a completar una tarea concreta, normalmente mediante una secuencia de pasos.
+Para escribir una guía útil, primero identifica qué necesita lograr la persona que la consulta.
 
-## Further reading
+## Lecturas adicionales
 
-- Read [about how-to guides](https://diataxis.fr/how-to-guides/) in the Diátaxis framework
+- Consulta la sección sobre [guías prácticas](https://diataxis.fr/how-to-guides/) del marco Diátaxis.

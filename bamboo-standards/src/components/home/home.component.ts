@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { BmbBadgeComponent } from '../../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
 import {
   BmbCardComponent,
@@ -36,8 +36,8 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
     <div class="not-content" bmbVerticalLayout gapSize="l">
       <div bmbVerticalLayoutItem>
         <bmb-title
-          componentTitle="Documentación técnica de Bamboo"
-          subtitle="Guías, estándares y flujos de trabajo para construir con el Design System del Tec de Monterrey"
+          [componentTitle]="copy.title"
+          [subtitle]="copy.subtitle"
           titleSize="1"
         />
       </div>
@@ -54,7 +54,10 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
               borderRadius="m"
             >
               <bmb-card-header>
-                <bmb-badge [text]="tarjeta.etiqueta" [appearance]="tarjeta.color" />
+                <bmb-badge
+                  [text]="tarjeta.etiqueta"
+                  [appearance]="tarjeta.color"
+                />
                 <bmb-title [componentTitle]="tarjeta.titulo" titleSize="4" />
               </bmb-card-header>
               <bmb-card-content>
@@ -81,7 +84,11 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
 
       <div bmbVerticalLayoutItem>
         <div bmbVerticalLayout gapSize="s">
-          <bmb-title bmbVerticalLayoutItem componentTitle="Recursos" titleSize="3" />
+          <bmb-title
+            bmbVerticalLayoutItem
+            [componentTitle]="copy.resourcesTitle"
+            titleSize="3"
+          />
           <div bmbVerticalLayoutItem>
             <div bmbLayout gapSize="m" margin="none">
               @for (recurso of recursos; track recurso.titulo) {
@@ -114,56 +121,93 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
   `,
 })
 export class HomeComponent {
+  @Input() locale: 'es' | 'en' = 'es';
+
+  get copy() {
+    return this.locale === 'en'
+      ? {
+          title: 'Bamboo Technical Documentation',
+          subtitle:
+            'Guides, standards, and workflows for building with Tecnológico de Monterrey’s Design System',
+          resourcesTitle: 'Resources',
+        }
+      : {
+          title: 'Documentación técnica de Bamboo',
+          subtitle:
+            'Guías, estándares y flujos de trabajo para construir con el Design System del Tec de Monterrey',
+          resourcesTitle: 'Recursos',
+        };
+  }
+
   // bmb-text-link trata las rutas relativas con routerLink, que no existe en Astro.
   // Una URL absoluta genera un <a href> normal.
   enlaceAbsoluto(ruta: string): string {
     return new URL(ruta, window.location.origin).href;
   }
 
-  readonly destacadas = [
-    {
-      etiqueta: 'Guía',
-      color: 'info',
-      titulo: 'Flujo de ramas y PR',
-      descripcion:
-        'Cómo llevar un ticket desde la rama de trabajo hasta develop pasando por feature-prod y QA.',
-      enlaceTexto: 'Ver flujo',
-      enlace: '/guides/branches-and-pr-workflows/',
-    },
-    {
-      etiqueta: 'Guía',
-      color: 'success',
-      titulo: 'Primeros pasos',
-      descripcion:
-        'Conoce la estructura de la documentación y cómo se organizan las guías técnicas.',
-      enlaceTexto: 'Empezar',
-      enlace: '/guides/example/',
-    },
-    {
-      etiqueta: 'Referencia',
-      color: 'warning',
-      titulo: 'Referencia técnica',
-      descripcion:
-        'Consulta convenciones, nomenclaturas y detalles de implementación de los componentes.',
-      enlaceTexto: 'Ver referencia',
-      enlace: '/reference/example/',
-    },
-  ];
+  get destacadas() {
+    const english = this.locale === 'en';
+    const prefix = english ? '/en' : '';
 
-  readonly recursos = [
-    {
-      titulo: 'Repositorio',
-      descripcion: 'Código fuente de las librerías Angular y React de Bamboo.',
-      enlaceTexto: 'Abrir en GitHub',
-      enlace: 'https://github.com/ti-tecnologico-de-monterrey-oficial/tec-design-system-ng',
-      target: '_blank' as const,
-    },
-    {
-      titulo: 'Documentación de Starlight',
-      descripcion: 'Referencia del framework con el que se construye este sitio.',
-      enlaceTexto: 'Ir a Starlight',
-      enlace: 'https://starlight.astro.build',
-      target: '_blank' as const,
-    },
-  ];
+    return [
+      {
+        etiqueta: english ? 'Guide' : 'Guía',
+        color: 'info',
+        titulo: english ? 'Branch and PR workflow' : 'Flujo de ramas y PR',
+        descripcion: english
+          ? 'Move a ticket from its working branch to develop through feature-prod and QA.'
+          : 'Cómo llevar un ticket desde la rama de trabajo hasta develop pasando por feature-prod y QA.',
+        enlaceTexto: english ? 'View workflow' : 'Ver flujo',
+        enlace: `${prefix}/guides/branches-and-pr-workflows/`,
+      },
+      {
+        etiqueta: english ? 'Guide' : 'Guía',
+        color: 'success',
+        titulo: english ? 'Getting started' : 'Primeros pasos',
+        descripcion: english
+          ? 'Learn how the technical guides are organized and how to navigate the documentation.'
+          : 'Conoce la estructura de la documentación y cómo se organizan las guías técnicas.',
+        enlaceTexto: english ? 'Get started' : 'Empezar',
+        enlace: `${prefix}/guides/example/`,
+      },
+      {
+        etiqueta: english ? 'Reference' : 'Referencia',
+        color: 'warning',
+        titulo: english ? 'Technical reference' : 'Referencia técnica',
+        descripcion: english
+          ? 'Find conventions, naming guidance, and implementation details for components.'
+          : 'Consulta convenciones, nomenclaturas y detalles de implementación de los componentes.',
+        enlaceTexto: english ? 'View reference' : 'Ver referencia',
+        enlace: `${prefix}/reference/example/`,
+      },
+    ];
+  }
+
+  get recursos() {
+    const english = this.locale === 'en';
+
+    return [
+      {
+        titulo: english ? 'Repository' : 'Repositorio',
+        descripcion: english
+          ? 'Source code for Bamboo’s Angular and React libraries.'
+          : 'Código fuente de las librerías Angular y React de Bamboo.',
+        enlaceTexto: english ? 'Open on GitHub' : 'Abrir en GitHub',
+        enlace:
+          'https://github.com/ti-tecnologico-de-monterrey-oficial/tec-design-system-ng',
+        target: '_blank' as const,
+      },
+      {
+        titulo: english
+          ? 'Starlight documentation'
+          : 'Documentación de Starlight',
+        descripcion: english
+          ? 'Reference for the framework used to build this site.'
+          : 'Referencia del framework con el que se construye este sitio.',
+        enlaceTexto: english ? 'Visit Starlight' : 'Ir a Starlight',
+        enlace: 'https://starlight.astro.build',
+        target: '_blank' as const,
+      },
+    ];
+  }
 }

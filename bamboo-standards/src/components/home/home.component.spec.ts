@@ -62,6 +62,17 @@ describe('HomeComponent', () => {
   });
 
   describe('renderizado', () => {
+    it('should render English content and locale-prefixed links', () => {
+      fixture.componentRef.setInput('locale', 'en');
+      fixture.detectChanges();
+
+      expect(host.textContent).toContain('Bamboo Technical Documentation');
+      expect(host.textContent).toContain('Resources');
+      expect(component.destacadas[0].enlace).toBe(
+        '/en/guides/branches-and-pr-workflows/',
+      );
+    });
+
     it('should render the main title', () => {
       expect(host.textContent).toContain('Documentación técnica de Bamboo');
     });
@@ -100,8 +111,8 @@ describe('HomeComponent', () => {
     });
 
     it('should render internal links as real anchors (no router in Astro)', () => {
-      const hrefs = Array.from(host.querySelectorAll('bmb-text-link a')).map((a) =>
-        a.getAttribute('href'),
+      const hrefs = Array.from(host.querySelectorAll('bmb-text-link a')).map(
+        (a) => a.getAttribute('href'),
       );
       for (const tarjeta of component.destacadas) {
         expect(hrefs).toContain(component.enlaceAbsoluto(tarjeta.enlace));
@@ -109,13 +120,15 @@ describe('HomeComponent', () => {
     });
 
     it('should open internal links in the same tab', () => {
-      const ancla = host.querySelector('bmb-card bmb-text-link a') as HTMLAnchorElement;
+      const ancla = host.querySelector(
+        'bmb-card bmb-text-link a',
+      ) as HTMLAnchorElement;
       expect(ancla.getAttribute('target')).toBe('_self');
     });
 
     it('should open external links in a new tab safely', () => {
-      const externo = Array.from(host.querySelectorAll('bmb-text-link a')).find((a) =>
-        a.getAttribute('href')?.startsWith('https://starlight'),
+      const externo = Array.from(host.querySelectorAll('bmb-text-link a')).find(
+        (a) => a.getAttribute('href')?.startsWith('https://starlight'),
       ) as HTMLAnchorElement;
       expect(externo.getAttribute('target')).toBe('_blank');
       expect(externo.getAttribute('rel')).toContain('noopener');
@@ -158,7 +171,9 @@ describe('HomeComponent', () => {
       const cards = fixture.debugElement.queryAll(By.css('bmb-card'));
       for (const card of cards) {
         expect(card.injector.get(BmbLayoutItemDirective)).toBeTruthy();
-        expect(card.nativeElement.parentElement.classList).toContain('bmb_layout');
+        expect(card.nativeElement.parentElement.classList).toContain(
+          'bmb_layout',
+        );
       }
     });
 

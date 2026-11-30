@@ -31,7 +31,14 @@ export default defineConfig({
   integrations: [
     angular({ vite: { tsconfig: './tsconfig.angular.json' } }),
     starlight({
-      title: 'My Docs',
+      title: {
+        es: 'Documentación técnica de Bamboo',
+        en: 'Bamboo Technical Documentation',
+      },
+      locales: {
+        root: { label: 'Español', lang: 'es' },
+        en: { label: 'English', lang: 'en' },
+      },
       social: [
         {
           icon: 'github',
@@ -41,15 +48,24 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'Guides',
+          label: 'Guías',
+          translations: { en: 'Guides' },
           items: [
-            // Each item here is one entry in the navigation menu.
-            { label: 'Example Guide', slug: 'guides/example' },
-            { label: 'Flujo de ramas y PR', slug: 'guides/branches-and-pr-workflows' },
+            {
+              label: 'Guía de ejemplo',
+              translations: { en: 'Example Guide' },
+              slug: 'guides/example',
+            },
+            {
+              label: 'Flujo de ramas y Pull Requests',
+              translations: { en: 'Branch and Pull Request workflow' },
+              slug: 'guides/branches-and-pr-workflows',
+            },
           ],
         },
         {
-          label: 'Reference',
+          label: 'Referencia',
+          translations: { en: 'Reference' },
           items: [{ autogenerate: { directory: 'reference' } }],
         },
       ],
