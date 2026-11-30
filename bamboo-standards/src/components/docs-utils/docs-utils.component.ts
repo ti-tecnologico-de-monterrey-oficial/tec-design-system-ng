@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { BmbBadgeComponent } from '../../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
 import {
   BmbCardComponent,
@@ -48,14 +48,11 @@ export interface IDocsUtilsGroup {
   template: `
     <div class="not-content" bmbVerticalLayout gapSize="l">
       <div bmbVerticalLayoutItem>
-        <bmb-title
-          componentTitle="Utilidades de documentación"
-          subtitle="Helpers de docs/utils/utils.ts que generan el contenido Markdown de las historias de Storybook"
-        />
+        <bmb-title [componentTitle]="copy.title" [subtitle]="copy.subtitle" />
       </div>
 
       <div bmbVerticalLayoutItem>
-        <bmb-simple-text [text]="introduccion" [showFullText]="true" />
+        <bmb-simple-text [text]="copy.introduction" [showFullText]="true" />
       </div>
 
       <bmb-divider bmbVerticalLayoutItem />
@@ -82,12 +79,12 @@ export interface IDocsUtilsGroup {
                 >
                   <bmb-badge
                     bmbLayoutItem
-                    [text]="grupo.etiqueta"
+                    [text]="groupLabel(grupo)"
                     [appearance]="grupo.color"
                   />
                   <bmb-title
                     bmbLayoutItem
-                    [componentTitle]="grupo.titulo"
+                    [componentTitle]="groupTitle(grupo)"
                     titleSize="4"
                   />
                 </section>
@@ -96,7 +93,7 @@ export interface IDocsUtilsGroup {
                 <div bmbVerticalLayout gapSize="m">
                   <bmb-simple-text
                     bmbVerticalLayoutItem
-                    [text]="grupo.descripcion"
+                    [text]="groupDescription(grupo)"
                     [showFullText]="true"
                   />
                   @for (helper of grupo.helpers; track helper.nombre) {
@@ -110,7 +107,7 @@ export interface IDocsUtilsGroup {
                         <code bmbVerticalLayoutItem>{{ helper.firma }}</code>
                         <bmb-simple-text
                           bmbVerticalLayoutItem
-                          [text]="helper.descripcion"
+                          [text]="helperDescription(grupo, helper)"
                           [showFullText]="true"
                         />
                       </div>
@@ -126,8 +123,180 @@ export interface IDocsUtilsGroup {
   `,
 })
 export class DocsUtilsComponent {
-  readonly introduccion =
-    'Cada helper devuelve una cadena Markdown que se coloca en parameters.docs.description.component de una historia. Se combinan entre sí: por ejemplo, getGeneralDescription usa getDeprecatedDesc y getGeneralDocDescription.';
+  @Input() locale: 'es' | 'en' = 'es';
+
+  get copy() {
+    return this.locale === 'en'
+      ? {
+          title: 'Documentation utilities',
+          subtitle:
+            'Helpers from docs/utils/utils.ts that generate Markdown content for Storybook stories',
+          introduction:
+            'Each helper returns a Markdown string used in parameters.docs.description.component for a story. Helpers can be composed; for example, getGeneralDescription uses getDeprecatedDesc and getGeneralDocDescription.',
+        }
+      : {
+          title: 'Utilidades de documentación',
+          subtitle:
+            'Helpers de docs/utils/utils.ts que generan el contenido Markdown de las historias de Storybook',
+          introduction:
+            'Cada helper devuelve una cadena Markdown que se coloca en parameters.docs.description.component de una historia. Se combinan entre sí: por ejemplo, getGeneralDescription usa getDeprecatedDesc y getGeneralDocDescription.',
+        };
+  }
+
+  private readonly englishGroups: Record<
+    string,
+    {
+      title: string;
+      label: string;
+      description: string;
+      helpers: Record<string, string>;
+    }
+  > = {
+    constantes: {
+      title: 'Constants',
+      label: 'Base',
+      description: 'Titles and blocks reused throughout the documentation.',
+      helpers: {
+        RELEVANT_TITLE:
+          'Emoji-prefixed headings for alerts such as Warning, Important, Note, Configuration, Example, Deprecated, and LTS.',
+        BlockquoteType:
+          'Blockquote markers (> [!WARNING], > [!NOTE], > [!CALLOUT]) that define each alert style.',
+        'DESIGN_SYSTEM_TITLE y títulos de sección':
+          'DESIGN_SYSTEM_TITLE and section headings',
+        TOC_OBJ:
+          'Table of contents configuration: includes h2 and h3 headings under “On this page”.',
+        colorList:
+          'Combined list of brand colors: base, MiTec, creative, semantic, and alert.',
+        'SPACING_DESCRIPTION / TYPOGRAPHY_DESCRIPTION / FONT_FAMILY_DESCRIPTION / FULLSCREEN_DESC':
+          'Reusable copy about spacing, typography, and fullscreen display.',
+      },
+    },
+    estructura: {
+      title: 'Page structure',
+      label: 'Storybook',
+      description:
+        'Storybook blocks that define the order of a documentation page.',
+      helpers: {
+        getPageStructureForFoundationStories:
+          'Returns Title, Description, Preview heading, Primary, and Controls for foundation stories.',
+        getPageStructureForTemplateStories:
+          'Returns the same page structure without Controls for template stories.',
+      },
+    },
+    formato: {
+      title: 'Formatting and attributes',
+      label: 'Utility',
+      description:
+        'Helpers for formatting names and building attributes shown in examples.',
+      helpers: {
+        getFormatName:
+          'Capitalizes the first letter and replaces the separator. A regular expression only performs the replacement.',
+        generateLabel: 'Converts a snake_case name into a label with spaces.',
+        'attributes / attributesText':
+          'attributes formats strings as key="value", functions as (key)=\'key($event)\', and other values as [key]. attributesText returns only test_text.',
+        getOnEvent:
+          'Builds an event handler example and property value. With type "void", it omits the $event parameter.',
+        getStoryTitle:
+          'Returns the last segment of a story title after the final slash.',
+        getStoryLink:
+          'Creates a Markdown link to another story’s documentation, with optional alias, anchor (urlId), and /?path= prefix.',
+        getAccordionDetail:
+          'Wraps content in the documentation accordion HTML using details and summary.',
+      },
+    },
+    alertas: {
+      title: 'Alerts and messages',
+      label: 'Content',
+      description: 'Reusable blockquotes and standard messages for components.',
+      helpers: {
+        getAlertBlockquote:
+          'Builds an alert blockquote from its type, title, and content.',
+        getDeprecatedDesc:
+          'Creates a deprecation notice. For properties, it also states that removal is planned for a future release.',
+        'getEmptyStateMessage / getOutOfModalUseMessage / getActionMenuAlert':
+          'Predefined messages for empty states, implementing outside Modal, and adding the #actionMenuItem tag.',
+        getTECParticularitiesMessage:
+          'Warns when an element is exclusive to the TEC brand, or TEC and TECMI, and cannot be used by other brands.',
+        'getFullScreenDesc / getElementUsesDesc / getReferenceRecommendationForVariable':
+          'Notes about fullscreen display, elements used in examples, and the variables documentation.',
+      },
+    },
+    descripciones: {
+      title: 'Descriptions and sections',
+      label: 'Content',
+      description:
+        'Building blocks for general descriptions, considerations, and technical references.',
+      helpers: {
+        getGeneralDescription:
+          'Creates the Description section with content, an optional general documentation link, and an optional deprecation notice.',
+        getGeneralDocDescription:
+          'Creates a Markdown link to general documentation with customizable link text.',
+        getGeneralComponentDescription:
+          'Builds a standard sentence describing a Bamboo component. Directive selectors are written without a hyphen.',
+        getSpecialSpecifications:
+          'Creates the Considerations / Restrictions section.',
+        'getTechnicalDocReferences / getTechnicalOneReference':
+          'Builds a list of links to technical documentation. getTechnicalOneReference is the shortcut for a single reference.',
+        getFieldDescription:
+          'Standard description for form fields, including validation, error messages, and tooltips.',
+        'getLandingGeneralDesc / getStandaloneGeneralDesc':
+          'Descriptions for Landing and Stand-alone site templates with their reference links.',
+        getAuxiliaryDescription:
+          'Explains how an auxiliary element complements its main component.',
+        getGridGeneratorLink:
+          'Creates the section linking to the grid generator tool.',
+        'getFoundationDescriptions / getHelpDescriptionForGeneratingVariables':
+          'Copy for foundation pages and the variable-generation tool.',
+      },
+    },
+    ejemplos: {
+      title: 'Architecture and code examples',
+      label: 'Code',
+      description:
+        'Helpers for DOM architecture and TypeScript/HTML usage examples.',
+      helpers: {
+        getArchitectureSection:
+          'Creates the DOM Architecture section, formats its HTML as a blockquote, and links parent architectures.',
+        getCheckboxOrRadialArchitecture:
+          'Shared DOM architecture for checkbox and radial controls.',
+        'getBasicExampleBlock / getDescribeTypeTextBlock / getTypescriptExampleTextBlock':
+          'Builds a basic example with a TypeScript block followed by an HTML block.',
+        'getFormExampleBlock / getReactiveFormTitle / getHTMLFormExampleTextBlock':
+          'Builds TypeScript and HTML examples for reactive forms.',
+        'getTypographyDetail / getVariableAndClassesSizes / getVariableDetail / getSandboxConsiderationsDocumentation':
+          'Documents typography and CSS variables, including sizes, classes, and sandbox considerations.',
+        'getProviderExample / getProviderTypescriptExample / getProviderBlockExample':
+          'Examples for registering a Bamboo provider in app.config.ts.',
+        'getContainerButtonComponentDescription / getActionMenuItemComponentDescription':
+          'Complete descriptions for Container button variants and Action menu items.',
+      },
+    },
+  };
+
+  groupTitle(group: IDocsUtilsGroup): string {
+    return this.locale === 'en'
+      ? (this.englishGroups[group.id]?.title ?? group.titulo)
+      : group.titulo;
+  }
+
+  groupLabel(group: IDocsUtilsGroup): string {
+    return this.locale === 'en'
+      ? (this.englishGroups[group.id]?.label ?? group.etiqueta)
+      : group.etiqueta;
+  }
+
+  groupDescription(group: IDocsUtilsGroup): string {
+    return this.locale === 'en'
+      ? (this.englishGroups[group.id]?.description ?? group.descripcion)
+      : group.descripcion;
+  }
+
+  helperDescription(group: IDocsUtilsGroup, helper: IDocsUtilsHelper): string {
+    return this.locale === 'en'
+      ? (this.englishGroups[group.id]?.helpers[helper.nombre] ??
+          helper.descripcion)
+      : helper.descripcion;
+  }
 
   readonly grupos: IDocsUtilsGroup[] = [
     {

@@ -7,21 +7,46 @@ import {
   attributesText,
   colorList,
   generateLabel,
+  getActionMenuAlert,
+  getActionMenuItemComponentDescription,
   getAccordionDetail,
   getAlertBlockquote,
+  getArchitectureSection,
+  getAuxiliaryDescription,
+  getBasicExampleBlock,
+  getCheckboxOrRadialArchitecture,
+  getContainerButtonComponentDescription,
   getDeprecatedDesc,
+  getFieldDescription,
   getFormatName,
+  getFoundationDescriptions,
+  getFormExampleBlock,
+  getGeneralDocDescription,
   getGeneralComponentDescription,
   getGeneralDescription,
+  getGridGeneratorLink,
+  getHelpDescriptionForGeneratingVariables,
+  getHTMLFormExampleTextBlock,
+  getLandingGeneralDesc,
   getOnEvent,
+  getOutOfModalUseMessage,
   getPageStructureForFoundationStories,
   getPageStructureForTemplateStories,
   getProviderBlockExample,
+  getProviderExample,
+  getProviderTypescriptExample,
+  getReactiveFormTitle,
+  getSandboxConsiderationsDocumentation,
   getSpecialSpecifications,
+  getStandaloneGeneralDesc,
   getStoryLink,
   getStoryTitle,
   getTECParticularitiesMessage,
+  getTypographyDetail,
   getTechnicalOneReference,
+  getTypescriptExampleTextBlock,
+  getVariableAndClassesSizes,
+  getVariableDetail,
 } from '../../../../docs/utils/utils';
 
 describe('docs/utils/utils', () => {
@@ -268,6 +293,108 @@ describe('docs/utils/utils', () => {
 
     it('should mention the design system title', () => {
       expect(DESIGN_SYSTEM_TITLE).toBe('***Bamboo***');
+    });
+  });
+
+  describe('helpers complementarios de documentación', () => {
+    it('should create contextual descriptions and reusable links', () => {
+      expect(getLandingGeneralDesc('Principal')).toContain(
+        'Landing - Principal',
+      );
+      expect(getStandaloneGeneralDesc('Portal')).toContain(
+        'Stand alone sites - Portal',
+      );
+      expect(getGeneralDocDescription('/guia', 'Guía general')).toContain(
+        '[Guía general](/guia)',
+      );
+      expect(getAuxiliaryDescription('Button', 'Icon')).toContain(
+        '***Icon*** is the auxiliary',
+      );
+      expect(getGridGeneratorLink()).toContain(
+        '/docs/dev-tools-grid-generator--documentation',
+      );
+    });
+
+    it('should describe fields and generate foundation guidance', () => {
+      expect(
+        getFieldDescription('input', 'capture a name', '/fields'),
+      ).toContain('validations, error messages');
+      expect(getFoundationDescriptions('spacing')).toContain(
+        'collection of spacing variables',
+      );
+      expect(getHelpDescriptionForGeneratingVariables('spacing')).toContain(
+        'interactive tool',
+      );
+    });
+
+    it('should generate architecture and form examples', () => {
+      const architecture = getArchitectureSection('<b>item</b>', {
+        storyType: 'organism',
+        parentArchitecture: [
+          { bmbNameLink: 'button', documentationLink: 'Components/Button' },
+        ],
+      });
+      expect(architecture).toContain(
+        'Represents the structure of the organism',
+      );
+      expect(architecture).toContain(
+        '[bmb-button - Button - DOM Architecture]',
+      );
+      expect(getCheckboxOrRadialArchitecture('checkbox')).toContain(
+        'bmb_checkbox-box',
+      );
+      expect(getTypescriptExampleTextBlock('BmbButton')).toContain(
+        "from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
+      );
+      expect(getBasicExampleBlock('BmbButton')).toContain('BmbButton');
+      expect(getReactiveFormTitle('BmbInput')).toContain('BmbInput');
+      expect(
+        getHTMLFormExampleTextBlock('<bmb-input formControlName="name" />'),
+      ).toContain('<form [formGroup]="userForm"');
+      expect(
+        getFormExampleBlock('BmbInput', 'name', '', '<bmb-input />'),
+      ).toContain('<bmb-input />');
+    });
+
+    it('should render provider and component-variant examples', () => {
+      expect(getProviderExample('BmbProvider')).toContain('BmbProvider');
+      expect(
+        getProviderTypescriptExample('BmbProvider', 'provider detail'),
+      ).toContain('provider detail');
+      expect(
+        getContainerButtonComponentDescription({
+          selectorName: 'primary',
+          variantName: 'primary',
+          componentName: 'BmbContainerButton',
+        }),
+      ).toContain('BmbContainerButton');
+      expect(
+        getActionMenuItemComponentDescription({
+          selectorName: 'link',
+          variantName: 'link',
+          componentName: 'BmbActionMenuItem',
+        }),
+      ).toContain('BmbActionMenuItem');
+      expect(getActionMenuAlert()).toContain('#actionMenuItem');
+      expect(getOutOfModalUseMessage()).toContain('outside of ***Modal***');
+    });
+
+    it('should document typography and CSS variable guidance', () => {
+      expect(getTypographyDetail(false)).toContain('Poppins-Light');
+      expect(getTypographyDetail()).toContain('Font Sizes');
+      expect(
+        getVariableDetail(
+          'padding',
+          'bmb_padding-4',
+          'padding',
+          'bmb-padding-{padding}',
+          '{padding}',
+        ),
+      ).toContain('class="bmb_padding-4"');
+      expect(getVariableAndClassesSizes('padding')).toContain('- xxs: ≈2px');
+      expect(
+        getSandboxConsiderationsDocumentation('padding', 'Intro', 'Details'),
+      ).toContain('### Sandbox');
     });
   });
 });

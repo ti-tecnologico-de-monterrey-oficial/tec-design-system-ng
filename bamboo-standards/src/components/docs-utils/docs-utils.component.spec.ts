@@ -58,9 +58,38 @@ describe('DocsUtilsComponent', () => {
         expect(exportados).toContain(nombre);
       }
     });
+
+    it('should document every exported helper function', () => {
+      const helpersDocumentados = new Set(
+        component.grupos
+          .flatMap((grupo) => grupo.helpers)
+          .flatMap((helper) => helper.nombre.split(/\s*\/\s*/))
+          .filter((nombre) => /^[A-Za-z_]+$/.test(nombre)),
+      );
+      const helpersExportados = Object.entries(docsUtils)
+        .filter(([, value]) => typeof value === 'function')
+        .map(([nombre]) => nombre);
+
+      expect(
+        helpersExportados.filter((nombre) => !helpersDocumentados.has(nombre)),
+      ).toEqual([]);
+    });
   });
 
   describe('renderizado', () => {
+    it('should render English titles and helper descriptions', () => {
+      fixture.componentRef.setInput('locale', 'en');
+      fixture.detectChanges();
+
+      const texto = host.textContent ?? '';
+      expect(texto).toContain('Documentation utilities');
+      expect(texto).toContain('Constants');
+      expect(texto).toContain(
+        'Each helper returns a Markdown string used in parameters.docs.description.component',
+      );
+      expect(texto).toContain('Capitalizes the first letter');
+    });
+
     it('should render the title and subtitle', () => {
       const texto = host.textContent ?? '';
       expect(texto).toContain('Utilidades de documentación');
