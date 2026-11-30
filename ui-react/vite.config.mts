@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
 import * as path from 'path';
 
+const DIST_DIR = path.resolve(import.meta.dirname, '../dist/ui-react');
+
 export default defineConfig(() => ({
   root: import.meta.dirname,
   cacheDir: '../node_modules/.vite/ui-react',
@@ -14,33 +16,24 @@ export default defineConfig(() => ({
   plugins: [
     react(),
     {
-      name: 'copy-root-markdown',
+      name: 'copy-static-assets',
       closeBundle() {
-        const outDir = path.resolve(import.meta.dirname, '../dist/ui-react');
-        fs.mkdirSync(outDir, { recursive: true });
+        fs.mkdirSync(DIST_DIR, { recursive: true });
         for (const file of fs.readdirSync(import.meta.dirname)) {
           if (file.endsWith('.md')) {
             fs.copyFileSync(
               path.join(import.meta.dirname, file),
-              path.join(outDir, file),
+              path.join(DIST_DIR, file),
             );
           }
         }
-      },
-    },
-    {
-      name: 'copy-shared-assets',
-      closeBundle() {
-        const source = path.resolve(import.meta.dirname, '../shared/assets');
-        const target = path.resolve(
-          import.meta.dirname,
-          '../dist/ui-react/assets/shared',
-        );
 
+        const source = path.resolve(import.meta.dirname, '../shared/assets');
         if (!fs.existsSync(source)) {
           return;
         }
 
+        const target = path.join(DIST_DIR, 'assets/shared');
         fs.mkdirSync(path.dirname(target), { recursive: true });
         fs.cpSync(source, target, { recursive: true });
       },
@@ -54,7 +47,7 @@ export default defineConfig(() => ({
   // Configuration for building your library.
   // See: https://vite.dev/guide/build.html#library-mode
   build: {
-    outDir: '../dist/ui-react',
+    outDir: DIST_DIR,
     emptyOutDir: true,
     reportCompressedSize: true,
     commonjsOptions: {
