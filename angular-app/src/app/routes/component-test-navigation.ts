@@ -24,42 +24,42 @@ export const navigationTest: ComponentGroupTest[] = [
         items: [
           {
             label: 'Action icon',
-            url: '/pages/buttons/action-icon',
+            url: '/sandbox/pages/buttons/action-icon',
             icon: 'widgets',
           },
           {
             label: 'Bookmark',
-            url: '/pages/bookmark',
+            url: '/sandbox/pages/bookmark',
             icon: 'bookmark',
           },
           {
             label: 'Button icon',
-            url: '/pages/button-icon',
+            url: '/sandbox/pages/button-icon',
             icon: 'widgets',
           },
           {
             label: 'Card button',
-            url: '/pages/buttons/card-button',
+            url: '/sandbox/pages/buttons/card-button',
             icon: 'widgets',
           },
           {
             label: 'Container button (Default)',
-            url: '/pages/buttons/container-button-default',
+            url: '/sandbox/pages/buttons/container-button-default',
             icon: 'widgets',
           },
           {
             label: 'Interactive icon',
-            url: '/pages/buttons/interactive-icon',
+            url: '/sandbox/pages/buttons/interactive-icon',
             icon: 'widgets',
           },
           {
             label: 'Fab',
-            url: '/pages/fab',
+            url: '/sandbox/pages/fab',
             icon: 'mode_standby',
           },
           {
             label: 'Text link',
-            url: '/pages/text-link',
+            url: '/sandbox/pages/text-link',
             icon: 'arrow_forward',
           },
         ],
@@ -70,112 +70,112 @@ export const navigationTest: ComponentGroupTest[] = [
         items: [
           {
             label: 'Home section',
-            url: '/pages/containers/home-section',
+            url: '/sandbox/pages/containers/home-section',
             icon: 'widgets',
           },
           {
             label: 'Alert center detail',
-            url: '/pages/alert-center-detail',
+            url: '/sandbox/pages/alert-center-detail',
             icon: 'widgets',
           },
           {
             label: 'Advertisement card',
-            url: '/pages/containers/advertisement-card',
+            url: '/sandbox/pages/containers/advertisement-card',
             icon: 'widgets',
           },
           {
             label: 'AI Chat bubble',
-            url: '/pages/containers/ai-chat-bubble',
+            url: '/sandbox/pages/containers/ai-chat-bubble',
             icon: 'widgets',
           },
           {
             label: 'AI Chat card',
-            url: '/pages/containers/ai-chat-card',
+            url: '/sandbox/pages/containers/ai-chat-card',
             icon: 'widgets',
           },
           {
             label: 'AIChatCardAttachment',
-            url: '/pages/ai-chat-card-attachment',
+            url: '/sandbox/pages/ai-chat-card-attachment',
             icon: 'attach_file',
           },
           {
             label: 'Divider',
-            url: '/pages/divider',
+            url: '/sandbox/pages/divider',
             icon: 'horizontal_rule',
           },
           {
             label: 'Evaluation rubric',
-            url: '/pages/containers/evaluation-rubric',
+            url: '/sandbox/pages/containers/evaluation-rubric',
             icon: 'widgets',
           },
           {
             label: 'Filter card',
-            url: '/pages/containers/filter-card',
+            url: '/sandbox/pages/containers/filter-card',
             icon: 'widgets',
           },
           {
             label: 'Generic card',
-            url: '/pages/card',
+            url: '/sandbox/pages/card',
             icon: 'badge',
           },
           {
             label: 'Header mobile',
-            url: '/pages/containers/header-mobile',
+            url: '/sandbox/pages/containers/header-mobile',
             icon: 'widgets',
           },
           {
             label: 'Hito card',
-            url: '/pages/containers/hito-card',
+            url: '/sandbox/pages/containers/hito-card',
             icon: 'widgets',
           },
           {
             label: 'Home card',
-            url: '/pages/home-card',
+            url: '/sandbox/pages/home-card',
             icon: 'dashboard',
           },
           {
             label: 'Media card',
-            url: '/pages/media-card',
+            url: '/sandbox/pages/media-card',
             icon: 'image',
           },
           {
             label: 'Modal',
-            url: '/pages/containers/modal',
+            url: '/sandbox/pages/containers/modal',
             icon: 'widgets',
           },
           {
             label: 'Notification card',
-            url: '/pages/notification-card',
+            url: '/sandbox/pages/notification-card',
             icon: 'notifications',
           },
           {
             label: 'Profile card',
-            url: '/pages/containers/profile-card',
+            url: '/sandbox/pages/containers/profile-card',
             icon: 'widgets',
           },
           {
             label: 'Search card',
-            url: '/pages/containers/search-card',
+            url: '/sandbox/pages/containers/search-card',
             icon: 'widgets',
           },
           {
             label: 'Student activity card',
-            url: '/pages/student-activity-card',
+            url: '/sandbox/pages/student-activity-card',
             icon: 'school',
           },
           {
             label: 'Table lite',
-            url: '/pages/containers/table-lite',
+            url: '/sandbox/pages/containers/table-lite',
             icon: 'widgets',
           },
           {
             label: 'Tables',
-            url: '/pages/containers/tables',
+            url: '/sandbox/pages/containers/tables',
             icon: 'widgets',
           },
           {
             label: 'ToTP prompt',
-            url: '/pages/containers/totp-prompt',
+            url: '/sandbox/pages/containers/totp-prompt',
             icon: 'widgets',
           },
         ],
@@ -185,62 +185,62 @@ export const navigationTest: ComponentGroupTest[] = [
         items: [
           {
             label: 'Date picker range',
-            url: '/pages/inputs/date-picker-range',
+            url: '/sandbox/pages/inputs/date-picker-range',
             icon: 'widgets',
           },
           {
             label: 'Phone number',
-            url: '/pages/inputs/phone-number',
+            url: '/sandbox/pages/inputs/phone-number',
             icon: 'widgets',
           },
           {
             label: 'Text input with tags',
-            url: '/pages/inputs/text-input-with-tags',
+            url: '/sandbox/pages/inputs/text-input-with-tags',
             icon: 'widgets',
           },
           {
             label: 'Date picker',
-            url: '/pages/inputs/date-picker',
+            url: '/sandbox/pages/inputs/date-picker',
             icon: 'widgets',
           },
           {
             label: 'Dropdown',
-            url: '/pages/inputs/dropdown',
+            url: '/sandbox/pages/inputs/dropdown',
             icon: 'widgets',
           },
           {
             label: 'Dropzone',
-            url: '/pages/inputs/dropzone',
+            url: '/sandbox/pages/inputs/dropzone',
             icon: 'widgets',
           },
           {
             label: 'AI Chat bar',
-            url: '/pages/inputs/ai-chat-bar',
+            url: '/sandbox/pages/inputs/ai-chat-bar',
             icon: 'widgets',
           },
           {
             label: 'Text editor',
-            url: '/pages/inputs/text-editor',
+            url: '/sandbox/pages/inputs/text-editor',
             icon: 'widgets',
           },
           {
             label: 'Form validator',
-            url: '/pages/inputs/form-validator',
+            url: '/sandbox/pages/inputs/form-validator',
             icon: 'widgets',
           },
           {
             label: 'Input',
-            url: '/pages/input',
+            url: '/sandbox/pages/input',
             icon: 'edit_note',
           },
           {
             label: 'Switch',
-            url: '/pages/switch',
+            url: '/sandbox/pages/switch',
             icon: 'toggle_on',
           },
           {
             label: 'Search input',
-            url: '/pages/search-input',
+            url: '/sandbox/pages/search-input',
             icon: 'search',
           },
         ],
@@ -251,37 +251,37 @@ export const navigationTest: ComponentGroupTest[] = [
         items: [
           {
             label: '# Dropdown menu',
-            url: '/page/dropdown-menu',
+            url: '/sandbox/page/dropdown-menu',
             icon: 'more_vert',
           },
           {
             label: 'Bottom navigation bar',
-            url: '/pages/menus/bottom-navigation-bar',
+            url: '/sandbox/pages/menus/bottom-navigation-bar',
             icon: 'widgets',
           },
           {
             label: 'Action menu',
-            url: '/pages/menus/action-menu',
+            url: '/sandbox/pages/menus/action-menu',
             icon: 'widgets',
           },
           {
             label: 'Chevron title selector',
-            url: '/pages/menus/chevron-title-selector',
+            url: '/sandbox/pages/menus/chevron-title-selector',
             icon: 'widgets',
           },
           {
             label: 'FAB Overlay drawer',
-            url: '/pages/menus/fab-overlay-drawer',
+            url: '/sandbox/pages/menus/fab-overlay-drawer',
             icon: 'widgets',
           },
           {
             label: 'Inner header',
-            url: '/pages/menus/inner-header',
+            url: '/sandbox/pages/menus/inner-header',
             icon: 'widgets',
           },
           {
             label: 'Top bar',
-            url: '/pages/menus/top-bar',
+            url: '/sandbox/pages/menus/top-bar',
             icon: 'widgets',
           },
         ],
@@ -291,47 +291,47 @@ export const navigationTest: ComponentGroupTest[] = [
         items: [
           {
             label: 'Status icon',
-            url: '/pages/icon-status',
+            url: '/sandbox/pages/icon-status',
             icon: 'widgets',
           },
           {
             label: 'Paginator',
-            url: '/pages/status-indicators/paginator',
+            url: '/sandbox/pages/status-indicators/paginator',
             icon: 'widgets',
           },
           {
             label: 'Multi dot paginator',
-            url: '/pages/status-indicators/multi-dot-paginator',
+            url: '/sandbox/pages/status-indicators/multi-dot-paginator',
             icon: 'widgets',
           },
           {
             label: 'Progress bar',
-            url: '/pages/status-indicators/progress-bar',
+            url: '/sandbox/pages/status-indicators/progress-bar',
             icon: 'widgets',
           },
           {
             label: 'Focus element',
-            url: '/pages/focus-element',
+            url: '/sandbox/pages/focus-element',
             icon: 'center_focus_strong',
           },
           {
             label: 'Loading screen',
-            url: '/pages/loader',
+            url: '/sandbox/pages/loader',
             icon: 'hourglass_empty',
           },
           {
             label: 'Progress circle',
-            url: '/pages/progress-circle',
+            url: '/sandbox/pages/progress-circle',
             icon: 'donut_large',
           },
           {
             label: 'Toast',
-            url: '/pages/toast',
+            url: '/sandbox/pages/toast',
             icon: 'info',
           },
           {
             label: 'Balance overview',
-            url: '/pages/balance-overview',
+            url: '/sandbox/pages/balance-overview',
             icon: 'account_balance_wallet',
           },
         ],
@@ -341,22 +341,22 @@ export const navigationTest: ComponentGroupTest[] = [
         items: [
           {
             label: 'Academic progress',
-            url: '/pages/visual-labels/academic-progress',
+            url: '/sandbox/pages/visual-labels/academic-progress',
             icon: 'widgets',
           },
           {
             label: 'Step progress bar',
-            url: '/pages/step-progress-bar',
+            url: '/sandbox/pages/step-progress-bar',
             icon: 'steppers',
           },
           {
             label: 'Tooltip',
-            url: '/pages/tooltip',
+            url: '/sandbox/pages/tooltip',
             icon: 'help',
           },
           {
             label: 'Tabs',
-            url: '/pages/tabs',
+            url: '/sandbox/pages/tabs',
             icon: 'tab',
           },
         ],
@@ -368,12 +368,12 @@ export const navigationTest: ComponentGroupTest[] = [
     items: [
       {
         label: 'Box icon',
-        url: '/pages/box-icon',
+        url: '/sandbox/pages/box-icon',
         icon: 'widgets',
       },
       {
         label: 'Portal',
-        url: '/pages/dev-tools/portal',
+        url: '/sandbox/pages/dev-tools/portal',
         icon: 'widgets',
       },
     ],
@@ -383,27 +383,27 @@ export const navigationTest: ComponentGroupTest[] = [
     items: [
       {
         label: 'Header mitec',
-        url: '/pages/internals/header-mitec',
+        url: '/sandbox/pages/internals/header-mitec',
         icon: 'widgets',
       },
       {
         label: 'Login content',
-        url: '/pages/internals/login-content',
+        url: '/sandbox/pages/internals/login-content',
         icon: 'widgets',
       },
       {
         label: 'Web templates',
-        url: '/pages/internals/web-templates',
+        url: '/sandbox/pages/internals/web-templates',
         icon: 'widgets',
       },
       {
         label: 'Title content template',
-        url: '/pages/internals/title-content-template',
+        url: '/sandbox/pages/internals/title-content-template',
         icon: 'widgets',
       },
       {
         label: 'Timestream',
-        url: '/pages/internals/timestream',
+        url: '/sandbox/pages/internals/timestream',
         icon: 'widgets',
       },
     ],
@@ -413,37 +413,37 @@ export const navigationTest: ComponentGroupTest[] = [
     items: [
       {
         label: 'Access to external link',
-        url: '/pages/organisms/access-to-external-link',
+        url: '/sandbox/pages/organisms/access-to-external-link',
         icon: 'widgets',
       },
       {
         label: 'Timestream card (full)',
-        url: '/pages/organisms/timestream-card-full',
+        url: '/sandbox/pages/organisms/timestream-card-full',
         icon: 'widgets',
       },
       {
         label: 'Login onboarding mobile',
-        url: '/pages/organisms/login-onboarding-mobile',
+        url: '/sandbox/pages/organisms/login-onboarding-mobile',
         icon: 'widgets',
       },
       {
         label: 'Account statement',
-        url: '/pages/organisms/account-statement',
+        url: '/sandbox/pages/organisms/account-statement',
         icon: 'widgets',
       },
       {
         label: 'Notification center',
-        url: '/pages/organisms/notification-center',
+        url: '/sandbox/pages/organisms/notification-center',
         icon: 'widgets',
       },
       {
         label: 'Grades',
-        url: '/pages/organisms/grades',
+        url: '/sandbox/pages/organisms/grades',
         icon: 'widgets',
       },
       {
         label: 'Calendar standard',
-        url: '/pages/organisms/calendar-standard',
+        url: '/sandbox/pages/organisms/calendar-standard',
         icon: 'widgets',
       },
     ],
@@ -454,7 +454,7 @@ export const navigationTest: ComponentGroupTest[] = [
     items: [
       {
         label: 'Sidebar',
-        url: '/pages/components/sidebar',
+        url: '/sandbox/pages/components/sidebar',
         icon: 'widgets',
       },
     ],
@@ -464,7 +464,7 @@ export const navigationTest: ComponentGroupTest[] = [
     items: [
       {
         label: 'Home card chat',
-        url: '/pages/deprecated/home-card-chat',
+        url: '/sandbox/pages/deprecated/home-card-chat',
         icon: 'widgets',
       },
     ],
@@ -474,7 +474,7 @@ export const navigationTest: ComponentGroupTest[] = [
     items: [
       {
         label: 'Mobile',
-        url: '/pages/templates/mobile',
+        url: '/sandbox/pages/templates/mobile',
         icon: 'widgets',
       },
     ],
@@ -492,7 +492,7 @@ export const navigationTest: ComponentGroupTest[] = [
     items: [
       {
         label: 'Digital ID',
-        url: '/pages/mitec-app/digital-id',
+        url: '/sandbox/pages/mitec-app/digital-id',
         icon: 'widgets',
       },
     ],
@@ -502,7 +502,7 @@ export const navigationTest: ComponentGroupTest[] = [
     items: [
       {
         label: 'Notice card',
-        url: '/pages/mitec-card/notice-card',
+        url: '/sandbox/pages/mitec-card/notice-card',
         icon: 'widgets',
       },
     ],
@@ -512,58 +512,58 @@ export const navigationTest: ComponentGroupTest[] = [
 
           {
             label: 'Generic card templates',
-            url: '/card-button',
+            url: '/sandbox/card-button',
             icon: 'smart_button',
           },
 
 
           {
             label: 'Home section (*old)',
-            url: '/pages/containers/home-section',
+            url: '/sandbox/pages/containers/home-section',
             icon: 'widgets',
           },
 
           {
             label: 'Header section',
-            url: '/pages/containers/header-section',
+            url: '/sandbox/pages/containers/header-section',
             icon: 'widgets',
           },
 
           {
             label: 'Item default',
-            url: '/pages/item-default',
+            url: '/sandbox/pages/item-default',
             icon: 'person',
           },
           {
             label: 'Item chevron',
-            url: '/pages/item-chevron',
+            url: '/sandbox/pages/item-chevron',
             icon: 'chevron_right',
           },
 
           {
             label: 'Simple header',
-            url: '/pages/simple-header',
+            url: '/sandbox/pages/simple-header',
             icon: 'title',
           },
 
           {
             label: 'Push notification',
-            url: '/pages/push-notification',
+            url: '/sandbox/pages/push-notification',
             icon: 'notification_important',
           },
           {
             label: 'Drag y Drop',
-            url: '/page/drag-drop',
+            url: '/sandbox/page/drag-drop',
             icon: 'swap_vert',
           },
           {
             label: 'Timestamp detail',
-            url: '/pages/timestamp-detail',
+            url: '/sandbox/pages/timestamp-detail',
             icon: 'timeline',
           },
           {
             label: 'List items',
-            url: '/pages/list-items',
+            url: '/sandbox/pages/list-items',
             icon: 'list',
           },
 */

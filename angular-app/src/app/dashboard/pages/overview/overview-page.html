@@ -1,0 +1,134 @@
+<bmb-multi-dot-paginator
+  componentTitle="Hola, Santiago"
+  subtitle="Tu agenda y tus notificaciones de hoy en un solo lugar."
+  [(selectedIndex)]="selectedColumn"
+>
+  <bmb-multi-dot-paginator-item>
+    <div bmbVerticalLayout layoutHeight="100%">
+    <bmb-home-card
+      bmbVerticalLayoutItem
+      [rowGrow]="1"
+      componentTitle="Mi agenda"
+      subtitle="Calendario"
+      icon="calendar_today"
+      bgIconAppearance="blue-primary"
+      [showRightButton]="true"
+      (onExpandClick)="openCalendar()"
+    >
+      @if (store.upcomingEvents().length) {
+      <p class="quick-view-status">
+        <strong>{{ store.todayEventCount() }}</strong>
+        {{ store.todayEventCount() === 1 ? 'evento hoy' : 'eventos hoy' }}
+      </p>
+      <ul class="quick-view-list">
+        @for (event of store.upcomingEvents(); track event.id) {
+        <li class="quick-view-list__item">
+          <span class="quick-view-list__date">
+            <strong>{{ event.start.toFormat('dd') }}</strong>
+            {{ event.start.setLocale('es').toFormat('LLL') }}
+          </span>
+          <span class="quick-view-list__body">
+            <span class="quick-view-list__title">{{ event.title }}</span>
+            <span class="quick-view-list__meta">
+              {{ event.start.toFormat('HH:mm') }} – {{
+              event.end.toFormat('HH:mm') }}@if (event.place) { · {{
+              event.place }} }
+            </span>
+          </span>
+        </li>
+        }
+      </ul>
+      } @else {
+      <div class="quick-view-empty">
+        <bmb-icon icon="event_available" [size]="32" />
+        <p>No tienes eventos próximos.</p>
+        <button type="button" bmbButton (click)="scheduleFirstReminder()">
+          Agendar recordatorio
+        </button>
+      </div>
+      }
+    </bmb-home-card>
+    </div>
+  </bmb-multi-dot-paginator-item>
+
+  <bmb-multi-dot-paginator-item>
+    <div bmbVerticalLayout layoutHeight="100%">
+    <bmb-home-card
+      bmbVerticalLayoutItem
+      [rowGrow]="1"
+      componentTitle="Notificaciones"
+      subtitle="Centro de notificaciones"
+      icon="notifications"
+      bgIconAppearance="red-primary"
+      [showRightButton]="true"
+      (onExpandClick)="openNotifications()"
+    >
+      @if (store.activeAlerts().length) {
+      <p class="quick-view-status">
+        <strong>{{ store.unreadCount() }}</strong> sin leer ·
+        <strong>{{ store.favoriteCount() }}</strong>
+        {{ store.favoriteCount() === 1 ? 'favorita' : 'favoritas' }}
+      </p>
+      <ul class="quick-view-list">
+        @for (alert of store.activeAlerts(); track alert.id) {
+        <li
+          class="quick-view-list__item"
+          [class.quick-view-list__item--unread]="!alert.isRead"
+        >
+          <span class="quick-view-list__dot" aria-hidden="true"></span>
+          <span class="quick-view-list__body">
+            <span class="quick-view-list__title">{{ alert.title }}</span>
+            <span class="quick-view-list__meta">
+              {{ alert.date }} · {{ alert.time }}@if (!alert.isRead) { · Sin
+              leer }
+            </span>
+          </span>
+        </li>
+        }
+      </ul>
+      } @else {
+      <div class="quick-view-empty">
+        <bmb-icon icon="notifications_off" [size]="32" />
+        <p>Estás al día. No tienes notificaciones.</p>
+      </div>
+      }
+    </bmb-home-card>
+    </div>
+  </bmb-multi-dot-paginator-item>
+
+  <bmb-multi-dot-paginator-item>
+    <div bmbVerticalLayout layoutHeight="100%">
+    <bmb-home-card
+      bmbVerticalLayoutItem
+      [rowGrow]="1"
+      componentTitle="Accesos rápidos"
+      subtitle="Servicios"
+      icon="apps"
+      bgIconAppearance="green-light"
+      [showRightButton]="false"
+    >
+      <nav class="quick-view-services" aria-label="Accesos rápidos">
+        <bmb-interactive-icon
+          icon="calendar_today"
+          appearance="blue"
+          componentTitle="Calendario"
+          link="/calendar"
+        />
+        <bmb-interactive-icon
+          icon="notifications"
+          appearance="red"
+          componentTitle="Notificaciones"
+          link="/notifications"
+          [dotNotification]="store.unreadCount() || undefined"
+        />
+        <bmb-interactive-icon
+          icon="science"
+          appearance="purple"
+          componentTitle="Sandbox"
+          link="/sandbox"
+        />
+      </nav>
+    </bmb-home-card>
+    </div>
+  </bmb-multi-dot-paginator-item>
+</bmb-multi-dot-paginator>

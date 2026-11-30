@@ -1,0 +1,27 @@
+<div bmbVerticalLayout layoutHeight="100%">
+<bmb-home-card
+  bmbVerticalLayoutItem
+  [rowGrow]="1"
+  componentTitle="Notificaciones"
+  subtitle="Centro de notificaciones"
+  icon="notifications"
+  bgIconAppearance="red-primary"
+  leftIcon="chevron_left"
+  [actionHeaders]="headerActions"
+  [showRightButton]="true"
+  [isExpanded]="true"
+  contentPadding="s"
+  (onBack)="flow.backToOverview()"
+  (onExpandClick)="flow.backToOverview()"
+>
+  <div class="full-screen-slot">
+    <bmb-alert-center
+      [tabsName]="tabs"
+      [emptyStateData]="emptyState"
+      [enableSwipe]="true"
+      (showAlertDetail)="handleShowAlert($event)"
+      (navigationBarEvents)="store.applyFooterEvent($event)"
+    />
+  </div>
+</bmb-home-card>
+</div>
