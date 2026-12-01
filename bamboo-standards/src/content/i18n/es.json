@@ -1,0 +1,13 @@
+{
+  "search.label": "Buscar",
+  "search.cancelLabel": "Cancelar",
+  "themeSelect.accessibleLabel": "Cambiar tema",
+  "languageSelect.accessibleLabel": "Cambiar idioma",
+  "menuButton.accessibleLabel": "Abrir menú",
+  "sidebarNav.accessibleLabel": "Navegación principal",
+  "tableOfContents.onThisPage": "En esta página",
+  "page.editLink": "Editar esta página",
+  "page.previousLink": "Anterior",
+  "page.nextLink": "Siguiente",
+  "404.text": "No se encontró la página. Revisa la URL o usa el buscador."
+}

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Branch and Pull Request workflow</title>
+  <desc id="d">Ticket branch DS-XXXX starts from develop, merges into feature-prod through a pull request for testing and QA, then merges into develop through a second pull request for deployment.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="context-stroke" />
+    </marker>
+  </defs>
+
+  <rect width="1000" height="600" fill="#ffffff" />
+
+  <g>
+    <rect x="20" y="50" width="960" height="120" rx="12" fill="#eaf6ee" />
+    <rect x="20" y="180" width="960" height="120" rx="12" fill="#eef1fb" />
+    <rect x="20" y="310" width="960" height="120" rx="12" fill="#fff4e0" />
+    <rect x="20" y="440" width="960" height="120" rx="12" fill="#f3f4f8" />
+  </g>
+
+  <g font-size="18" font-weight="700">
+    <text x="40" y="115" fill="#1b7a3d">develop</text>
+    <text x="40" y="245" fill="#2f3a8f">DS-XXXX</text>
+    <text x="40" y="375" fill="#b86e00">feature-prod</text>
+    <text x="40" y="505" fill="#4a4f63">Release</text>
+  </g>
+  <g font-size="13" fill="#5b6075">
+    <text x="40" y="136">Deployment branch</text>
+    <text x="40" y="266">Ticket branch (Jira)</text>
+    <text x="40" y="396">Testing and QA</text>
+    <text x="40" y="526">Published version</text>
+  </g>
+
+  <line x1="230" y1="110" x2="880" y2="110" stroke="#1b7a3d" stroke-width="4" marker-end="url(#arrow)" />
+  <circle cx="230" cy="110" r="9" fill="#1b7a3d" />
+  <circle cx="720" cy="110" r="9" fill="#1b7a3d" />
+  <path d="M230 110 C230 170 300 170 300 240" fill="none" stroke="#1b7a3d" stroke-width="4" marker-end="url(#arrow)" />
+
+  <line x1="300" y1="240" x2="640" y2="240" stroke="#2f3a8f" stroke-width="4" />
+  <g fill="#2f3a8f">
+    <circle cx="300" cy="240" r="9" />
+    <circle cx="370" cy="240" r="7" />
+    <circle cx="440" cy="240" r="9" />
+    <circle cx="510" cy="240" r="7" />
+    <circle cx="580" cy="240" r="7" />
+    <circle cx="640" cy="240" r="9" />
+  </g>
+  <text x="335" y="222" font-size="13" fill="#2f3a8f" text-anchor="middle">commits</text>
+
+  <path d="M440 240 L440 370" fill="none" stroke="#e08a00" stroke-width="4" marker-end="url(#arrow)" />
+  <rect x="452" y="288" width="112" height="28" rx="14" fill="#e08a00" />
+  <text x="508" y="307" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">PR 1 · review</text>
+
+  <rect x="420" y="355" width="300" height="50" rx="10" fill="#ffffff" stroke="#e08a00" stroke-width="3" />
+  <circle cx="440" cy="380" r="9" fill="#e08a00" />
+  <text x="580" y="386" font-size="15" font-weight="700" fill="#b86e00" text-anchor="middle">Testing + QA approval</text>
+
+  <path d="M640 240 C700 240 720 200 720 120" fill="none" stroke="#e08a00" stroke-width="4" marker-end="url(#arrow)" />
+  <rect x="728" y="165" width="112" height="28" rx="14" fill="#e08a00" />
+  <text x="784" y="184" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">PR 2 · review</text>
+
+  <path d="M720 110 C830 110 880 200 880 340 L880 500" fill="none" stroke="#1b7a3d" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#arrow)" />
+  <rect x="820" y="490" width="120" height="40" rx="20" fill="#1b7a3d" />
+  <text x="880" y="516" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Release R1</text>
+
+  <g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="190" cy="165" r="14" fill="#2f3a8f" /><text x="190" y="170">1</text>
+    <circle cx="400" cy="320" r="14" fill="#e08a00" /><text x="400" y="325">2</text>
+    <circle cx="684" cy="165" r="14" fill="#e08a00" /><text x="684" y="170">3</text>
+  </g>
+
+  <rect x="270" y="455" width="460" height="90" rx="10" fill="#ffffff" stroke="#c9cddd" />
+  <g font-size="14" fill="#2b2f40">
+    <text x="288" y="480" font-weight="700">Summary</text>
+    <text x="288" y="502">1. Branch DS-XXXX from develop and commit there.</text>
+    <text x="288" y="520">2. PR 1 to feature-prod: review, testing, and QA.</text>
+    <text x="288" y="538">3. PR 2 to develop: review and deployment. Keep the branch until then.</text>
+  </g>
+</svg>
