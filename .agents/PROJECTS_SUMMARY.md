@@ -6,7 +6,7 @@ This document describes the architecture, configuration, commands, and developme
 
 ## 1. General Monorepo Context
 
-*   **Technology**: **Nx** Workspace (v23.1.0).
+*   **Technology**: **Nx** Workspace (v24.1.0).
 *   **Package Manager**: **npm** (always prefix commands with `npm run` or use `npm exec nx ...`).
 *   **Purpose**: Unified design system ("Bamboo Design System") for Tecnológico de Monterrey, supporting multiple corporate brands/themes:
     *   **TEC** (Primary, corporate theme)
@@ -23,18 +23,18 @@ This document describes the architecture, configuration, commands, and developme
 The main standalone components library for the design system.
 
 *   **Location**: [`ui-angular/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-angular)
-*   **Framework**: Angular (supports multi-version from v18 to v21 in production; current dev environment is v22).
+*   **Framework**: Angular (published for v20, v21, and v22 using `package/v20.json`, `package/v21.json`, `package/v22.json` and `dockers/Dockerfile-{20,21,22}`; the current dev environment is v22).
 *   **Component Prefix**: `bmb` (e.g., `<bmb-button>`).
 *   **Build Tool**: `ng-packagr-lite` (generates the final package in `dist/ui-angular`).
 
 ### Key Directory Structure
 *   [`src/lib/components/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-angular/src/lib/components): Base directory for UI components.
-*   **`old/` Folders Reorganization**:
+*   **`old/` Folders**:
     > [!IMPORTANT]
-    > Many legacy components, directives, and services were moved to `old` subdirectories (e.g., `components/old/X` instead of `components/X`).
-    > When editing or creating `.stories.ts`, `.component.ts`, `.mdx`, or `.scss` files, verify whether the imported components reside under `old/` and adjust relative paths accordingly.
-*   [`src/lib/_shared/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-angular/src/lib/_shared): Copied logic, types, and visual assets from the root.
-    *   Automatically synchronized via `npm run dev:angular` or the Nx task `sync-shared`, which executes `node scripts/sync-angular-shared.mjs`.
+    > Legacy directives and services live in `old` subdirectories (`src/lib/directives/old/` and `src/lib/services/old/`). Components are no longer under `components/old/`; they live directly in `components/`.
+    > When editing or creating `.stories.ts`, `.component.ts`, `.mdx`, or `.scss` files, verify whether the imported directives or services reside under `old/` and adjust relative paths accordingly.
+*   [`src/lib/_shared/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-angular/src/lib/_shared): Copied logic, types, and styles from the root (assets are copied to `ui-angular/src/assets`).
+    *   Synchronized by the Nx task `ui-angular:sync-shared` (`node scripts/sync-angular-shared.mjs`), which the `ui-angular` `build` and `test` targets depend on. Run it manually with `npm exec nx run ui-angular:sync-shared`; `npm run dev:angular` and the Storybook scripts only run `ui-react:sync-shared`.
 
 ---
 
@@ -79,7 +79,7 @@ Always use the commands defined in the monorepo and prefix them with `npm run` o
 
 ### 5.1 Styles and Assets Path Depth
 *   Global styles and SCSS tokens reside in the root (`shared/assets/styles/...`).
-*   When components are moved to `old/`, the relative path depth changes (usually requiring an extra parent directory traverse `../` in `.component.scss` `@import` statements).
+*   When a file lives under an `old/` folder, the relative path depth changes (usually requiring an extra parent directory traverse `../` in `.scss` `@import` statements).
 
 ### 5.2 `.mdx` Documentation Location
 *   The general documentation folder [`docs/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/docs) is a **sibling** of `ui-angular/` and `ui-react/`.
@@ -100,4 +100,4 @@ Always use the commands defined in the monorepo and prefix them with `npm run` o
     ```
 
 ### 5.5 Automatic Synchronization of `_shared`
-*   Do not edit files under `ui-angular/src/lib/_shared/` directly. Manual modifications will be overwritten by `sync-angular-shared.mjs`. Always modify the source in `shared/` and run `npm run dev:angular` to propagate changes.
+*   Do not edit files under `ui-angular/src/lib/_shared/` directly. Manual modifications will be overwritten by `sync-angular-shared.mjs`. Always modify the source in `shared/` and run `npm exec nx run ui-angular:sync-shared` to propagate changes. Source files inside `ui-angular` (outside `.stories.ts`) must import shared code through relative `_shared` paths, not `@shared/*` aliases (`npm exec nx run ui-angular:check-shared-import-boundaries`).

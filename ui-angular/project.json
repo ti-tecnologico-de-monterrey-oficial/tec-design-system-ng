@@ -38,13 +38,7 @@
       "defaultConfiguration": "production"
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "dependsOn": ["sync-shared", "check-shared-import-boundaries"],
-      "options": {
-        "jestConfig": "ui-angular/jest.config.cts",
-        "tsConfig": "ui-angular/tsconfig.spec.json"
-      }
+      "dependsOn": ["sync-shared", "check-shared-import-boundaries"]
     },
     "lint": {
       "executor": "@nx/eslint:lint"
