@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { BmbAccordionSimpleTextComponent } from '../../../../ui-angular/src/lib/components/bmb-accordion/bmb-accordion-simple-text/bmb-accordion-simple-text.component';
 import { BmbBadgeComponent } from '../../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
 import { BmbImageComponent } from '../../../../ui-angular/src/lib/components/bmb-image/bmb-image.component';
 import {
@@ -14,12 +15,14 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
 import { BmbDividerComponent } from '../../../../ui-angular/src/lib/components/bmb-divider/bmb-divider.component';
 import { BmbSimpleTextComponent } from '../../../../ui-angular/src/lib/components/bmb-simple-text/bmb-simple-text.component';
 import { BmbTagComponent } from '../../../../ui-angular/src/lib/components/bmb-tags/bmb-tags.component';
+import { BmbTextLinkComponent } from '../../../../ui-angular/src/lib/components/bmb-text-link/bmb-text-link.component';
 import { BmbTitleComponent } from '../../../../ui-angular/src/lib/components/bmb-title/bmb-title.component';
 
 @Component({
   selector: 'bamboo-branches-and-pr-workflows',
   standalone: true,
   imports: [
+    BmbAccordionSimpleTextComponent,
     BmbBadgeComponent,
     BmbCardComponent,
     BmbCardHeaderComponent,
@@ -29,6 +32,7 @@ import { BmbTitleComponent } from '../../../../ui-angular/src/lib/components/bmb
     BmbImageComponent,
     BmbSimpleTextComponent,
     BmbTagComponent,
+    BmbTextLinkComponent,
     BmbTitleComponent,
     BmbLayoutDirective,
     BmbLayoutItemDirective,
@@ -119,38 +123,22 @@ import { BmbTitleComponent } from '../../../../ui-angular/src/lib/components/bmb
             titleSize="4"
           />
           @for (question of questions; track question.title) {
-            <details
+            <bmb-accordion-simple-text
               bmbVerticalLayoutItem
-              class="bmb_accordion-simple-text"
-            >
-              <summary
-                class="bmb_accordion-simple-text-wrapper-content"
-              >
-                {{ question.title }}
-              </summary>
-              <div class="bmb_accordion-simple-text-wrapper">
-                <bmb-simple-text
-                  [text]="question.text"
-                  [showFullText]="true"
-                />
-              </div>
-            </details>
+              [titleContent]="question.title"
+              [textContent]="question.text"
+            />
           }
         </div>
       </div>
 
-      <span class="bmb_text-link" bmbVerticalLayoutItem>
-        <a
-          class="bmb_text-link-item"
-          [href]="copy.pullRequestsUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span class="bmb_check-external-link-button-element bmb_text-link-text">
-            {{ copy.moreInfo }}
-          </span>
-        </a>
-      </span>
+      <bmb-text-link
+        bmbVerticalLayoutItem
+        [textLink]="copy.moreInfo"
+        [link]="copy.pullRequestsUrl"
+        target="_blank"
+        testId="branch-pull-requests-link"
+      />
     </div>
   `,
 })

@@ -74,7 +74,7 @@ describe('BranchesAndPrWorkflowsComponent', () => {
       expect(host.querySelector('bmb-image img')?.getAttribute('alt')).toBe(
         'Workflow diagram: branch DS-XXXX starts from develop, a first pull request merges it into feature-prod for testing and QA, and a second pull request merges it into develop for deployment.',
       );
-      expect(host.querySelector('.bmb_text-link a')?.getAttribute('href')).toBe(
+      expect(host.querySelector('bmb-text-link a')?.getAttribute('href')).toBe(
         'https://docs.github.com/en/pull-requests',
       );
     });
@@ -120,7 +120,7 @@ describe('BranchesAndPrWorkflowsComponent', () => {
     });
 
     it('should render one accordion per question', () => {
-      expect(host.querySelectorAll('details.bmb_accordion-simple-text')).toHaveLength(
+      expect(host.querySelectorAll('bmb-accordion-simple-text')).toHaveLength(
         component.questions.length,
       );
     });
@@ -138,7 +138,7 @@ describe('BranchesAndPrWorkflowsComponent', () => {
     });
 
     it('should render the external pull requests link in a new tab', () => {
-      const anchor = host.querySelector('.bmb_text-link a') as HTMLAnchorElement;
+      const anchor = host.querySelector('bmb-text-link a') as HTMLAnchorElement;
       expect(anchor.getAttribute('href')).toBe(
         'https://docs.github.com/es/pull-requests',
       );
