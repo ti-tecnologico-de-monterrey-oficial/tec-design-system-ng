@@ -1,7 +1,7 @@
 {
-  "name": "bamboo-angular-1-6-420-o-p0-candidato",
+  "name": "bamboo-design-system",
   "version": "1.0.0",
-  "description": "Button, Tabs y List group: API y ejemplos verificados; revisión de Carlos y aceptación en Antigravity pendientes.",
+  "description": "Skills y acceso MCP de Supernova para implementar Bamboo Design System en Angular, incluyendo los patrones de interacción oficiales.",
   "license": "MIT",
   "keywords": [
     "supernova",
@@ -10,8 +10,8 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Bamboo Angular 1.6.420-o — P0 candidato",
-    "shortDescription": "Button, Tabs y List group: API y ejemplos verificados; revisión de Carlos y aceptación en Antigravity pendientes.",
+    "displayName": "Bamboo Design System",
+    "shortDescription": "Skills y MCP de Supernova para implementar Bamboo en Angular y aplicar sus patrones de interacción.",
     "category": "Design systems",
     "capabilities": [
       "Read"

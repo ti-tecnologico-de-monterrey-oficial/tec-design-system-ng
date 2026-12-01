@@ -52,7 +52,7 @@ async function runDockerCommands(version) {
     // 4. Copy files from container
     await runCommand('docker', [
       'cp',
-      `temp-container-${version}:/ui-angular`,
+      `temp-container-${version}:/ui-angular/.`,
       `./dist/ui-angular-${version}`,
     ]);
     console.log('Files copied successfully');
