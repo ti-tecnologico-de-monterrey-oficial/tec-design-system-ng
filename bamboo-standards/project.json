@@ -55,7 +55,7 @@
         }
       ],
       "cache": true,
-      "dependsOn": ["sync"]
+      "dependsOn": ["sync", "ui-angular:sync-shared"]
     },
     "sync": {
       "executor": "nx:run-commands",

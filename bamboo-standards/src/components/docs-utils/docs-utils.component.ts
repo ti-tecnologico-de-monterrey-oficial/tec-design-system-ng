@@ -170,7 +170,7 @@ export class DocsUtilsComponent {
       label: 'Base',
       description: 'Titles and blocks reused throughout the documentation.',
       helpers: {
-        'DESIGN_SYSTEM_TITLE y títulos de sección':
+        'DESIGN_SYSTEM_TITLE and section title constants':
           'DESIGN_SYSTEM_TITLE and section headings',
         FULLSCREEN_DESC:
           'Reusable note explaining the fullscreen preview limitation in Storybook.',
