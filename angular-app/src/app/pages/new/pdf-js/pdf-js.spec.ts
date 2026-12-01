@@ -58,6 +58,7 @@ describe('PdfJs', () => {
         } as unknown as PdfTools['links'];
       });
     jest.spyOn(PdfTools.prototype, 'setDocument').mockResolvedValue();
+    jest.spyOn(PdfTools.prototype, 'showPage').mockResolvedValue();
     jest.spyOn(PdfTools.prototype, 'search').mockImplementation(() => {});
     jest.spyOn(PdfTools.prototype, 'editor').mockImplementation(() => {});
     jest.spyOn(PdfTools.prototype, 'editorColor').mockImplementation(() => {});
@@ -79,6 +80,9 @@ describe('PdfJs', () => {
     jest
       .spyOn(HTMLCanvasElement.prototype, 'getContext')
       .mockReturnValue({} as CanvasRenderingContext2D);
+    jest
+      .spyOn(HTMLCanvasElement.prototype, 'toDataURL')
+      .mockReturnValue('data:image/png;base64,');
     await TestBed.configureTestingModule({
       imports: [PdfJs],
       providers: [
@@ -202,11 +206,72 @@ describe('PdfJs', () => {
     expect(PdfTools.prototype.editor).toHaveBeenLastCalledWith('Draw');
     component.toggleHand();
     expect(component.handTool()).toBe(true);
-    component.toggleHand();
+    await component.setToolbarVariant('compact');
+    expect(component.zoom()).toBe(100);
+    expect(component.fit()).toBe('100%');
+    expect(PdfTools.prototype.setDocument).toHaveBeenLastCalledWith(
+      expect.anything(),
+      1,
+      '1',
+      0,
+      undefined,
+    );
+    fixture.detectChanges();
+    const toolbar = fixture.nativeElement.querySelector('.pdf-toolbar-compact');
+    expect(toolbar.querySelector('bmb-paginator')).not.toBeNull();
+    expect(
+      Array.from(toolbar.querySelectorAll('bmb-button-icon'), (button) =>
+        (button as Element).getAttribute('icon'),
+      ),
+    ).toEqual([
+      'rotate_left',
+      'rotate_right',
+      'upload_file',
+      'download',
+      'print',
+      'undo',
+      'redo',
+      'delete',
+      'save',
+    ]);
+    expect(
+      Array.from(toolbar.querySelectorAll('bmb-dropdown'), (field) =>
+        (field as Element).getAttribute('name'),
+      ),
+    ).toEqual(['pdf-editor', 'pdf-color']);
+    expect(toolbar.querySelector('bmb-input')).toBeNull();
     expect(component.handTool()).toBe(false);
+    expect(component.enhancedReady()).toBe(true);
     await component.setToolbarVariant('basic');
     expect(component.enhanced()).toBe(false);
     expect(getDocument).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows compact thumbnails, navigates to a page, and toggles the sidebar', async () => {
+    await fixture.componentInstance.setToolbarVariant('compact');
+    fixture.detectChanges();
+    const host: HTMLElement = fixture.nativeElement;
+    const toggle = host.querySelector<HTMLButtonElement>(
+      'button[aria-label="Page thumbnails"]',
+    )!;
+    const thumbnails = () =>
+      host.querySelectorAll<HTMLButtonElement>('.pdf-thumbnail-sidebar button');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(thumbnails()).toHaveLength(2);
+    expect(host.querySelector('.pdf-thumbnail-sidebar .bmb_btn-rounded')).toBeNull();
+    thumbnails()[1].click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.pageNumber()).toBe(2);
+    expect(thumbnails()[1].getAttribute('aria-current')).toBe('page');
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(thumbnails()).toHaveLength(0);
+    toggle.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(thumbnails()).toHaveLength(2);
   });
 
   it('falls back to basic viewing if the viewer module cannot initialize', async () => {
@@ -219,6 +284,24 @@ describe('PdfJs', () => {
     expect(fixture.componentInstance.error()).toContain(
       'Basic viewing is still available',
     );
+  });
+
+  it('draws the requested thumbnail page in Basic if advanced navigation fails', async () => {
+    const component = fixture.componentInstance;
+    await component.setToolbarVariant('compact');
+    jest
+      .mocked(PdfTools.prototype.showPage)
+      .mockRejectedValueOnce(new Error('Page did not render'));
+
+    await component.changePage(2);
+    fixture.detectChanges();
+
+    expect(component.toolbarVariant()).toBe('basic');
+    expect(component.pageNumber()).toBe(2);
+    expect(getPage).toHaveBeenLastCalledWith(2);
+    const canvas = component.canvas().nativeElement;
+    expect(canvas.closest('[hidden]')).toBeNull();
+    expect(render).toHaveBeenLastCalledWith(expect.objectContaining({ canvas }));
   });
 
   it('keeps the Basic preview until the advanced page has finished rendering', async () => {
@@ -243,6 +326,26 @@ describe('PdfJs', () => {
     fixture.detectChanges();
     expect(fallback.hidden).toBe(true);
     expect(fixture.componentInstance.enhancedReady()).toBe(true);
+  });
+
+  it('renders the current page in Basic if switching advanced variants fails', async () => {
+    const component = fixture.componentInstance;
+    await component.setToolbarVariant('full');
+    await component.changePage(2);
+    jest
+      .mocked(PdfTools.prototype.setDocument)
+      .mockRejectedValueOnce(new Error('Page did not render'));
+
+    await component.setToolbarVariant('compact');
+    fixture.detectChanges();
+
+    expect(component.toolbarVariant()).toBe('basic');
+    expect(component.pageNumber()).toBe(2);
+    expect(getPage).toHaveBeenLastCalledWith(2);
+    expect(render).toHaveBeenLastCalledWith(
+      expect.objectContaining({ canvas: component.canvas().nativeElement }),
+    );
+    expect(getDocument).toHaveBeenCalledTimes(1);
   });
 
   it('loads document properties and prevents stale panel results', async () => {

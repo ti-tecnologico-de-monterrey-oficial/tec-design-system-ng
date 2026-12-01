@@ -120,7 +120,7 @@
       aria-label="PDF toolbar variant"
       style="flex-wrap: wrap"
     >
-      @for (variant of toolbarVariants; track variant) {
+      @for (variant of toolbarVariantOptions; track variant) {
       <button
         bmbButton
         type="button"
@@ -129,8 +129,7 @@
         [disabled]="busy() || printing()"
         (click)="setToolbarVariant(variant)"
       >
-        {{ variant === 'basic' ? 'Basic' : variant === 'standard' ? 'Standard' :
-        'Full' }}
+        {{ toolbarVariants[variant] }}
       </button>
       }
     </div>
@@ -138,6 +137,7 @@
     <bmb-container>
       <nav
         class="pdf-toolbar"
+        [class.pdf-toolbar-compact]="toolbarVariant() === 'compact'"
         aria-label="PDF toolbar"
         [attr.aria-busy]="busy() || printing()"
       >
@@ -145,7 +145,7 @@
           <div
             class="pdf-toolbar-navigation"
             role="group"
-            aria-label="Page navigation and zoom"
+            aria-label="Page navigation"
           >
             <bmb-paginator
               [totalItems]="pageCount()"
@@ -153,7 +153,7 @@
               [currentPage]="pageNumber()"
               (pageChange)="changePage($event)"
             />
-            @if (toolbarVariant() !== 'basic') {
+            @if (toolbarVariant() === 'standard' || toolbarVariant() === 'full') {
             <div class="pdf-toolbar-field">
               <bmb-dropdown
                 label="Go to page"
@@ -165,6 +165,7 @@
               />
             </div>
             }
+            @if (toolbarVariant() !== 'compact') {
             <div class="pdf-toolbar-field">
               <bmb-dropdown
                 label="Zoom"
@@ -175,6 +176,7 @@
                 (onValueChange)="setFit($event)"
               />
             </div>
+            }
           </div>
           @if (toolbarVariant() !== 'basic') {
           <div class="pdf-toolbar-actions">
@@ -196,6 +198,7 @@
                 (onButtonClick)="rotateView(90)"
               />
             </div>
+            @if (toolbarVariant() !== 'compact') {
             <div
               class="pdf-toolbar-icons"
               role="group"
@@ -215,6 +218,7 @@
                 (onButtonClick)="toggleHand()"
               />
             </div>
+            }
             <div
               class="pdf-toolbar-icons"
               role="group"
@@ -242,7 +246,7 @@
           </div>
           }
         </div>
-        @if (toolbarVariant() !== 'basic') {
+        @if (toolbarVariant() === 'standard' || toolbarVariant() === 'full') {
         <div
           class="pdf-toolbar-search pdf-toolbar-row"
           role="group"
@@ -336,8 +340,15 @@
             </div>
           </div>
         </section>
-        <section class="pdf-toolbar-row" aria-label="Annotation tools">
+        }
+        @if (toolbarVariant() === 'full' || toolbarVariant() === 'compact') {
+        <section
+          [class.pdf-toolbar-row]="toolbarVariant() === 'full'"
+          aria-label="Annotation tools"
+        >
+          @if (toolbarVariant() === 'full') {
           <h3 class="pdf-toolbar-heading font-bold-4">Annotations</h3>
+          }
           <div class="pdf-toolbar-annotations">
             <div class="pdf-toolbar-field">
               <bmb-dropdown
@@ -359,7 +370,7 @@
                 (onValueChange)="setEditorColor($event)"
               />
             </div>
-            @if (editorTool() === 'Text') {
+            @if (toolbarVariant() === 'full' && editorTool() === 'Text') {
             <div class="pdf-toolbar-field">
               <bmb-dropdown
                 label="Text size"
@@ -369,7 +380,7 @@
                 (onValueChange)="setEditorSize($event)"
               />
             </div>
-            } @if (editorTool() === 'Draw') {
+            } @if (toolbarVariant() === 'full' && editorTool() === 'Draw') {
             <div class="pdf-toolbar-field">
               <bmb-dropdown
                 label="Stroke width"
@@ -420,6 +431,21 @@
             </div>
           </div>
         </section>
+        }
+        @if (toolbarVariant() === 'compact') {
+        <button
+          bmbButton
+          class="pdf-thumbnail-toggle"
+          type="button"
+          size="micro"
+          icon="view_sidebar"
+          aria-label="Page thumbnails"
+          [title]="panel() === 'Thumbnails' ? 'Hide page thumbnails' : 'Show page thumbnails'"
+          [attr.aria-pressed]="panel() === 'Thumbnails'"
+          [appearance]="panel() === 'Thumbnails' ? 'primary' : 'secondary-outlined'"
+          [disabled]="busy() || printing()"
+          (click)="toggleThumbnails()"
+        ></button>
         }
       </nav>
     </bmb-container>
@@ -478,10 +504,10 @@
           <p>This document has no {{ panel().toLowerCase() }} to display.</p>
           }
         </div>
-        } @if (panel() === 'Thumbnails' && pageCount() > 8) {
+        } @if (panel() === 'Thumbnails' && pageCount() > thumbnailsPerBatch) {
         <bmb-paginator
           [totalItems]="pageCount()"
-          [itemsPerPage]="8"
+          [itemsPerPage]="thumbnailsPerBatch"
           [currentPage]="thumbnailBatch()"
           (pageChange)="showPanel('Thumbnails', $event)"
         />
@@ -504,21 +530,64 @@
       >
         <bmb-container>
           <div
-            class="pdf-bamboo-enhanced"
-            [style.height.px]="layout() === 'Single page' && spread() === 'One page' ? enhancedHeight() : null"
+            class="pdf-viewer-layout"
+            [class.pdf-viewer-layout-with-thumbnails]="toolbarVariant() === 'compact' && panel() === 'Thumbnails'"
           >
+            @if (toolbarVariant() === 'compact' && panel() === 'Thumbnails') {
+            <aside class="pdf-thumbnail-sidebar" aria-label="Page thumbnails">
+              <div
+                class="pdf-thumbnail-sidebar-content"
+                [attr.aria-busy]="panelLoading()"
+              >
+                @if (panelLoading()) {
+                <bmb-loader
+                  [showInline]="true"
+                  componentTitle="Loading page thumbnails"
+                />
+                } @else {
+                @for (item of documentItems(); track item.page) {
+                <button
+                  bmbButton
+                  type="button"
+                  [class.bmb_btn-rounded]="false"
+                  [appearance]="item.page === pageNumber() ? 'primary' : 'secondary-outlined'"
+                  [attr.aria-current]="item.page === pageNumber() ? 'page' : null"
+                  [disabled]="busy() || printing()"
+                  (click)="changePage(item.page!)"
+                >
+                  <img [src]="item.image" alt="" />
+                  <span>{{ item.label }}</span>
+                </button>
+                }
+                }
+                @if (pageCount() > thumbnailsPerBatch) {
+                <bmb-paginator
+                  [totalItems]="pageCount()"
+                  [itemsPerPage]="thumbnailsPerBatch"
+                  [currentPage]="thumbnailBatch()"
+                  (pageChange)="showPanel('Thumbnails', $event)"
+                />
+                }
+              </div>
+            </aside>
+            }
             <div
-              #viewerContainer
-              class="pdf-bamboo-scroll"
-              tabindex="0"
-              aria-label="PDF document"
-              [class.pdf-bamboo-hand]="handTool()"
-              (pointerdown)="startDrag($event)"
-              (pointermove)="moveDrag($event)"
-              (pointerup)="endDrag()"
-              (pointercancel)="endDrag()"
+              class="pdf-bamboo-enhanced"
+              [style.height.px]="layout() === 'Single page' && spread() === 'One page' ? enhancedHeight() : null"
             >
-              <div #viewerContent class="pdfViewer"></div>
+              <div
+                #viewerContainer
+                class="pdf-bamboo-scroll"
+                tabindex="0"
+                aria-label="PDF document"
+                [class.pdf-bamboo-hand]="handTool()"
+                (pointerdown)="startDrag($event)"
+                (pointermove)="moveDrag($event)"
+                (pointerup)="endDrag()"
+                (pointercancel)="endDrag()"
+              >
+                <div #viewerContent class="pdfViewer"></div>
+              </div>
             </div>
           </div>
         </bmb-container>

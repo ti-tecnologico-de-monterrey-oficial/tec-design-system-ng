@@ -33,7 +33,7 @@ import {
   BmbCheckboxComponent,
 } from 'ui-angular';
 
-type ToolbarVariant = 'basic' | 'standard' | 'full';
+type ToolbarVariant = 'basic' | 'standard' | 'full' | 'compact';
 type PreviewStyleKey =
   | 'shadow'
   | 'radius'
@@ -156,7 +156,15 @@ export class PdfJs implements AfterViewInit, OnDestroy {
 
   // Toolbar and preview configuration
 
-  readonly toolbarVariants = ['basic', 'standard', 'full'] as const;
+  readonly toolbarVariants = {
+    basic: 'Basic',
+    standard: 'Standard',
+    full: 'Full',
+    compact: 'Compact',
+  } satisfies Record<ToolbarVariant, string>;
+  readonly toolbarVariantOptions = Object.keys(
+    this.toolbarVariants,
+  ) as ToolbarVariant[];
 
   readonly panelOptions = [
     'None',
@@ -282,6 +290,7 @@ export class PdfJs implements AfterViewInit, OnDestroy {
   readonly documentItems = signal<DocumentPanelItem[]>([]);
 
   readonly thumbnailBatch = signal(1);
+  readonly thumbnailsPerBatch = PDF_SETTINGS.thumbnailsPerBatch;
 
   readonly editorTool = signal('Select');
 
@@ -352,13 +361,14 @@ export class PdfJs implements AfterViewInit, OnDestroy {
       this.enhanced.set(false);
       this.enhancedReady.set(false);
       this.toolbarVariant.set(variant);
-      this.panel.set('None');
+      void this.showPanel('None');
       await this.runBusyAction('Unable to display this page.', () =>
         this.renderPage(this.pageNumber()),
       );
       return;
     }
     if (!this.hasReadableDocument) return;
+    const page = this.pageNumber();
     const displayWidth = this.enhanced()
       ? this.tools?.viewer.getPageView?.(this.pageNumber() - 1)?.viewport.width
       : this.canvas().nativeElement.getBoundingClientRect().width;
@@ -366,19 +376,36 @@ export class PdfJs implements AfterViewInit, OnDestroy {
       'Unable to load advanced PDF tools. Basic viewing is still available.',
       async () => {
         this.enhanced.set(true);
-        this.enhancedReady.set(false);
         try {
           await new Promise<void>((resolve) =>
             requestAnimationFrame(() => resolve()),
           );
           await this.initializeAdvancedTools();
           if (this.destroyed) return;
-          await this.showAdvancedDocument(this.pageNumber(), displayWidth);
-          if (this.destroyed) return;
+          if (variant !== 'full') this.resetStandardLayout();
           this.toolbarVariant.set(variant);
-          if (variant === 'standard') this.resetStandardLayout();
+          if (variant === 'compact') {
+            await this.showAdvancedDocument(page, undefined, 100);
+          } else {
+            await this.showAdvancedDocument(page, displayWidth);
+          }
+          if (this.destroyed) return;
+          if (variant !== 'full') this.resetEditingMode();
+          if (variant === 'standard') void this.showPanel('None');
+          if (variant === 'compact') {
+            this.zoom.set(100);
+            this.fit.set('100%');
+            this.handTool.set(false);
+            this.endDrag();
+            await this.showPanel(
+              'Thumbnails',
+              Math.ceil(this.pageNumber() / this.thumbnailsPerBatch),
+            );
+          }
         } catch (error) {
+          if (this.destroyed) return;
           this.restoreBasicViewer();
+          await this.renderPage(page);
           throw error;
         }
       },
@@ -597,6 +624,18 @@ export class PdfJs implements AfterViewInit, OnDestroy {
     }
   }
 
+  toggleThumbnails(): void {
+    if (this.actionsBlocked) return;
+    if (this.panel() === 'Thumbnails') {
+      void this.showPanel('None');
+    } else {
+      void this.showPanel(
+        'Thumbnails',
+        Math.ceil(this.pageNumber() / this.thumbnailsPerBatch),
+      );
+    }
+  }
+
   async navigateOutline(dest: string | unknown[]): Promise<void> {
     try {
       await this.tools?.links.goToDestination(dest);
@@ -746,8 +785,17 @@ export class PdfJs implements AfterViewInit, OnDestroy {
       'Unable to render this page. Please try again.',
       async () => {
         if (this.enhanced() && this.tools) {
-          this.tools.viewer.currentPageNumber = next;
-          this.pageNumber.set(next);
+          try {
+            await this.tools.showPage(next);
+            if (!this.destroyed) this.pageNumber.set(next);
+          } catch {
+            if (this.destroyed) return;
+            this.restoreBasicViewer();
+            await this.renderPage(next);
+            this.reportError(
+              'Advanced rendering failed. The page is open in Basic view.',
+            );
+          }
         } else await this.renderPage(next);
       },
     );
@@ -792,6 +840,8 @@ export class PdfJs implements AfterViewInit, OnDestroy {
   }
 
   private async loadPdf(data: Uint8Array, name: string): Promise<void> {
+    const showThumbnails =
+      this.toolbarVariant() === 'compact' && this.panel() === 'Thumbnails';
     this.busy.set(true);
     this.error.set('');
     this.pageNumber.set(0);
@@ -832,10 +882,21 @@ export class PdfJs implements AfterViewInit, OnDestroy {
       this.document = await this.loadingTask.promise;
       if (this.destroyed) return;
       this.pageCount.set(this.document.numPages);
+      this.enhancedReady.set(false);
+      await this.renderPage(1);
       if (this.enhanced() && this.tools) {
-        await this.showAdvancedDocument(1);
-        this.pageNumber.set(1);
-      } else await this.renderPage(1);
+        try {
+          await this.showAdvancedDocument(1);
+          if (!this.destroyed && showThumbnails)
+            await this.showPanel('Thumbnails');
+        } catch {
+          if (this.destroyed) return;
+          this.restoreBasicViewer();
+          this.reportError(
+            'Unable to load advanced PDF tools. Basic viewing is still available.',
+          );
+        }
+      }
     } catch {
       if (!this.destroyed)
         this.error.set(
@@ -945,13 +1006,13 @@ export class PdfJs implements AfterViewInit, OnDestroy {
   private async showAdvancedDocument(
     page: number,
     displayWidth?: number,
+    zoom = this.zoom(),
   ): Promise<void> {
     if (!this.document || !this.tools) return;
-    this.enhancedReady.set(false);
     await this.tools.setDocument(
       this.document,
       page,
-      String(this.zoom() / 100),
+      String(zoom / 100),
       this.rotation(),
       displayWidth,
     );
@@ -964,8 +1025,6 @@ export class PdfJs implements AfterViewInit, OnDestroy {
   }
 
   private resetStandardLayout(): void {
-    this.resetEditingMode();
-    this.panel.set('None');
     if (!this.tools) return;
     this.tools.viewer.scrollMode = SCROLL_MODES['Single page'];
     this.tools.viewer.spreadMode = SPREAD_MODES['One page'];
@@ -1089,13 +1148,18 @@ export class PdfJs implements AfterViewInit, OnDestroy {
           canvas,
           'Thumbnail canvas unavailable',
         );
-        this.auxiliaryTask = page.render({
+        const task = page.render({
           canvas,
           canvasContext: context,
           viewport,
         });
-        await this.auxiliaryTask.promise;
-        this.auxiliaryTask = undefined;
+        this.auxiliaryTask = task;
+        try {
+          await task.promise;
+        } finally {
+          if (this.auxiliaryTask === task) this.auxiliaryTask = undefined;
+        }
+        if (!this.isCurrentPanelRequest(request)) return [];
         items.push({
           label: `Page ${number}`,
           page: number,

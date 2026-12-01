@@ -7,6 +7,8 @@ import type {
   PDFLinkService,
 } from 'pdfjs-dist/types/web/pdf_viewer.component';
 
+const PAGE_RENDER_TIMEOUT_MS = 10_000;
+
 /** PDF.js owns document interaction layers; Angular/Bamboo owns the toolbar. */
 export class PdfTools {
   viewer!: PDFViewer;
@@ -14,6 +16,8 @@ export class PdfTools {
   find!: PDFFindController;
   links!: PDFLinkService;
   private pdf?: PDFDocumentProxy;
+  private finishedRenderingState?: number;
+  private viewportObserver?: ResizeObserver;
   private disposed = false;
   private readonly listeners = new AbortController();
 
@@ -26,6 +30,7 @@ export class PdfTools {
   ): Promise<void> {
     const library = await import('pdfjs-dist/web/pdf_viewer.mjs');
     if (this.disposed) return;
+    this.finishedRenderingState = library.RenderingStates.FINISHED;
     this.bus = new library.EventBus();
     this.links = new library.PDFLinkService({
       eventBus: this.bus,
@@ -47,6 +52,8 @@ export class PdfTools {
       imageResourcesPath: 'assets/pdfjs/images/',
     });
     this.links.setViewer(this.viewer);
+    this.viewportObserver = new ResizeObserver(() => this.viewer.update());
+    this.viewportObserver.observe(container);
     this.viewer.scrollMode = 3;
     this.bus.on(
       'pagerendered',
@@ -104,48 +111,99 @@ export class PdfTools {
         72) /
         96,
     );
-    if (this.pdf === pdf) {
-      this.viewer.pagesRotation = rotation;
-      this.viewer.currentScaleValue = viewerScale;
-      this.viewer.currentPageNumber = page;
-      this.viewer.update();
-      return;
-    }
-    this.pdf = pdf;
-    await new Promise<void>((resolve, reject) => {
+    const newDocument = this.pdf !== pdf ? pdf : undefined;
+    await this.waitForPage(
+      page,
+      () => {
+        this.viewer.pagesRotation = rotation;
+        this.viewer.currentScaleValue = viewerScale;
+      },
+      newDocument,
+    );
+  }
+
+  showPage(page: number): Promise<void> {
+    return this.waitForPage(page);
+  }
+
+  private waitForPage(
+    page: number,
+    configure?: () => void,
+    newDocument?: PDFDocumentProxy,
+  ): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      let frame = 0;
+      let configured = false;
+      const cleanup = () => {
+        clearTimeout(timeout);
+        cancelAnimationFrame(frame);
+        this.bus.off('pagesinit', ready);
+        this.bus.off('pagerendered', rendered);
+        this.listeners.signal.removeEventListener('abort', abort);
+      };
+      const abort = () => {
+        cleanup();
+        resolve();
+      };
       const rendered = ({
         pageNumber,
         error,
+        isDetailView,
       }: {
         pageNumber: number;
         error?: unknown;
+        isDetailView?: boolean;
       }) => {
-        if (pageNumber !== page) return;
-        this.bus.off('pagerendered', rendered);
+        if (!configured || pageNumber !== page || isDetailView) return;
+        if (!error && !this.hasRenderedPage(page)) return;
+        cleanup();
         if (error) reject(error);
         else resolve();
       };
-      this.listeners.signal.addEventListener(
-        'abort',
-        () => {
-          this.bus.off('pagesinit', ready);
-          this.bus.off('pagerendered', rendered);
-          resolve();
-        },
-        { once: true },
-      );
       const ready = () => {
         this.bus.off('pagesinit', ready);
-        this.viewer.pagesRotation = rotation;
-        this.viewer.currentScaleValue = viewerScale;
-        this.viewer.currentPageNumber = page;
-        this.viewer.update();
+        frame = requestAnimationFrame(() => {
+          try {
+            configure?.();
+            this.viewer.currentPageNumber = page;
+            configured = true;
+            this.viewer.update();
+            if (this.hasRenderedPage(page)) abort();
+          } catch (error) {
+            cleanup();
+            reject(error);
+          }
+        });
       };
-      this.bus.on('pagesinit', ready);
+      const timeout = setTimeout(() => {
+        cleanup();
+        reject(new Error('The PDF page did not finish rendering.'));
+      }, PAGE_RENDER_TIMEOUT_MS);
+      this.listeners.signal.addEventListener('abort', abort, { once: true });
       this.bus.on('pagerendered', rendered);
-      this.links.setDocument(pdf);
-      this.viewer.setDocument(pdf);
+      try {
+        if (!newDocument) {
+          ready();
+        } else {
+          this.pdf = newDocument;
+          this.bus.on('pagesinit', ready);
+          this.links.setDocument(newDocument);
+          this.viewer.setDocument(newDocument);
+        }
+      } catch (error) {
+        cleanup();
+        reject(error);
+      }
     });
+  }
+
+  private hasRenderedPage(page: number): boolean {
+    const view = this.viewer.getPageView(page - 1);
+    return !!(
+      view &&
+      view.renderingState === this.finishedRenderingState &&
+      view.div.querySelector('.canvasWrapper canvas:not([hidden])')
+    );
   }
 
   search(
@@ -168,6 +226,9 @@ export class PdfTools {
   }
 
   editor(tool: string): void {
+    // PDF.js declares the getter with the setter's object type, but returns a number.
+    const currentMode: unknown = this.viewer.annotationEditorMode;
+    if (currentMode === AnnotationEditorType.DISABLE) return;
     const modes: Record<string, number> = {
       Select: AnnotationEditorType.NONE,
       Text: AnnotationEditorType.FREETEXT,
@@ -213,6 +274,7 @@ export class PdfTools {
 
   destroy(): void {
     this.disposed = true;
+    this.viewportObserver?.disconnect();
     this.listeners.abort();
     this.viewer?.setDocument(null);
     this.viewer?.cleanup();
