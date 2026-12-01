@@ -135,6 +135,7 @@ import { BmbTitleComponent } from '../../../../ui-angular/src/lib/components/bmb
       <bmb-text-link
         bmbVerticalLayoutItem
         [textLink]="copy.moreInfo"
+        textLinkStyle="underlined"
         [link]="copy.pullRequestsUrl"
         target="_blank"
         testId="branch-pull-requests-link"

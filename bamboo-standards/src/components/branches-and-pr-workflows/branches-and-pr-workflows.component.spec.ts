@@ -77,6 +77,7 @@ describe('BranchesAndPrWorkflowsComponent', () => {
       expect(host.querySelector('bmb-text-link a')?.getAttribute('href')).toBe(
         'https://docs.github.com/en/pull-requests',
       );
+      expect(host.querySelector('bmb-text-link bmb-icon')).toBeNull();
     });
 
     it('should render the main title and subtitle', () => {
