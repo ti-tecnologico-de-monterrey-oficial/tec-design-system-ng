@@ -72,6 +72,7 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
                   />
                   <bmb-text-link
                     bmbVerticalLayoutItem
+                    textLinkStyle="underlined"
                     [textLink]="featuredItem.linkLabel"
                     [link]="absoluteHref(featuredItem.href)"
                     target="_self"
