@@ -49,7 +49,6 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
               bmbLayoutItem
               [colSm]="4"
               [colLg]="4"
-              type="outline"
               margin="none"
               borderRadius="m"
             >
