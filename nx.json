@@ -1,6 +1,6 @@
 {
   "installation": {
-    "version": "23.1.0"
+    "version": "24.1.0"
   },
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "analytics": false,
