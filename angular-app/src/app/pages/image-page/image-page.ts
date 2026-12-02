@@ -48,6 +48,7 @@ function isImageItem(value: unknown): value is BmbImageItem {
     BmbVerticalLayoutDirective,
   ],
   templateUrl: './image-page.html',
+  styleUrl: './image-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImagePage {

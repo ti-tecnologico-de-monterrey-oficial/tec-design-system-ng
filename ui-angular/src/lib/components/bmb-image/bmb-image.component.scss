@@ -13,5 +13,7 @@
   color: rgb(var(--white-primary));
   text-align: center;
   overflow-wrap: anywhere;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
   pointer-events: none;
 }

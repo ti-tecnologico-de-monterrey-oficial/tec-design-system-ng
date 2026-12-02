@@ -481,7 +481,13 @@ export const navigationTest: ComponentGroupTest[] = [
   },
   {
     label: 'Images',
-    items: [],
+    items: [
+      {
+        label: 'Image',
+        url: '/pages/image',
+        icon: 'image',
+      },
+    ],
   },
 ];
 
