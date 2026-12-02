@@ -49,7 +49,6 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
               bmbLayoutItem
               [colSm]="4"
               [colLg]="4"
-              type="outline"
               margin="none"
               borderRadius="m"
             >
@@ -72,6 +71,7 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
                   />
                   <bmb-text-link
                     bmbVerticalLayoutItem
+                    textLinkStyle="underlined"
                     [textLink]="featuredItem.linkLabel"
                     [link]="absoluteHref(featuredItem.href)"
                     target="_self"

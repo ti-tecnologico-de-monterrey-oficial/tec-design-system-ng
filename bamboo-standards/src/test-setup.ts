@@ -11,8 +11,7 @@ globalThis.fetch = jest.fn().mockResolvedValue({
 
 // El acordeón observa su contenido con ResizeObserver, que jsdom no incluye.
 class ResizeObserverMock {
-  observe(): void {}
+  constructor(_callback: ResizeObserverCallback) {}
   unobserve(): void {}
   disconnect(): void {}
 }
-globalThis.ResizeObserver = ResizeObserverMock;

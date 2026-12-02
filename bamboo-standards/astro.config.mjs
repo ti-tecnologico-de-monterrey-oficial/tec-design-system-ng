@@ -5,6 +5,8 @@ import angular from '@analogjs/astro-angular';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
+const FAVICON_PATH = '/favicon.ico';
+
 // El plugin de Angular desactiva la transformación TS por defecto; los .ts de node_modules
 // (p. ej. astro-expressive-code) llegarían sin compilar.
 const nodeModulesTs = () => ({
@@ -35,6 +37,7 @@ export default defineConfig({
         es: 'Documentación técnica de Bamboo',
         en: 'Bamboo Technical Documentation',
       },
+      favicon: FAVICON_PATH,
       locales: {
         root: { label: 'Español', lang: 'es' },
         en: { label: 'English', lang: 'en' },
@@ -43,7 +46,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/withastro/starlight',
+          href: 'https://github.com/ti-tecnologico-de-monterrey-oficial/tec-design-system-ng',
         },
       ],
       sidebar: [
