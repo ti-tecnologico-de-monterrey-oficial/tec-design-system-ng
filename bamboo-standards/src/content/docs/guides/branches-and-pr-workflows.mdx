@@ -1,0 +1,14 @@
+---
+title: Flujo de ramas y Pull Requests
+description: Pasos para integrar un ticket a develop pasando por feature-prod y QA.
+---
+
+import { BranchesAndPrWorkflowsComponent } from '../../../components/branches-and-pr-workflows/branches-and-pr-workflows.component';
+import workflowDiagram from '../../../assets/branch-workflow-es.svg';
+import '../../../../../shared/assets/styles/mainTEC.scss';
+
+<BranchesAndPrWorkflowsComponent
+  locale="es"
+  workflowDiagramSrc={workflowDiagram.src}
+  client:load="angular"
+/>

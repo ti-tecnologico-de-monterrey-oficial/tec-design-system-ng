@@ -1,0 +1,80 @@
+{
+  "name": "bamboo-standards",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "bamboo-standards/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro dev --port 4321",
+        "cwd": "{projectRoot}"
+      },
+      "dependsOn": ["^sync-shared"],
+      "cache": false
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro build",
+        "cwd": "{projectRoot}"
+      },
+      "inputs": [
+        "default",
+        "^default",
+        "{projectRoot}/package.json",
+        {
+          "externalDependencies": ["astro", "cookie", "sharp"]
+        }
+      ],
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "cache": true,
+      "dependsOn": ["^build"]
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro preview",
+        "cwd": "{projectRoot}"
+      },
+      "cache": false,
+      "dependsOn": ["build"]
+    },
+    "check": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro check",
+        "cwd": "{projectRoot}"
+      },
+      "inputs": [
+        "default",
+        "^default",
+        {
+          "externalDependencies": ["astro", "@astrojs/check", "typescript"]
+        }
+      ],
+      "cache": true,
+      "dependsOn": ["sync"]
+    },
+    "sync": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "astro sync",
+        "cwd": "{projectRoot}"
+      },
+      "inputs": [
+        "{projectRoot}/src/content/**/*",
+        {
+          "externalDependencies": ["astro"]
+        }
+      ],
+      "outputs": [],
+      "cache": true,
+      "metadata": {
+        "technologies": ["astro"],
+        "description": "Generate TypeScript types for Astro Content Collections and modules (via astro sync)"
+      }
+    }
+  }
+}

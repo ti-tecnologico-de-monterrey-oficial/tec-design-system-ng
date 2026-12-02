@@ -122,7 +122,7 @@ export class BmbAccordionComponent
     this.checkAllowExpand();
 
     const element = this.basicContent?.nativeElement;
-    if (element) {
+    if (element && typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(() => {
         if (!this._expanded()) this.checkAllowExpand();
       });

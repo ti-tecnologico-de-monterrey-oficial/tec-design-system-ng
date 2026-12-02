@@ -1,0 +1,14 @@
+---
+title: Branch and Pull Request workflow
+description: Steps for moving a ticket from its feature branch through QA and into develop.
+---
+
+import { BranchesAndPrWorkflowsComponent } from '../../../../components/branches-and-pr-workflows/branches-and-pr-workflows.component';
+import workflowDiagram from '../../../../assets/branch-workflow-en.svg';
+import '../../../../../../shared/assets/styles/mainTEC.scss';
+
+<BranchesAndPrWorkflowsComponent
+  locale="en"
+  workflowDiagramSrc={workflowDiagram.src}
+  client:load="angular"
+/>

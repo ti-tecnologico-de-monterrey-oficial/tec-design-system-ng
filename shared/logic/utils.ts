@@ -112,7 +112,7 @@ export const getPositionClass = (
 };
 
 export const getUUID = (): string => {
-  return window.crypto.randomUUID();
+  return globalThis.crypto.randomUUID();
 };
 
 export const isErrorMessageSet = (
