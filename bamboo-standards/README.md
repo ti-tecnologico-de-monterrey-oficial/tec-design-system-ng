@@ -38,7 +38,7 @@ Run these commands from the monorepo root. Install dependencies with `npm instal
 | Command                                       | Action                                       |
 | :-------------------------------------------- | :------------------------------------------- |
 | `npm exec -- nx dev bamboo-standards`         | Starts the local development server          |
-| `npm exec -- nx run bamboo-standards:build`   | Builds the site into `dist/bamboo-standars/` |
+| `npm exec -- nx run bamboo-standards:build`   | Builds the site into `dist/bamboo-standards/` |
 | `npm exec -- nx run bamboo-standards:preview` | Previews the production build                |
 | `npm exec -- nx run bamboo-standards:check`   | Checks Astro content and types               |
 | `npm exec -- nx run bamboo-standards:sync`    | Generates Astro content types                |
