@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
+    },
     "supernova": {
       "type": "http",
       "url": "https://mcp.supernova.io/mcp/c/349505"
