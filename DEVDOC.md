@@ -1,5 +1,11 @@
 # Tec Design System NG
 
+## Herramientas internas de QA
+
+Para revisar Figma contra Storybook local antes de publicar, consultar la
+[guía de QA](docs/QA_AGENT.md) y el [README de los scripts](scripts/qa/README.md).
+Incluyen requisitos, autenticación, ejemplos, reportes y limitaciones.
+
 ## Overview
 
 The "Tec Design System NG" is an Angular-based design system library that provides a collection of reusable UI components and utilities. It is designed to be used across multiple applications within an organization, ensuring a consistent look and feel.

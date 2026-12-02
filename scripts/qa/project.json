@@ -1,0 +1,25 @@
+{
+  "name": "qa-design",
+  "targets": {
+    "plan": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "node scripts/qa/code-connect.mjs" }
+    },
+    "audit": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "node scripts/qa/audit.mjs" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "node --test scripts/qa/qa.test.mjs" }
+    },
+    "smoke": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": { "command": "node scripts/qa/smoke.mjs" }
+    }
+  }
+}
