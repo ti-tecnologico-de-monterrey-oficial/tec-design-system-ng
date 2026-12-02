@@ -2,38 +2,48 @@
 // source=ui-angular/src/lib/components/bmb-balance-overview/bmb-balance-overview.component.ts
 // component=BmbBalanceOverviewComponent
 import figma from 'figma'
+import { escapeAttribute } from './escape-attribute'
 import { getIcon } from './icon-image'
 
-import { escapeAttribute } from './escape-attribute'
-
 const instance = figma.selectedInstance
-const status = instance.getEnum('Semantic status', {
-  Default: 'default',
-  Empty: 'empty',
-  Error: 'error',
-  Success: 'success',
+const circle = instance.findInstance('Progress circle', { traverseInstances: true })
+const circleLabels = circle?.findInstance('BB_2_4_2', { traverseInstances: true })
+const primary = instance.findInstance('Primary', { traverseInstances: true })
+const secondary = instance.findInstance('Secondary', { traverseInstances: true })
+
+const percent = Number(circle?.getPropertyValue('percent'))
+const fillPathStatus = instance.getEnum('progressCircleFillPathStatus', {
+  gray: 'gray',
+  error: 'error',
+  success: 'success',
 })
-const isFull = status === 'error' || status === 'success'
-const fillPathStatus = status === 'error' ? 'error' : status === 'empty' ? 'gray' : 'success'
+const emptyState = instance.getEnum('emptyState', { false: false, true: true })
+const fullFillPathStatus = circle?.getPropertyValue('fullFillPathStatus')
+const title = circleLabels?.getPropertyValue('componentTitle')
+const showTitle = circleLabels?.getPropertyValue('showTitle')
+const showValueLabel = circleLabels?.getPropertyValue('showValueLabel')
+const showOperationState = circleLabels?.getPropertyValue('showOperationState')
+
+const text = (value: unknown) => escapeAttribute(typeof value === 'string' ? value : '')
+const titleLines = typeof title === 'string' ? title.split(/\r?\n/) : []
+const titleBinding = escapeAttribute(JSON.stringify(titleLines))
 
 export default {
   example: figma.code`<bmb-balance-overview
-  [progressCirclePercent]="75"
-  [progressCircleValue]="progressCircleValue"
-  [showProgressCircleValue]="showProgressCircleValue"
-  [progressCircleTitle]="progressCircleTitle"
-  [showProgressCircleBackground]="showProgressCircleBackground"
-  [labelPrimary]="labelPrimary"
-  [valuePrimary]="valuePrimary"
-  [labelSecondary]="labelSecondary"
-  [valueSecondary]="valueSecondary"
-  [showProgressCircleTitle]="showProgressCircleTitle"
+  [progressCirclePercent]="${Number.isFinite(percent) ? percent : 0}"
+  progressCircleValue="${text(circleLabels?.getPropertyValue('valueLabel'))}"
+  [showProgressCircleValue]="${showValueLabel !== false}"
+  [progressCircleTitle]="${titleBinding}"
+  [showProgressCircleTitle]="${showTitle !== false}"
+  labelPrimary="${text(primary?.getPropertyValue('Title'))}"
+  valuePrimary="${text(primary?.getPropertyValue('Value'))}"
+  labelSecondary="${text(secondary?.getPropertyValue('Title'))}"
+  valueSecondary="${text(secondary?.getPropertyValue('Value'))}"
   icon="${getIcon('')}"
-  progressCircleFillPathStatus="${escapeAttribute(String(fillPathStatus ?? "success"))}"
-  [progressCircleFullFillPathStatus]="true"
-  [showProgressCircleOperationState]="${isFull ?? false}"
-  [indicatorAppearance]="indicatorAppearance"
-  [emptyState]="${status === 'empty'}"
+  progressCircleFillPathStatus="${fillPathStatus ?? 'gray'}"
+  [progressCircleFullFillPathStatus]="${fullFillPathStatus === true || fullFillPathStatus === 'true'}"
+  [showProgressCircleOperationState]="${showOperationState === true}"
+  [emptyState]="${emptyState ?? false}"
 />`,
   imports: [
     "import { BmbBalanceOverviewComponent } from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
