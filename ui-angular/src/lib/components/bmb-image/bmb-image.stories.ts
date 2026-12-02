@@ -101,6 +101,16 @@ ${getBasicExampleBlock('BmbImageComponent')}
     src: DBmbImageParamDesc.src,
     mobileSrc: DBmbImageParamDesc.mobileSrc,
     alt: DBmbImageParamDesc.alt,
+    showCaption: {
+      control: 'boolean',
+      description: 'Displays the caption over the image when it has text.',
+      table: { defaultValue: { summary: 'false' } },
+    },
+    caption: {
+      control: 'text',
+      description: 'Text displayed over the image when showCaption is enabled.',
+      table: { defaultValue: { summary: "''" } },
+    },
     width: DBmbImageParamDesc.width,
     ratio: DBmbImageParamDesc.ratio,
     borderRadius: {

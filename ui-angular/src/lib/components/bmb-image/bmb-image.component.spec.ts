@@ -19,10 +19,32 @@ describe('BmbImageComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('shows caption text only when enabled and preserves the image alt', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    componentRef.setInput('alt', 'Imagen de usuario');
+    componentRef.setInput('caption', 'Texto de ejemplo');
+    fixture.detectChanges();
+    expect(host.querySelector('bmb-simple-text')).toBeNull();
+
+    componentRef.setInput('showCaption', true);
+    fixture.detectChanges();
+    expect(host.querySelector('bmb-simple-text')?.textContent).toContain(
+      'Texto de ejemplo',
+    );
+    expect(host.querySelector('img')?.alt).toBe('Imagen de usuario');
+
+    componentRef.setInput('caption', '  ');
+    fixture.detectChanges();
+    expect(host.querySelector('bmb-simple-text')).toBeNull();
+    expect(host.querySelector('img')?.alt).toBe('Imagen de usuario');
+  });
+
   it('should have default values for inputs', () => {
     expect(component.src()).toBe('');
     expect(component.mobileSrc()).toBeUndefined();
     expect(component.alt()).toBe('');
+    expect(component.showCaption()).toBe(false);
+    expect(component.caption()).toBe('');
     expect(component.width()).toBe('100%');
     expect(component.ratio()).toBeUndefined();
     expect(component.borderRadius()).toBe('m');
