@@ -21,7 +21,10 @@ import { DashboardStore } from '../../dashboard-store';
     BmbVerticalLayoutItemDirective,
   ],
   templateUrl: './notifications-page.html',
-  styleUrl: '../full-screen-view.scss',
+  host: {
+    class:
+      'bmb_template-single-home-card-fill bmb_template-single-home-card-centered',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotificationsPage {

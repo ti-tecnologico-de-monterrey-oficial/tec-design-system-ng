@@ -33,7 +33,10 @@ const REMINDER_MODAL_ID = 'dashboard-reminder-modal';
     BmbVerticalLayoutItemDirective,
   ],
   templateUrl: './calendar-page.html',
-  styleUrl: '../full-screen-view.scss',
+  host: {
+    class:
+      'bmb_template-single-home-card-fill bmb_template-single-home-card-centered',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CalendarPage implements AfterViewInit {

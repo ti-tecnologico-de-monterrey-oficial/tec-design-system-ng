@@ -42,7 +42,6 @@ import { DashboardStore } from './dashboard-store';
     DashboardFlow,
   ],
   templateUrl: './dashboard-shell.html',
-  styleUrl: './dashboard-shell.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardShell {

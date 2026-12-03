@@ -8,7 +8,9 @@
     [alertNotification]="store.unreadAlerts()"
     (alertButtonClick)="handleAlertButtonClick()"
   />
-  <main class="bmb_template-single-home-card-main dashboard-main">
+  <main
+    class="bmb_template-single-home-card-main bmb_template-single-home-card-main-fit"
+  >
     <bmb-theme [showControls]="false" initialTheme="dark" />
     <router-outlet />
   </main>

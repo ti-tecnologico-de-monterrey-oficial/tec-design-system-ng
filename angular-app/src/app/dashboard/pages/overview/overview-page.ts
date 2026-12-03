@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -9,8 +10,11 @@ import {
   BmbHomeCardComponent,
   BmbIconComponent,
   BmbInteractiveIconComponent,
+  BmbItemComponent,
+  BmbLayoutDirective,
   BmbMultiDotPaginatorComponent,
   BmbMultiDotPaginatorItemComponent,
+  BmbSimpleTextComponent,
   BmbVerticalLayoutDirective,
   BmbVerticalLayoutItemDirective,
 } from 'ui-angular';
@@ -24,13 +28,16 @@ import { DashboardStore } from '../../dashboard-store';
     BmbHomeCardComponent,
     BmbIconComponent,
     BmbInteractiveIconComponent,
+    BmbItemComponent,
+    BmbLayoutDirective,
     BmbMultiDotPaginatorComponent,
     BmbMultiDotPaginatorItemComponent,
+    BmbSimpleTextComponent,
     BmbVerticalLayoutDirective,
     BmbVerticalLayoutItemDirective,
   ],
   templateUrl: './overview-page.html',
-  styleUrl: './overview-page.scss',
+  host: { class: 'bmb_template-single-home-card-fill-desktop' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverviewPage {
@@ -38,6 +45,40 @@ export class OverviewPage {
   readonly store = inject(DashboardStore);
 
   readonly selectedColumn = signal(0);
+
+  readonly notificationsLabel = computed(() => {
+    const unread = this.store.unreadCount();
+    const favorites = this.store.favoriteCount();
+    return `${unread} sin leer · ${favorites} ${favorites === 1 ? 'favorita' : 'favoritas'}`;
+  });
+
+  readonly notificationItems = computed(() =>
+    this.store.activeAlerts().map((alert) => ({
+      id: alert.id,
+      title: alert.title,
+      icon: alert.isRead ? 'drafts' : 'mark_email_unread',
+      detail: [alert.date, alert.time, alert.isRead ? '' : 'Sin leer']
+        .filter(Boolean)
+        .join(' · '),
+    })),
+  );
+
+  readonly todayLabel = computed(() => {
+    const count = this.store.todayEventCount();
+    return `${count} ${count === 1 ? 'evento hoy' : 'eventos hoy'}`;
+  });
+
+  readonly agendaItems = computed(() =>
+    this.store.upcomingEvents().map((event) => {
+      const day = event.start.setLocale('es').toFormat('dd LLL');
+      const hours = `${event.start.toFormat('HH:mm')} – ${event.end.toFormat('HH:mm')}`;
+      return {
+        id: event.id,
+        title: event.title,
+        detail: [day, hours, event.place].filter(Boolean).join(' · '),
+      };
+    }),
+  );
 
   openCalendar(): void {
     this.flow.openFullScreen('/calendar');
