@@ -1,5 +1,9 @@
 # Bamboo Copy Nx Workspace
 
+Para QA con Figma MCP y Code Connect contra Storybook local, consultar la
+[guía de QA](docs/QA_AGENT.md). El agente identifica historias, mide la
+implementación y reporta diferencias y cobertura pendiente antes de publicar.
+
 Para revisar diseño contra implementación ejecuta `npm run audit:design`.
 El asistente pide los enlaces y el token que falte, y genera un PDF.
 [Guía del auditor](.agents/skills/design-audit/references/uso.md).
