@@ -3,6 +3,8 @@
 # Compiled output
 /dist/*
 /tmp
+/outputs/qa-demo/
+/outputs/qa-pr/
 /out-tsc
 /bazel-out
 

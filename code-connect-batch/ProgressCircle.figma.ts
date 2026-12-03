@@ -2,49 +2,56 @@
 // source=ui-angular/src/lib/components/bmb-progress-cirlce/bmb-progress-circle.component.ts
 // component=BmbProgressCircleComponent
 import figma from 'figma'
-import { getIcon } from './icon-image'
-
 import { escapeAttribute } from './escape-attribute'
 
 const instance = figma.selectedInstance
-const progress = instance.getEnum('Progress', {
-  'Loading Value': 'loading',
-  'Fully Load': 'full',
-  'No Load': 'none',
-  Empty: 'empty',
-  'Semantic status': 'semantic',
+const size = instance.getEnum('size', {
+  default: 'default',
+  small: 'small',
 })
-const semanticStatus = instance.getEnum('Semantic Status', {
-  'Medium risk': 'warning',
-  'N/A': 'gray',
-  'Low risk': 'success',
-  'High risk': 'error',
+const percent = instance.getEnum('percent', {
+  '0': 0,
+  '25': 25,
+  '50': 50,
+  '75': 75,
+  '100': 100,
 })
-const operationState = instance.getEnum('Operation state', {
-  Error: 'error',
-  Success: 'success',
-  Empty: 'empty',
-  'N/A': 'none',
+const fillPathStatus = instance.getEnum('fillPathStatus', {
+  gray: 'gray',
+  success: 'success',
+  error: 'error',
+  warning: 'warning',
 })
-const operationStatus =
-  operationState === 'error' || operationState === 'success'
-    ? operationState
-    : semanticStatus
-const percent = progress === 'loading' ? 75 : progress === 'full' ? 100 : 0
+const emptyState = instance.getEnum('emptyState', {
+  false: false,
+  true: true,
+})
+const fullFillPathStatus = instance.getEnum('fullFillPathStatus', {
+  false: false,
+  true: true,
+})
+const track = instance.findInstance('BB_2_4', { traverseInstances: true })
+const labels = instance.findInstance('BB_2_4_2', { traverseInstances: true })
+const showRestBackground = track?.getPropertyValue('showRestBackground') === true
+const showTitle = labels?.getPropertyValue('showTitle') === true
+const showValueLabel = labels?.getPropertyValue('showValueLabel') === true
+const showOperationState = labels?.getPropertyValue('showOperationState') === true
+const componentTitle = labels?.getPropertyValue('componentTitle')
+const valueLabel = labels?.getPropertyValue('valueLabel')
 
 export default {
   example: figma.code`<bmb-progress-circle
-  [valueLabel]="valueLabel"
-  [fullFillPathStatus]="true"
-  [showValueLabel]="${progress === 'loading'}"
   [percent]="${percent ?? 0}"
-  [componentTitle]="componentTitle"
-  [showTitle]="false"
-  fillPathStatus="${escapeAttribute(String(operationStatus ?? "gray"))}"
-  icon="${getIcon('')}"
-  size="default"
-  [showOperationState]="${operationState === 'error' || operationState === 'success'}"
-  [emptyState]="${progress === 'empty' || operationState === 'empty'}"
+  fillPathStatus="${fillPathStatus ?? 'gray'}"
+  size="${size ?? 'default'}"
+  [emptyState]="${emptyState ?? false}"
+  [fullFillPathStatus]="${fullFillPathStatus ?? false}"
+  [showRestBackground]="${showRestBackground}"
+  [showTitle]="${showTitle}"
+  componentTitle="${escapeAttribute(typeof componentTitle === 'string' ? componentTitle : '')}"
+  [showValueLabel]="${showValueLabel}"
+  valueLabel="${escapeAttribute(typeof valueLabel === 'string' ? valueLabel : '')}"
+  [showOperationState]="${showOperationState}"
 />`,
   imports: [
     "import { BmbProgressCircleComponent } from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
