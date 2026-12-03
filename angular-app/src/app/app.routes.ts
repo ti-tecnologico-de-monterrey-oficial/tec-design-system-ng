@@ -362,6 +362,12 @@ export const appRoutes: Route[] = [
       import('./pages/logo-page/logo-page').then(({ LogoPage }) => LogoPage),
   },
   {
+    path: 'pages/image',
+    title: 'BmbImage | Bamboo migration dashboard',
+    loadComponent: () =>
+      import('./pages/image-page/image-page').then(({ ImagePage }) => ImagePage),
+  },
+  {
     path: 'pages/user-image',
     title: 'BmbUserImage | Bamboo migration dashboard',
     loadComponent: () =>
