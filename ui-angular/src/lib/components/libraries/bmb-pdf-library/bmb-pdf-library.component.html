@@ -3,10 +3,8 @@
   aria-label="PDF viewer template"
 >
   <bmb-container>
-    <div
+    <section
       class="pdf-toolbar-scroll bmb_vertical-layout-item-full"
-      role="region"
-      tabindex="0"
       aria-label="PDF toolbar preview"
     >
       <nav
@@ -17,18 +15,20 @@
         <div
           class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-end bmb_gap-m"
         >
-          <div role="group" aria-label="Page navigation">
+          <fieldset
+            class="bmb_margin-none bmb_padding-none"
+            aria-label="Page navigation"
+          >
             <bmb-paginator
               [totalItems]="1"
               [itemsPerPage]="1"
               [currentPage]="1"
               rangeSeparator="of"
             />
-          </div>
+          </fieldset>
           <div class="bmb_layout bmb_align-items-center bmb_gap-s">
-            <div
-              class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s"
-              role="group"
+            <fieldset
+              class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s bmb_margin-none bmb_padding-none"
               aria-label="Page orientation"
             >
               <bmb-button-icon
@@ -36,17 +36,16 @@
                 alt="Rotate counterclockwise"
               />
               <bmb-button-icon icon="rotate_right" alt="Rotate clockwise" />
-            </div>
+            </fieldset>
             <bmb-divider orientation="vertical" />
-            <div
-              class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s"
-              role="group"
+            <fieldset
+              class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s bmb_margin-none bmb_padding-none"
               aria-label="File actions"
             >
               <bmb-button-icon icon="upload_file" alt="Open PDF" />
               <bmb-button-icon icon="download" alt="Download PDF" />
               <bmb-button-icon icon="print" alt="Print PDF" />
-            </div>
+            </fieldset>
           </div>
         </div>
         <fieldset
@@ -69,9 +68,8 @@
               value="Yellow"
             />
             <div class="bmb_layout bmb_align-items-center bmb_gap-s">
-              <div
-                class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s"
-                role="group"
+              <fieldset
+                class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s bmb_margin-none bmb_padding-none"
                 aria-label="Edit annotations"
               >
                 <bmb-button-icon icon="undo" alt="Undo annotation" />
@@ -80,7 +78,7 @@
                   icon="delete"
                   alt="Delete selected annotation"
                 />
-              </div>
+              </fieldset>
               <bmb-divider orientation="vertical" />
               <bmb-button-icon
                 icon="save"
@@ -98,7 +96,7 @@
           appearance="primary"
         ></button>
       </nav>
-    </div>
+    </section>
   </bmb-container>
   <bmb-container>
     <div
@@ -121,20 +119,18 @@
           </button>
         </div>
       </aside>
-      <div
+      <section
         class="pdf-document bmb_vertical-layout-item-scroll bmb_padding-m"
-        role="region"
-        tabindex="0"
-        aria-label="Sample document, page 1"
+        aria-label="Document preview"
       >
         <img
           class="pdf-sheet"
           [src]="previewImage"
-          alt="Sample document. This image shows how a document looks in the viewer. Page 1."
+          alt="Sample document, page 1. This preview shows how a document looks in the viewer."
           width="816"
           height="1056"
         />
-      </div>
+      </section>
     </div>
   </bmb-container>
 </section>
