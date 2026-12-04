@@ -7,12 +7,30 @@ import { escapeAttribute } from './escape-attribute'
 
 const instance = figma.selectedInstance
 const text = instance.getString('Text')
-const appearance = instance.getEnum('Color', {
+const appearance = instance.getEnum('appearance', {
   Default: 'normal',
-  'Creative/Violet': 'creative_violet',
-  'Creative/Indigo': 'creative_indigo',
+  normal: 'normal',
+  'creative-use-indigo': 'creative-use-indigo',
+  'creative-use-violet': 'creative-use-violet',
+  'creative-use-emerald': 'creative-use-emerald',
+  'creative-use-licorice': 'creative-use-licorice',
+  'creative-use-dark-teal': 'creative-use-dark-teal',
+  'creative-use-peach': 'creative-use-peach',
+  'creative-use-sepia': 'creative-use-sepia',
+  'creative-use-soft-red': 'creative-use-soft-red',
+  'creative-use-wattle': 'creative-use-wattle',
+  'creative-use-ship-cove': 'creative-use-ship-cove',
+  'creative-use-plantation': 'creative-use-plantation',
+  'creative-use-rum': 'creative-use-rum',
+  'creative-use-ripe-lemon': 'creative-use-ripe-lemon',
+  'creative-use-hibiscus': 'creative-use-hibiscus',
+  'mitec-blue': 'mitec-blue',
+  'mitec-red': 'mitec-red',
+  'mitec-green': 'mitec-green',
+  'mitec-orange': 'mitec-orange',
+  'mitec-purple': 'mitec-purple',
 })
-const dismissible = instance.getBoolean('Dismissable')
+const dismissible = instance.getEnum('dismissible', { false: false, true: true })
 const state = instance.getEnum('State', {
   Enabled: 'enabled',
   Hovered: 'hovered',
