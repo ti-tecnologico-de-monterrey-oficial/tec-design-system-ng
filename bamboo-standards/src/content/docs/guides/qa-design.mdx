@@ -1,0 +1,228 @@
+---
+title: QA de diseño
+description: Cómo comparar Figma con Storybook local, ejecutar el ejemplo y leer el reporte de QA.
+---
+
+Revisa si la implementación de un componente coincide con su diseño **antes de
+publicar**. El flujo identifica la referencia de Figma y su conexión con Angular,
+mide el componente en Storybook local y entrega hallazgos con capturas y ajustes
+concretos.
+
+:::note[Empieza sin credenciales]
+El ejemplo de esta guía utiliza una **referencia Figma simulada** y medidas reales
+del navegador. Sirve para conocer el proceso y el resultado. No es una validación
+de un componente Bamboo ni de una conexión Figma autenticada.
+:::
+
+## 1. Ejecuta el ejemplo
+
+Abre una terminal en la raíz de `tec-design-system-ng`, con las dependencias del
+proyecto instaladas y Node.js 24. Ejecuta:
+
+```powershell
+npm exec nx run qa-design:smoke -- --keep-report
+```
+
+No necesitas token de Figma ni iniciar Storybook de Bamboo para esta prueba.
+El comando abre un navegador sin ventana y usa un servidor de historias temporal.
+Si falta navegador, instala Chromium una vez:
+
+```powershell
+npm exec playwright install chromium
+```
+
+También puedes indicar el ejecutable de Chrome o Edge existente mediante
+`DESIGN_AUDIT_CHROME_PATH`.
+
+## 2. Mira qué compara
+
+La referencia espera un fondo azul, mientras que el ejemplo renderiza un fondo
+rojo. QA lee el color del DOM y detecta la diferencia: **esperado**
+`rgb(0, 0, 255)`, **encontrado** `rgb(255, 0, 0)`.
+
+<figure>
+  <a
+    href="/examples/qa/comparacion.png"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      src="/examples/qa/comparacion.png"
+      alt="Captura del reporte de demostración: referencia azul a la izquierda y componente rojo a la derecha."
+      width="890"
+      height="330"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <figcaption>
+    Captura real del PDF de demostración. La referencia Figma es simulada; la
+    captura del componente y sus medidas provienen del navegador. Pulsa la
+    imagen para ampliarla.
+  </figcaption>
+</figure>
+
+El comando verifica tres escenarios. Esta es la salida de una ejecución correcta:
+
+```text
+Offline smoke differences: OK (exit 1).
+Offline smoke clean: OK (exit 0).
+Offline smoke gallery: OK (exit 2).
+```
+
+| Escenario       | Qué comprueba                                                         |
+| --------------- | --------------------------------------------------------------------- |
+| Fondo diferente | Encuentra una diferencia medible y genera el PDF                      |
+| Coincidencia    | No encuentra diferencias en las propiedades revisadas y no genera PDF |
+| Galería ambigua | Deja el caso pendiente; no fuerza una asociación ni lo aprueba        |
+
+Estos códigos pertenecen a las auditorías internas del ejemplo. La tarea
+`qa-design:smoke` termina correctamente si **los tres escenarios** se comportan
+como se espera; ver `exit 1` en la primera línea no indica que la prueba haya fallado.
+
+## 3. Abre el resultado final
+
+El comando indica la carpeta creada:
+
+```text
+outputs/qa-demo/<fecha>/
+  Demostracion_QA.pdf
+  resultado.json
+```
+
+El PDF contiene las capturas lado a lado, la ubicación numerada del hallazgo,
+la propiedad, el valor esperado, el encontrado y el ajuste recomendado.
+
+<figure>
+  <a
+    href="/examples/qa/resultado.png"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      src="/examples/qa/resultado.png"
+      alt="Captura de los ajustes recomendados: hallazgo número 1 sobre el componente rojo y tabla que recomienda cambiar el fondo de rojo a azul."
+      width="890"
+      height="400"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <figcaption>
+    Resultado del mismo ejercicio: una diferencia de backgroundColor y una
+    recomendación concreta para corregirla.
+  </figcaption>
+</figure>
+
+**[Descargar el PDF de ejemplo](/examples/qa/ejemplo-qa.pdf)** ·
+Documento de demostración, con referencia simulada.
+
+`resultado.json` permite revisar los datos de la ejecución. Este extracto del
+ejemplo muestra el hallazgo sin rutas personales ni información de acceso:
+
+```json
+{
+  "status": "diferencias",
+  "findings": 1,
+  "evidence": [
+    {
+      "layer": "QA fixture",
+      "property": "backgroundColor",
+      "expected": "rgb(0, 0, 255)",
+      "actual": "rgb(255, 0, 0)"
+    }
+  ]
+}
+```
+
+`evidence` se encuentra dentro de cada caso de `cases` en el archivo completo.
+Este es un extracto de lectura, no un esquema completo del JSON.
+
+## 4. Úsalo con tu componente
+
+Para una auditoría real necesitas el **enlace del nodo de Figma** y la
+implementación local. El agente debe poder consultar Figma MCP y leer el DOM;
+para generar el PDF desde terminal, también necesitas un token REST independiente.
+
+### Prepara Storybook local
+
+```powershell
+npm run storybook:angular
+```
+
+Mantén el proceso activo en otra terminal y espera a que compile. El puerto
+Angular configurado es `4400`. Comprueba que puedes abrir la historia, no solo
+la portada del servidor. Si faltan tipos o exports de la copia `_shared`, ejecuta
+por separado `npm exec nx run ui-angular:sync-shared` y vuelve a iniciar.
+
+### Pide la revisión al agente
+
+```text
+Lee skills/qa-design/SKILL.md y audita este componente de Figma:
+<enlace con node-id>.
+Compáralo contra el Storybook local de este repositorio.
+Consulta Figma MCP y Code Connect; entrega hallazgos y cobertura pendiente.
+```
+
+El agente identifica la historia y sus variantes, registra estado, tema y
+viewport, y compara solo valores con evidencia. Si quieres que aplique cambios,
+añade: **«Corrige las diferencias y vuelve a verificar»**.
+
+### Genera el reporte desde terminal
+
+Configura `FIGMA_ACCESS_TOKEN` de forma privada en el entorno o `.env`, con
+permiso de lectura y acceso al archivo. No pegues secretos en comandos ni en el PR.
+La autorización del MCP no se transfiere al proceso Node.
+
+```powershell
+npm exec nx run qa-design:plan -- --figma="<enlace de Figma con node-id>"
+npm exec nx run qa-design:audit -- --figma="<enlace de Figma con node-id>" --storybook="http://localhost:4400/?path=/story/<id-real>"
+```
+
+Reemplaza los marcadores por los datos reales. Para encontrar historias:
+
+```powershell
+$qaIndex = Invoke-RestMethod 'http://localhost:4400/index.json'
+$qaIndex.entries.PSObject.Properties.Value |
+  Where-Object { $_.type -eq 'story' -and $_.title -like '*Button*' } |
+  Select-Object id, title, name
+```
+
+`plan` lee mappings locales; no demuestra que estén publicados. `audit` usa
+REST y Playwright y exige una historia individual. Las galerías sin asociación
+segura quedan pendientes. Copia la URL de Storybook tras seleccionar controles
+y tema para conservar sus `args` y `globals`.
+
+## Cómo interpretar una auditoría real
+
+Los archivos de una auditoría real quedan en `dist/design-audit/<fecha>/`:
+`summary.json` y, **si hay diferencias con capturas**, `reporte.pdf`.
+
+| Salida de `qa-design:audit` | Significado                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| `0`                         | Sin diferencias en las propiedades medidas y sin pendientes registrados por el motor |
+| `1`                         | Diferencias medidas; revisa las recomendaciones                                      |
+| `2`                         | Error, bloqueo o cobertura parcial; revisa las capas y referencias pendientes        |
+
+Se comparan tamaño y peso tipográfico, colores, padding y separaciones/márgenes
+medidos. Quedan fuera familia tipográfica, dimensiones, line-height, radios,
+sombras, opacidad y grosor de borde. No certifica funcionalidad ni accesibilidad.
+**Sin diferencias no significa cobertura completa**: revisa qué estados,
+propiedades y capas pudieron medirse.
+
+Si no se genera PDF, consulta el resumen: puede no haber diferencias o puede
+haber fallado la medición. Un bloqueo antes de medir puede no generar archivos.
+
+## Si algo falla
+
+| Problema                       | Qué revisar                                                |
+| ------------------------------ | ---------------------------------------------------------- |
+| Falta navegador                | Instala Chromium o configura `DESIGN_AUDIT_CHROME_PATH`    |
+| No aparecen herramientas Figma | Conexión y autorización del cliente MCP                    |
+| Falta el token                 | Configuración privada de `FIGMA_ACCESS_TOKEN` para REST    |
+| `ENOTFOUND`                    | DNS y conectividad; no demuestra que el token sea inválido |
+| Storybook no responde          | Proceso activo, compilación y puerto de este checkout      |
+| Galería pendiente              | Asociación de cada instancia con su variante y estado      |
+
+Consulta `docs/QA_AGENT.md` en el repositorio para el detalle operativo y
+[el flujo de ramas y PR](/guides/branches-and-pr-workflows/) para integrar cambios.

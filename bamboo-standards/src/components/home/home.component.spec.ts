@@ -27,8 +27,8 @@ describe('HomeComponent', () => {
   });
 
   describe('data', () => {
-    it('should define three featured cards', () => {
-      expect(component.featuredItems).toHaveLength(3);
+    it('should define four featured cards', () => {
+      expect(component.featuredItems).toHaveLength(4);
     });
 
     it('should have complete data and internal links in every featured card', () => {
@@ -52,6 +52,13 @@ describe('HomeComponent', () => {
       );
     });
 
+    it('should provide access to the QA walkthrough', () => {
+      expect(component.featuredItems.map((card) => card.href)).toContain(
+        '/guides/qa-design/',
+      );
+      expect(host.textContent).toContain('Ver ejemplo de QA');
+    });
+
     it('should define external resources opening in a new tab', () => {
       expect(component.resources.length).toBeGreaterThan(0);
       for (const resource of component.resources) {
@@ -68,9 +75,15 @@ describe('HomeComponent', () => {
 
       expect(host.textContent).toContain('Bamboo Technical Documentation');
       expect(host.textContent).toContain('Resources');
-      expect(component.featuredItems[0].href).toBe(
+      expect(component.featuredItems.map((card) => card.href)).toContain(
         '/en/guides/branches-and-pr-workflows/',
       );
+      expect(host.textContent).toContain('Try the QA example');
+      expect(
+        host.querySelector(
+          'a[href="' + window.location.origin + '/en/guides/qa-design/"]',
+        ),
+      ).not.toBeNull();
     });
 
     it('should render the main title', () => {
@@ -179,13 +192,13 @@ describe('HomeComponent', () => {
       }
     });
 
-    it('should give each card three columns on large screens and full width on mobile', () => {
+    it('should fit four cards on large screens and use full width on mobile', () => {
       const card = fixture.debugElement.query(By.css('bmb-card'));
       const item = card.injector.get(BmbLayoutItemDirective);
       expect(item.colSm()).toBe(4);
-      expect(item.colLg()).toBe(4);
+      expect(item.colLg()).toBe(3);
       expect(card.nativeElement.classList).toContain('bmb_col-sm-4');
-      expect(card.nativeElement.classList).toContain('bmb_col-lg-4');
+      expect(card.nativeElement.classList).toContain('bmb_col-lg-3');
     });
 
     it('should render resources in two columns on large screens', () => {
