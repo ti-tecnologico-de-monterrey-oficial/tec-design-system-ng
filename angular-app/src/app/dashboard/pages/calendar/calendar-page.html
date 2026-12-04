@@ -1,0 +1,39 @@
+<div bmbVerticalLayout layoutHeight="100%">
+  <bmb-home-card
+    bmbVerticalLayoutItem
+    [rowGrow]="1"
+    componentTitle="Calendario"
+    subtitle="Mi agenda"
+    icon="calendar_today"
+    bgIconAppearance="blue-primary"
+    leftIcon="chevron_left"
+    [actionHeaders]="headerActions"
+    [showRightButton]="true"
+    [isExpanded]="true"
+    contentPadding="s"
+    (onBack)="flow.backToOverview()"
+    (onExpandClick)="flow.backToOverview()"
+  >
+    <div bmbVerticalLayout layoutHeight="100%">
+      <bmb-calendar
+        bmbVerticalLayoutItem
+        [rowGrow]="1"
+        calendarTimezone="America/Mexico_City"
+        clientTimezone="America/Mexico_City"
+        [showFilterButton]="true"
+        [(filters)]="filters"
+        height="100%"
+      />
+    </div>
+  </bmb-home-card>
+</div>
+
+<ng-template #reminderForm>
+  <bmb-input
+    inputId="dashboard-reminder-title"
+    name="reminderTitle"
+    label="¿Qué quieres recordar?"
+    [isRequired]="true"
+    [control]="reminderControl"
+  />
+</ng-template>

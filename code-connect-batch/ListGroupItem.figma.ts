@@ -7,6 +7,13 @@ import { getIcon } from './icon-image'
 import { escapeAttribute } from './escape-attribute'
 
 const instance = figma.selectedInstance
+const selection = instance.getEnum('isMultipleSelection', {
+  Single: 'single',
+  Multiple: 'multiple',
+  None: 'none',
+})
+const isMultipleSelection = selection === 'multiple'
+const showControls = selection === 'single' || isMultipleSelection
 const appearanceContrast = instance.getEnum('Container color', {
   None: 'default',
   Default: 'default',
@@ -27,23 +34,28 @@ const isActive = instance.getEnum('List group state:', {
 })
 
 export default {
-  example: figma.code`<bmb-list-group-item
-  appearanceContrast="${escapeAttribute(String(appearanceContrast ?? "default"))}"
-  id="list-group-item-1"
-  [personalizedTemplate]="false"
-  headerText="Header text"
-  descriptionText="Description text"
-  infoText="Info text"
-  icon="${getIcon('add_box')}"
-  [imgSrc]="imgSrc"
-  tooltipTitle="Tooltip title"
-  [badgeAppearance]="badgeAppearance"
-  badgeText="Badge Text"
-  [isDisabled]="${isDisabled ?? false}"
-  [isActive]="${isActive ?? false}"
-/>`,
+  example: figma.code`<bmb-list-group
+  [isMultipleSelection]="${isMultipleSelection}"
+  [showControls]="${showControls}"
+>
+  <bmb-list-group-item
+    appearanceContrast="${escapeAttribute(String(appearanceContrast ?? "default"))}"
+    id="list-group-item-1"
+    [personalizedTemplate]="false"
+    headerText="Header text"
+    descriptionText="Description text"
+    infoText="Info text"
+    icon="${getIcon('add_box')}"
+    [imgSrc]="imgSrc"
+    tooltipTitle="Tooltip title"
+    [badgeAppearance]="badgeAppearance"
+    badgeText="Badge Text"
+    [isDisabled]="${isDisabled ?? false}"
+    [isActive]="${isActive ?? false}"
+  />
+</bmb-list-group>`,
   imports: [
-    "import { BmbListGroupItemComponent } from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
+    "import { BmbListGroupComponent, BmbListGroupItemComponent } from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
   ],
   id: 'bmb-list-group-item',
   metadata: { nestable: true },

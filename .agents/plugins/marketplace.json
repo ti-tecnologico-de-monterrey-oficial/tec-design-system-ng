@@ -1,11 +1,11 @@
 {
-  "name": "bamboo-angular-1-6-420-o-p0-candidato",
+  "name": "bamboo-design-system",
   "interface": {
-    "displayName": "Bamboo Angular 1.6.420-o — P0 candidato"
+    "displayName": "Bamboo Design System"
   },
   "plugins": [
     {
-      "name": "bamboo-angular-1-6-420-o-p0-candidato",
+      "name": "bamboo-design-system",
       "source": {
         "source": "local",
         "path": "./"

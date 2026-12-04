@@ -13,25 +13,25 @@ This skill provides step-by-step procedures, guidelines, and commands for develo
 
 ### 1.1 Angular Component Placement (`ui-angular`)
 When adding, modifying, or refactoring components in `ui-angular`:
-*   **Active/New Components**: Placed directly inside [`ui-angular/src/lib/components/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-angular/src/lib/components).
-*   **Legacy Components**: Located in [`ui-angular/src/lib/components/old/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-angular/src/lib/components/old).
+*   **Components**: Live directly inside [`ui-angular/src/lib/components/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-angular/src/lib/components). The former `components/old/` folder no longer exists.
 *   **Legacy Directives & Services**: Placed in `directives/old/` and `services/old/`.
 
 > [!IMPORTANT]
-> **Check before import**: When editing stories, stylesheets, or other components, verify if the target component is inside the `old/` directory. If it is, adjust relative path depth accordingly.
+> **Check before import**: When editing stories, stylesheets, or other components, verify if the target directive or service is inside an `old/` directory. If it is, adjust relative path depth accordingly.
 
 ### 1.2 React Component Placement (`ui-react`)
-*   React components are created inside [`ui-react/src/lib/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-react/src/lib).
-*   Always register the component in [`ui-react/src/index.ts`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-react/src/index.ts):
+*   React components are created inside [`ui-react/src/lib/component/`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-react/src/lib/component) (providers and hooks in `ui-react/src/lib/context/`).
+*   Always re-export the component and its types explicitly in [`ui-react/src/index.ts`](file:///Users/thezeeck/Documents/nx-branch/tec-design-system-ng/ui-react/src/index.ts):
     ```typescript
-    export * from './lib/my-new-component';
+    export { BmbSimpleText } from './lib/component/bmb-simple-text';
+    export type { BmbSimpleTextProps } from './lib/component/bmb-simple-text';
     ```
 
 ---
 
 ## 2. Key Commands & Workflow
 
-Always prefix commands with `npm run` or use `npx`.
+Prefer `npm run` scripts or `npm exec nx ...`.
 
 ### 2.1 Starting Storybook
 Use Storybook to visually verify component changes:
@@ -43,9 +43,12 @@ Use Storybook to visually verify component changes:
 The design system relies on Sass-compiled theme files for TEC, GED, and TECMI:
 1.  **Sync shared resources**: Run the sync script if shared assets/logic/types were modified:
     ```bash
-    # For Angular
-    node scripts/sync-angular-shared.mjs
+    # For Angular (also runs automatically before ui-angular build and test)
+    npm exec nx run ui-angular:sync-shared
+    # For React (not chained to its build/test automatically)
+    npm exec nx run ui-react:sync-shared
     ```
+    Edit the sources in root `shared/`, never the generated `_shared` copies.
 2.  **Convert tokens**: If color JSONs changed, convert them to SCSS variables:
     ```bash
     npm run json2sass
@@ -67,7 +70,7 @@ The design system relies on Sass-compiled theme files for TEC, GED, and TECMI:
 ## 3. Writing Stories & MDX Documentation
 
 ### 3.1 Relative Imports in Storybook Files (`*.stories.ts`)
-When writing stories for components inside `old/` subdirectories:
+When writing stories that import from `old/` subdirectories (`directives/old/`, `services/old/`):
 *   Ensure utility imports use correct paths:
     *   *Incorrect*: `import { getUUID } from '../../../utils';`
     *   *Correct*: `import { getUUID } from '@docs/utils/utils';` or correct depth relative to `_shared/logic/utils`.
@@ -103,11 +106,9 @@ If you get `TS2729: Property 'X' is used before its initialization` on Angular c
 
 ### 4.3 SCSS: "Can't find stylesheet to import"
 If a component stylesheet cannot locate base/foundation styles:
-*   **Reason**: The component was likely moved to `old/` (e.g. `components/old/bmb-button/...`), changing its relative distance to the `shared/assets/styles` directory.
-*   **Action**: Recalculate and modify the depth of the `@import` relative path.
+*   **Reason**: The file was likely moved or the relative depth was miscalculated, so its distance to the root `shared/assets/styles` directory is wrong. Component stylesheets directly under `components/bmb-x/` need five `../` levels.
+*   **Action**: Recalculate the depth of the `@use`/`@import` relative path from the file's real location.
     ```scss
-    // Example: change from
-    @import '../../../../shared/assets/styles/base/colors';
-    // to
-    @import '../../../../../shared/assets/styles/base/colors';
+    // Example: components/bmb-invoice/bmb-invoice.component.scss
+    @use '../../../../../shared/assets/styles/components/invoice';
     ```

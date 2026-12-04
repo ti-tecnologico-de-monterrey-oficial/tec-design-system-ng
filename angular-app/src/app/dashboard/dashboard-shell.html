@@ -1,0 +1,38 @@
+<div class="bmb_template-single-home-card">
+  <bmb-top-bar
+    [userInformation]="userInformation"
+    [lang]="'es'"
+    [mitec]="true"
+    [appName]="'Bamboo'"
+    [appSubTitle]="'Design system dashboard'"
+    [alertNotification]="store.unreadAlerts()"
+    (alertButtonClick)="handleAlertButtonClick()"
+  />
+  <main
+    class="bmb_template-single-home-card-main bmb_template-single-home-card-main-fit"
+  >
+    <bmb-theme [showControls]="false" initialTheme="dark" />
+    <router-outlet />
+  </main>
+  <bmb-sidebar [elements]="navigation" />
+</div>
+
+<bmb-ai-chat-card
+  [componentTitle]="'TecBot Assistant'"
+  [subtitle]="'Asistente de inteligencia artificial'"
+  [headerActions]="headerActions"
+  [(currentBot)]="currentBot"
+  [(mode)]="chatMode"
+>
+  @for (chatMessage of messages; track chatMessage.id) {
+  <bmb-ai-chat-bubble
+    [botIcon]="'bot_tecStandar'"
+    [testId]="chatMessage.id"
+    [message]="chatMessage"
+    [isThinking]="false"
+    [showActions]="true"
+  />
+  }
+
+  <bmb-chat-bar [placeholder]="'Escribe tu mensaje'" [isLoading]="false" />
+</bmb-ai-chat-card>
