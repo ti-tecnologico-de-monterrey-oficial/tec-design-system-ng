@@ -492,6 +492,43 @@
     }
   }
 
+  &-main-fit {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    @include mixins.check-for-desktop() {
+      overflow: hidden;
+      padding-bottom: var(--bmb-spacing-xl);
+    }
+  }
+
+  &-fill {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  &-fill-desktop {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+
+    @include mixins.check-for-desktop() {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+
+  &-centered {
+    @include mixins.check-for-desktop() {
+      padding-right: rem.rem_calc(124);
+    }
+  }
+
   &-side {
     background-color: var(--containers-main);
 

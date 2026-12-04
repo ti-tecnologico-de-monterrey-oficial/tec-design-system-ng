@@ -21,18 +21,18 @@ export class BreadcrumbPage {
   readonly itemCount = signal(5);
   readonly availableCounts = [1, 2, 3, 4, 5, 6];
   readonly allItems: IBmbDataTopBar[] = [
-    { text: 'Inicio', link: '/pages/breadcrumb' },
-    { text: 'Admisiones', link: '/pages/breadcrumb?level=admisiones' },
-    { text: 'Profesional', link: '/pages/breadcrumb?level=profesional' },
-    { text: 'Programas', link: '/pages/breadcrumb?level=programas' },
-    { text: 'Ingeniería', link: '/pages/breadcrumb?level=ingenieria' },
+    { text: 'Inicio', link: '/sandbox/pages/breadcrumb' },
+    { text: 'Admisiones', link: '/sandbox/pages/breadcrumb?level=admisiones' },
+    { text: 'Profesional', link: '/sandbox/pages/breadcrumb?level=profesional' },
+    { text: 'Programas', link: '/sandbox/pages/breadcrumb?level=programas' },
+    { text: 'Ingeniería', link: '/sandbox/pages/breadcrumb?level=ingenieria' },
     { text: 'Detalle del programa' },
   ];
   readonly dataLocalNav = computed(() =>
     this.allItems.slice(0, this.itemCount()),
   );
   readonly dataTopBar: IBmbDataTopBar[] = [
-    { text: 'Tecnológico de Monterrey', link: '/pages/breadcrumb' },
+    { text: 'Tecnológico de Monterrey', link: '/sandbox/pages/breadcrumb' },
     { text: 'Detalle de navegación' },
   ];
 

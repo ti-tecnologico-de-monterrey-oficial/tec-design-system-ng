@@ -106,13 +106,13 @@ export class HomeComponent {
   onExpandClick() {
     console.log('Expand clicked');
 
-    this.router.navigate(['/homeCardTransition']);
+    this.router.navigate(['/sandbox/homeCardTransition']);
   }
 
   onExpandClick2() {
     console.log('Expand clicked');
 
-    this.router.navigate(['/dropdown']);
+    this.router.navigate(['/sandbox/dropdown']);
   }
 
   handleHelpButtonClick(event: MouseEvent | KeyboardEvent): void {
