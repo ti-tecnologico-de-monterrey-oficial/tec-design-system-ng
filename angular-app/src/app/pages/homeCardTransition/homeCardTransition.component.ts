@@ -25,6 +25,6 @@ export class HomeCardComponent {
   onExpandClick() {
     console.log('Expand clicked');
 
-    this.router.navigate(['/home']);
+    this.router.navigate(['/sandbox/home']);
   }
 }

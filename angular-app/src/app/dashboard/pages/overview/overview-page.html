@@ -1,0 +1,159 @@
+<bmb-multi-dot-paginator
+  class="bmb_template-single-home-card-fill-desktop"
+  componentTitle="Hola, Santiago"
+  subtitle="Tu agenda y tus notificaciones de hoy en un solo lugar."
+  [(selectedIndex)]="selectedColumn"
+>
+  <bmb-multi-dot-paginator-item>
+    <div bmbVerticalLayout layoutHeight="100%">
+      <bmb-home-card
+        bmbVerticalLayoutItem
+        [rowGrow]="1"
+        componentTitle="Mi agenda"
+        subtitle="Calendario"
+        icon="calendar_today"
+        bgIconAppearance="blue-primary"
+        [showRightButton]="true"
+        (onExpandClick)="openCalendar()"
+      >
+        @if (agendaItems().length) {
+        <div bmbVerticalLayout gapSize="s">
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            [text]="todayLabel()"
+            color="general-contrasts-60"
+          />
+          @for (item of agendaItems(); track item.id) {
+          <bmb-item
+            bmbVerticalLayoutItem
+            icon="event"
+            [label]="item.title"
+            [subLabel]="item.detail"
+            rightIcon="chevron_right"
+            [isButton]="true"
+            (action)="openCalendar()"
+          />
+          }
+        </div>
+        } @else {
+        <div bmbVerticalLayout alignItems="center" gapSize="m">
+          <bmb-icon
+            bmbVerticalLayoutItem
+            [isFullWidth]="false"
+            icon="event_available"
+            [size]="32"
+          />
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            [isFullWidth]="false"
+            text="No tienes eventos próximos."
+            color="general-contrasts-60"
+          />
+          <button
+            bmbVerticalLayoutItem
+            [isFullWidth]="false"
+            type="button"
+            bmbButton
+            (click)="scheduleFirstReminder()"
+          >
+            Agendar recordatorio
+          </button>
+        </div>
+        }
+      </bmb-home-card>
+    </div>
+  </bmb-multi-dot-paginator-item>
+
+  <bmb-multi-dot-paginator-item>
+    <div bmbVerticalLayout layoutHeight="100%">
+      <bmb-home-card
+        bmbVerticalLayoutItem
+        [rowGrow]="1"
+        componentTitle="Notificaciones"
+        subtitle="Centro de notificaciones"
+        icon="notifications"
+        bgIconAppearance="red-primary"
+        [showRightButton]="true"
+        (onExpandClick)="openNotifications()"
+      >
+        @if (notificationItems().length) {
+        <div bmbVerticalLayout gapSize="s">
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            [text]="notificationsLabel()"
+            color="general-contrasts-60"
+          />
+          @for (item of notificationItems(); track item.id) {
+          <bmb-item
+            bmbVerticalLayoutItem
+            [icon]="item.icon"
+            [label]="item.title"
+            [subLabel]="item.detail"
+            rightIcon="chevron_right"
+            [isButton]="true"
+            (action)="openNotifications()"
+          />
+          }
+        </div>
+        } @else {
+        <div bmbVerticalLayout alignItems="center" gapSize="m">
+          <bmb-icon
+            bmbVerticalLayoutItem
+            [isFullWidth]="false"
+            icon="notifications_off"
+            [size]="32"
+          />
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            [isFullWidth]="false"
+            text="Estás al día. No tienes notificaciones."
+            color="general-contrasts-60"
+          />
+        </div>
+        }
+      </bmb-home-card>
+    </div>
+  </bmb-multi-dot-paginator-item>
+
+  <bmb-multi-dot-paginator-item>
+    <div bmbVerticalLayout layoutHeight="100%">
+      <bmb-home-card
+        bmbVerticalLayoutItem
+        [rowGrow]="1"
+        componentTitle="Accesos rápidos"
+        subtitle="Servicios"
+        icon="apps"
+        bgIconAppearance="green-light"
+        [showRightButton]="false"
+      >
+        <nav
+          bmbLayout
+          justify="spaceAround"
+          gapSize="l"
+          margin="none"
+          aria-label="Accesos rápidos"
+        >
+          <bmb-interactive-icon
+            icon="calendar_today"
+            appearance="blue"
+            componentTitle="Calendario"
+            link="/calendar"
+          />
+          <bmb-interactive-icon
+            icon="notifications"
+            appearance="red"
+            componentTitle="Notificaciones"
+            link="/notifications"
+            [dotNotification]="store.unreadCount() || undefined"
+          />
+          <bmb-interactive-icon
+            icon="science"
+            appearance="purple"
+            componentTitle="Sandbox"
+            link="/sandbox"
+          />
+        </nav>
+      </bmb-home-card>
+    </div>
+  </bmb-multi-dot-paginator-item>
+</bmb-multi-dot-paginator>
