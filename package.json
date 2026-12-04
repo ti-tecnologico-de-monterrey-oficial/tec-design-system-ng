@@ -22,7 +22,6 @@
     "build:lib:react": "npm run json2sass && nx build ui-react",
     "build:lib:angular": "npm run json2sass && nx build ui-angular",
     "build:libs": "npm run json2sass && nx build ui-react && nx build ui-angular",
-    "build:app:angular": "npm run json2sass && nx run ui-react:sync-shared && nx build angular-app --configuration=performance",
     "e2e:react": "nx e2e react-app-e2e",
     "e2e:angular": "nx e2e angular-app-e2e",
     "check:ui": "node -e \"try { require('fs').rmSync('dist/storybook/ui-angular/project.json', { force: true }); } catch (e) {}\" && nx build ui-react && nx test ui-angular --runInBand",
