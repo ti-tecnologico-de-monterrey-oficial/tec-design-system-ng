@@ -28,35 +28,9 @@
             "glob": "**/*.svg",
             "input": "node_modules/@material-symbols/svg-400/rounded",
             "output": "assets/icons/material-rounded"
-          },
-          {
-            "glob": "build/pdf.worker.min.mjs",
-            "input": "node_modules/pdfjs-dist",
-            "output": "assets/pdfjs"
-          },
-          {
-            "glob": "cmaps/**/*",
-            "input": "node_modules/pdfjs-dist",
-            "output": "assets/pdfjs"
-          },
-          {
-            "glob": "standard_fonts/**/*",
-            "input": "node_modules/pdfjs-dist",
-            "output": "assets/pdfjs"
-          },
-          {
-            "glob": "wasm/**/*",
-            "input": "node_modules/pdfjs-dist",
-            "output": "assets/pdfjs"
-          },
-          {
-            "glob": "**/*",
-            "input": "node_modules/pdfjs-dist/web/images",
-            "output": "assets/pdfjs/images"
           }
         ],
         "styles": [
-          "node_modules/pdfjs-dist/web/pdf_viewer.css",
           "shared/assets/styles/mainTEC.scss",
           "angular-app/src/styles.scss"
         ]
@@ -109,35 +83,9 @@
             "glob": "**/*.svg",
             "input": "node_modules/@material-symbols/svg-400/rounded",
             "output": "assets/icons/material-rounded"
-          },
-          {
-            "glob": "build/pdf.worker.min.mjs",
-            "input": "node_modules/pdfjs-dist",
-            "output": "assets/pdfjs"
-          },
-          {
-            "glob": "cmaps/**/*",
-            "input": "node_modules/pdfjs-dist",
-            "output": "assets/pdfjs"
-          },
-          {
-            "glob": "standard_fonts/**/*",
-            "input": "node_modules/pdfjs-dist",
-            "output": "assets/pdfjs"
-          },
-          {
-            "glob": "wasm/**/*",
-            "input": "node_modules/pdfjs-dist",
-            "output": "assets/pdfjs"
-          },
-          {
-            "glob": "**/*",
-            "input": "node_modules/pdfjs-dist/web/images",
-            "output": "assets/pdfjs/images"
           }
         ],
         "styles": [
-          "node_modules/pdfjs-dist/web/pdf_viewer.css",
           "angular-app/src/styles.scss",
           "shared/assets/styles/mainSB.scss",
           "shared/assets/styles/tokens/theme.scss"

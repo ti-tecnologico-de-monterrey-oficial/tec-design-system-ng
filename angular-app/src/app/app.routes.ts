@@ -4,19 +4,20 @@ import { TemplatesContainerBtn } from './pages/templates-container-btn/templates
 
 export const appRoutes: Route[] = [
   {
-<<<<<<< HEAD
     path: 'new/pdf-js',
-    title: 'PDF.js demo',
+    title: 'Document preview',
     loadComponent: () =>
-      import('./pages/new/pdf-js/pdf-js').then((m) => m.PdfJs),
-=======
+      import('./pages/new/document-preview/document-preview').then(
+        (m) => m.DocumentPreview,
+      ),
+  },
+  {
     path: 'reserva-salas',
     title: 'Reserva de salas',
     loadComponent: () =>
       import('./pages/room-reservation/room-reservation').then(
         (m) => m.RoomReservation,
       ),
->>>>>>> f52288869f023732037980d6cf604c590484858d
   },
   {
     path: 'directives/full-text',
