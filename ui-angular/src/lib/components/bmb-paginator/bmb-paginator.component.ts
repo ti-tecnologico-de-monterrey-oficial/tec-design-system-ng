@@ -28,6 +28,7 @@ export class BmbPaginatorComponent {
   totalItems = input<number>(0);
   itemsPerPage = input<number>(5);
   currentPage = input<number>(1);
+  rangeSeparator = input('de');
 
   pageChange = output<number>();
 
@@ -48,6 +49,7 @@ export class BmbPaginatorComponent {
       this.itemsPerPage(),
       this.currentPage(),
       this.totalPages(),
+      this.rangeSeparator(),
     );
   }
 }

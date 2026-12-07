@@ -44,8 +44,8 @@ export class FullTextDirective {
   readonly showBreadcrumbFullText = signal(true);
   readonly breadcrumbInactive = signal(false);
   readonly breadcrumbPath: IBmbDataTopBar[] = [
-    { text: 'Inicio', link: '/directives/full-text' },
-    { text: 'Mis evidencias académicas', link: '/pages/breadcrumb' },
+    { text: 'Inicio', link: '/sandbox/directives/full-text' },
+    { text: 'Mis evidencias académicas', link: '/sandbox/pages/breadcrumb' },
     {
       text: 'Vitalidad intelectual y desarrollo de estrategias de innovación educativa para la formación de competencias profesionales',
     },
@@ -54,21 +54,21 @@ export class FullTextDirective {
     this.breadcrumbPath[0],
     {
       text: 'Formación de capital humano y desarrollo profesional docente',
-      link: '/pages/breadcrumb',
+      link: '/sandbox/pages/breadcrumb',
     },
     {
       text: 'Herramientas tecnológicas para la innovación educativa',
-      link: '/pages/breadcrumb',
+      link: '/sandbox/pages/breadcrumb',
     },
     {
       text: 'MisEvidenciasAcademicasYActividadesDeVitalidadIntelectualSinEspacios',
-      link: '/pages/breadcrumb',
+      link: '/sandbox/pages/breadcrumb',
     },
     this.breadcrumbPath[1],
     this.breadcrumbPath[2],
   ];
   readonly topBarBreadcrumb: IBmbDataTopBar[] = [
-    { text: 'MiTec', link: '/directives/full-text' },
+    { text: 'MiTec', link: '/sandbox/directives/full-text' },
     { text: this.breadcrumbPath[2].text },
   ];
   readonly selectionCount = signal(0);

@@ -35,5 +35,7 @@ describe('paginator shared logic', () => {
     expect(getPaginatorText(12, 5, 1, 3)).toBe('1 - 5 de 12');
     expect(getPaginatorText(12, 5, 3, 3)).toBe('11 - 12 de 12');
     expect(getPaginatorText(0, 5, 1, 0)).toBe('0 de 0');
+    expect(getPaginatorText(2, 1, 1, 2, 'of')).toBe('1 - 1 of 2');
+    expect(getPaginatorText(0, 5, 1, 0, 'of')).toBe('0 of 0');
   });
 });

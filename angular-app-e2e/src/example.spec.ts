@@ -1,8 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
+test('serves the dashboard at the root', async ({ page }) => {
   await page.goto('/');
 
-  // Expect h1 to contain a substring.
-  expect(await page.locator('h1').innerText()).toContain('Welcome');
+  await expect(page.locator('bmb-multi-dot-paginator')).toContainText(
+    'Hola, Santiago',
+  );
+});
+
+test('serves the component playground under /sandbox', async ({ page }) => {
+  await page.goto('/sandbox');
+
+  await expect(page).toHaveURL(/\/sandbox\/home$/);
 });
