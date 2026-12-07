@@ -41,8 +41,8 @@
       ></ng-container>
     }
   }
-  @if (showCaption() && caption().trim(); as text) {
-    <div class="bmb_image-caption">
+  @if (showCaption() && (currentImage().alt || alt()).trim(); as text) {
+    <div class="bmb_image-caption" aria-hidden="true">
       <bmb-simple-text [text]="text" [size]="8" />
     </div>
   }

@@ -46,7 +46,6 @@ export class BmbImageComponent implements OnDestroy {
   mobileSrc = input<string>();
   alt = input<string>('');
   showCaption = input<boolean>(false);
-  caption = input<string>('');
   width = input<string>('100%');
   ratio = input<string>();
   borderRadius = input<SizeNames | IBmbImageBorderRadius>('m');

@@ -52,14 +52,7 @@ function isImageItem(value: unknown): value is BmbImageItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImagePage {
-  readonly textFields = [
-    'src',
-    'mobileSrc',
-    'alt',
-    'caption',
-    'width',
-    'ratio',
-  ] as const;
+  readonly textFields = ['src', 'mobileSrc', 'alt', 'width', 'ratio'] as const;
   readonly flags = {
     showCaption: true,
     enableZoom: false,
@@ -85,7 +78,6 @@ export class ImagePage {
     src: DEFAULT_IMAGE,
     mobileSrc: '',
     alt: 'Imagen de usuario',
-    caption: 'Texto de ejemplo',
     width: '100%',
     ratio: '4 / 3',
   };
