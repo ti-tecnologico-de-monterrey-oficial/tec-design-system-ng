@@ -2,7 +2,16 @@ import type { Route } from '@angular/router';
 
 export const appRoutes: Route[] = [
   {
-    path: 'sandbox',
+    path: 'template/pdf-js',
+    title: 'Document preview',
+    loadComponent: () =>
+      import('./pages/new/document-preview/document-preview').then(
+        (m) => m.DocumentPreview,
+      ),
+  },
+  {
+    path: 'reserva-salas',
+    title: 'Reserva de salas',
     loadComponent: () =>
       import('./sandbox/sandbox-shell').then((m) => m.SandboxShell),
     loadChildren: () =>

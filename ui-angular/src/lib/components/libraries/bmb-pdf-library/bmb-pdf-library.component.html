@@ -1,0 +1,136 @@
+<section
+  class="bmb_vertical-layout bmb_gap-m bmb_padding-m"
+  aria-label="PDF viewer template"
+>
+  <bmb-container>
+    <section
+      class="pdf-toolbar-scroll bmb_vertical-layout-item-full"
+      aria-label="PDF toolbar preview"
+    >
+      <nav
+        class="pdf-toolbar bmb_layout bmb_layout-no-row-wrap bmb_margin-auto bmb_justify-center bmb_align-items-end bmb_gap-m"
+        aria-label="PDF toolbar"
+        inert
+      >
+        <div
+          class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-end bmb_gap-m"
+        >
+          <fieldset
+            class="bmb_margin-none bmb_padding-none"
+            aria-label="Page navigation"
+          >
+            <bmb-paginator
+              [totalItems]="1"
+              [itemsPerPage]="1"
+              [currentPage]="1"
+              rangeSeparator="of"
+            />
+          </fieldset>
+          <div class="bmb_layout bmb_align-items-center bmb_gap-s">
+            <fieldset
+              class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s bmb_margin-none bmb_padding-none"
+              aria-label="Page orientation"
+            >
+              <bmb-button-icon
+                icon="rotate_left"
+                alt="Rotate counterclockwise"
+              />
+              <bmb-button-icon icon="rotate_right" alt="Rotate clockwise" />
+            </fieldset>
+            <bmb-divider orientation="vertical" />
+            <fieldset
+              class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s bmb_margin-none bmb_padding-none"
+              aria-label="File actions"
+            >
+              <bmb-button-icon icon="upload_file" alt="Open PDF" />
+              <bmb-button-icon icon="download" alt="Download PDF" />
+              <bmb-button-icon icon="print" alt="Print PDF" />
+            </fieldset>
+          </div>
+        </div>
+        <fieldset
+          class="bmb_margin-none bmb_padding-none"
+          aria-label="Annotation tools"
+        >
+          <div
+            class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-end bmb_gap-m"
+          >
+            <bmb-dropdown
+              label="Annotation tool"
+              name="pdf-editor"
+              [options]="['Select', 'Text', 'Draw', 'Highlight', 'Image']"
+              value="Select"
+            />
+            <bmb-dropdown
+              label="Annotation color"
+              name="pdf-color"
+              [options]="['Yellow', 'Blue', 'Red', 'Black']"
+              value="Yellow"
+            />
+            <div class="bmb_layout bmb_align-items-center bmb_gap-s">
+              <fieldset
+                class="bmb_layout bmb_layout-no-row-wrap bmb_align-items-center bmb_gap-s bmb_margin-none bmb_padding-none"
+                aria-label="Edit annotations"
+              >
+                <bmb-button-icon icon="undo" alt="Undo annotation" />
+                <bmb-button-icon icon="redo" alt="Redo annotation" />
+                <bmb-button-icon
+                  icon="delete"
+                  alt="Delete selected annotation"
+                />
+              </fieldset>
+              <bmb-divider orientation="vertical" />
+              <bmb-button-icon
+                icon="save"
+                alt="Save PDF with annotations and form values"
+              />
+            </div>
+          </div>
+        </fieldset>
+        <button
+          bmbButton
+          type="button"
+          size="micro"
+          icon="view_sidebar"
+          aria-label="Page thumbnails"
+          appearance="primary"
+        ></button>
+      </nav>
+    </section>
+  </bmb-container>
+  <bmb-container>
+    <div
+      class="pdf-viewer-layout bmb_layout-grid bmb_vertical-layout-item-full bmb_gap-m"
+    >
+      <aside class="pdf-thumbnail-sidebar" aria-label="Page thumbnails" inert>
+        <div
+          class="pdf-thumbnail-sidebar-content bmb_vertical-layout-item-scroll bmb_vertical-layout bmb_align-items-center bmb_gap-s bmb_padding-s"
+        >
+          <button
+            bmbButton
+            type="button"
+            class="bmb_vertical-layout bmb_gap-xs bmb_padding-s"
+            [class.bmb_btn-rounded]="false"
+            appearance="primary"
+            aria-current="page"
+          >
+            <img class="pdf-sheet" [src]="previewImage" alt="" />
+            <span>Page 1</span>
+          </button>
+        </div>
+      </aside>
+      <section
+        class="pdf-document bmb_vertical-layout-item-scroll bmb_padding-m"
+        aria-label="Document preview"
+      >
+        <img
+          class="pdf-sheet"
+          [src]="previewImage"
+          alt="Sample document, page 1. This preview shows how a document looks in the viewer."
+          width="816"
+          height="1056"
+        />
+      </section>
+    </div>
+  </bmb-container>
+</section>

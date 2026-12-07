@@ -183,6 +183,7 @@ export * from './lib/components/bmb-search-card/bmb-search-card.component';
 export * from './lib/components/bmb-ai-chat-card/bmb-ai-chat-card.component';
 export * from './lib/components/bmb-simple-text/bmb-simple-text.component';
 export * from './lib/directives/bmb-swipe/bmb-swipe.directive';
+export * from './lib/components/libraries/bmb-pdf-library/bmb-pdf-library.component';
 
 // types
 export * from './lib/_shared/types';
