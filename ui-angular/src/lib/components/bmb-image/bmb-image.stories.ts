@@ -101,6 +101,11 @@ ${getBasicExampleBlock('BmbImageComponent')}
     src: DBmbImageParamDesc.src,
     mobileSrc: DBmbImageParamDesc.mobileSrc,
     alt: DBmbImageParamDesc.alt,
+    showCaption: {
+      control: 'boolean',
+      description: 'Displays the active image alt text over the image.',
+      table: { defaultValue: { summary: 'false' } },
+    },
     width: DBmbImageParamDesc.width,
     ratio: DBmbImageParamDesc.ratio,
     borderRadius: {
