@@ -19,13 +19,19 @@ import type {
   IBmbImageBorderRadius,
 } from '../../_shared/types/components/image';
 import { BmbButtonIconComponent } from '../bmb-button-icon/bmb-button-icon.component';
+import { BmbSimpleTextComponent } from '../bmb-simple-text/bmb-simple-text.component';
 import { TranslatePipe } from '../../pipes/translations';
 import { logDeprecatedInput } from '../../_shared/logic/logDeprecatedInput';
 
 @Component({
   selector: 'bmb-image',
   standalone: true,
-  imports: [CommonModule, BmbButtonIconComponent, TranslatePipe],
+  imports: [
+    CommonModule,
+    BmbButtonIconComponent,
+    BmbSimpleTextComponent,
+    TranslatePipe,
+  ],
   templateUrl: './bmb-image.component.html',
   styleUrl: './bmb-image.component.scss',
   host: {
@@ -39,6 +45,7 @@ export class BmbImageComponent implements OnDestroy {
   src = input<string>('');
   mobileSrc = input<string>();
   alt = input<string>('');
+  showCaption = input<boolean>(false);
   width = input<string>('100%');
   ratio = input<string>();
   borderRadius = input<SizeNames | IBmbImageBorderRadius>('m');

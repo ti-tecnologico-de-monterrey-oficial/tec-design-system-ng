@@ -145,6 +145,12 @@ export const sidebarOptions: SidebarElement[][] = [
           link: '/sandbox/pages/logo',
         },
         {
+          id: 50,
+          icon: 'image',
+          title: 'Image',
+          link: '/pages/image',
+        },
+        {
           id: 12,
           icon: 'account_circle',
           title: 'User image',
