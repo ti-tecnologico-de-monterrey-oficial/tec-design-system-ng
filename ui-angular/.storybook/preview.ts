@@ -112,9 +112,6 @@ const preview: Preview = {
   },
   tags: ['autodocs'],
   globalTypes: {
-    a11y: {
-      manual: true,
-    },
     brandingThemes: {
       name: 'Bamboo brands',
       description: 'Bamboo brands',
@@ -128,8 +125,11 @@ const preview: Preview = {
         ],
         dynamicTitle: true,
       },
-      defaultValue: 'tec',
     },
+  },
+  initialGlobals: {
+    a11y: { manual: true },
+    brandingThemes: 'tec',
   },
   decorators: [
     (StoryFn: any, context) => {
