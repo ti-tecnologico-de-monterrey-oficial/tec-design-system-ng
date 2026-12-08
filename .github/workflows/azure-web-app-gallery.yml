@@ -1,4 +1,4 @@
-name: Deploy Storybook to Azure Static Web Apps
+name: Deploy Angular App to Azure Static Web Apps
 
 on:
   push:
@@ -13,12 +13,12 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: azure-swa-storybook-${{ github.event.pull_request.number || github.ref }}
+  group: azure-swa-angular-app-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   build-and-deploy:
-    name: Build & Deploy Storybook
+    name: Build & Deploy Angular App
     if: >-
       github.event_name != 'pull_request' ||
       (github.event.action != 'closed' &&
@@ -28,7 +28,7 @@ jobs:
       contents: read
       pull-requests: write
     env:
-      STORYBOOK_OUTPUT_DIR: dist/storybook/ui-angular
+      APP_OUTPUT_DIR: dist/angular-app/browser
     steps:
       - name: Checkout code
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -44,8 +44,8 @@ jobs:
       - name: Sync Angular shared files
         run: node scripts/sync-angular-shared.mjs
 
-      - name: Build Angular Storybook
-        run: npm run storybook:build:angular
+      - name: Build Angular App
+        run: npm run build:app:angular
 
       - name: Deploy to Azure Static Web Apps
         uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
@@ -55,7 +55,7 @@ jobs:
           action: upload
           skip_app_build: true
           skip_api_build: true
-          app_location: ${{ env.STORYBOOK_OUTPUT_DIR }}
+          app_location: ${{ env.APP_OUTPUT_DIR }}
 
   close-pull-request:
     name: Close PR Preview Environment
