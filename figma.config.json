@@ -1,5 +1,7 @@
 {
   "codeConnect": {
+    "include": ["code-connect-batch/**/*.figma.ts"],
+    "label": "Angular",
     "parser": "html"
   }
 }
