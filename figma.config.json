@@ -1,7 +1,9 @@
 {
   "codeConnect": {
+    "parser": "html",
     "include": ["code-connect-batch/**/*.figma.ts"],
+    "defaultBranch": "develop",
     "label": "Angular",
-    "parser": "html"
+    "language": "html"
   }
 }

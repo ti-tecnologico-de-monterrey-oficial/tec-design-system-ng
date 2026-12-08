@@ -1,0 +1,15 @@
+@use '../../../../../shared/assets/styles/base/rem';
+@use '../../../../../shared/assets/styles/base/vars';
+
+bmb-container.bmb_sticky {
+  position: static;
+
+  @media (min-width: rem.rem_calc(vars.$breakpoint_min_desktop)) {
+    $preview-offset: calc(64px + var(--bmb-spacing-m));
+
+    position: sticky;
+    inset-block-start: $preview-offset;
+    max-block-size: calc(100dvh - #{$preview-offset} - var(--bmb-spacing-m));
+    overflow: auto;
+  }
+}

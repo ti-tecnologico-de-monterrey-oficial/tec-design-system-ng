@@ -1,0 +1,177 @@
+<header bmbLayout margin="m">
+  <h1>
+    <bmb-simple-text
+      text="BmbImage"
+      [size]="12"
+      weight="bold"
+      elementType="span"
+    />
+  </h1>
+</header>
+
+<section bmbLayout gapSize="m" margin="m" alignItems="start">
+  <bmb-container bmbLayoutItem [colSm]="4" [colLg]="4">
+    <section
+      bmbVerticalLayout
+      gapSize="s"
+      margin="none"
+      alignItems="stretch"
+      aria-labelledby="image-controls"
+    >
+      <h2 id="image-controls">
+        <bmb-simple-text
+          text="Propiedades"
+          [size]="8"
+          weight="bold"
+          elementType="span"
+        />
+      </h2>
+      @for (field of textFields; track field) {
+      <bmb-input
+        [label]="field"
+        [value]="values[field]"
+        (onChange)="values[field] = $event.value"
+      />
+      }
+      <bmb-dropdown
+        label="loading"
+        [options]="['lazy', 'eager']"
+        [value]="loading"
+        (onValueChange)="loading = $event"
+      />
+      <bmb-dropdown
+        label="objectFit"
+        [options]="['cover', 'contain', 'fill', 'none', 'scale-down']"
+        [value]="objectFit"
+        (onValueChange)="objectFit = $event"
+      />
+      <bmb-dropdown
+        label="animation"
+        [options]="['parallax', 'fade', 'parallax-fade']"
+        [value]="animation"
+        (onValueChange)="animation = $event"
+      />
+      <fieldset
+        bmbVerticalLayout
+        gapSize="s"
+        margin="none"
+        alignItems="stretch"
+      >
+        <legend>
+          <bmb-simple-text
+            text="borderRadius"
+            weight="bold"
+            elementType="span"
+          />
+        </legend>
+        <bmb-checkbox
+          label="Configurar cada esquina"
+          [(checked)]="useCornerRadius"
+        />
+        @if (useCornerRadius) { @for (corner of corners; track corner) {
+        <bmb-dropdown
+          [label]="corner"
+          [options]="cornerOptions"
+          [value]="cornerRadius[corner] ?? 'default'"
+          (onValueChange)="setCorner(corner, $event === 'default' ? undefined : $event)"
+        />
+        } } @else {
+        <bmb-dropdown
+          label="Todas las esquinas"
+          [options]="sizes"
+          [value]="radius"
+          (onValueChange)="radius = $event"
+        />
+        }
+      </fieldset>
+
+      <fieldset
+        bmbVerticalLayout
+        gapSize="s"
+        margin="none"
+        alignItems="stretch"
+      >
+        <legend>
+          <bmb-simple-text text="minHeight" weight="bold" elementType="span" />
+        </legend>
+        <bmb-input
+          label="s"
+          [value]="minHeight.s"
+          (onChange)="minHeight.s = $event.value"
+        />
+        <bmb-input
+          label="l"
+          [value]="minHeight.l"
+          (onChange)="minHeight.l = $event.value"
+        />
+      </fieldset>
+
+      @for (flag of flagFields; track flag) {
+      <bmb-checkbox [label]="flag" [(checked)]="flags[flag]" />
+      }
+      <bmb-input
+        label="autoplayInterval (ms)"
+        type="number"
+        [min]="1"
+        [value]="autoplayInterval.toString()"
+        (onChange)="autoplayInterval = $event.valueAsNumber"
+      />
+      <bmb-checkbox label="Activar el carrusel" [(checked)]="useCarousel" />
+      <bmb-input
+        label="images (JSON)"
+        type="text-area"
+        [rows]="7"
+        [showMaxTextLength]="false"
+        [control]="slidesControl"
+        helperMessage="Cada imagen acepta src, mobileSrc y alt. El carrusel se desactiva con enableZoom o isBlurredBackdrop."
+        [errorMessage]="imagesError"
+        (onChange)="setImages($event.value)"
+      />
+      <bmb-input
+        label="callbackParams (JSON)"
+        type="text-area"
+        [rows]="2"
+        [showMaxTextLength]="false"
+        [control]="callbackControl"
+        [errorMessage]="callbackError"
+        (onChange)="setCallbackParams($event.value)"
+      />
+    </section>
+  </bmb-container>
+
+  <bmb-container class="bmb_sticky" bmbLayoutItem [colSm]="4" [colLg]="8">
+    <section
+      bmbVerticalLayout
+      gapSize="s"
+      margin="none"
+      alignItems="stretch"
+      aria-label="Vista previa"
+    >
+      <bmb-image
+        [src]="values.src"
+        [mobileSrc]="values.mobileSrc || undefined"
+        [alt]="values.alt"
+        [showCaption]="flags.showCaption"
+        [width]="values.width"
+        [ratio]="values.ratio || undefined"
+        [borderRadius]="useCornerRadius ? cornerRadius : radius"
+        [loading]="loading"
+        [enableZoom]="flags.enableZoom"
+        [isBlurredBackdrop]="flags.isBlurredBackdrop"
+        [images]="useCarousel ? images : null"
+        [callbackParams]="callbackParams"
+        [minHeight]="{ s: minHeight.s, l: minHeight.l }"
+        [objectFit]="objectFit"
+        [animation]="animation"
+        [avoidEncoding]="flags.avoidEncoding"
+        [enableCursorPointer]="flags.enableCursorPointer"
+        [hasBackdrop]="flags.hasBackdrop"
+        [autoplay]="flags.autoplay"
+        [autoplayInterval]="autoplayInterval > 0 ? autoplayInterval : 5000"
+        (imageClick)="registerClick($event)"
+        (imageNotFoundError)="lastEvent = 'imageNotFoundError'"
+      />
+      <bmb-simple-text role="status" [text]="lastEvent" />
+    </section>
+  </bmb-container>
+</section>

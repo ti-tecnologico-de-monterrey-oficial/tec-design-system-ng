@@ -1,9 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { App } from './app';
 import { provideRouter } from '@angular/router';
-import { By } from '@angular/platform-browser';
-import { BmbSidebarComponent } from 'ui-angular';
-import { sidebarOptions } from './sidebarOptions';
+import { App } from './app';
+import { appRoutes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -13,14 +11,13 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should render the app shell and sidebar navigation', async () => {
+  it('should render only the root router outlet', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('bmb-top-bar')).not.toBeNull();
-    expect(compiled.querySelector('main router-outlet')).not.toBeNull();
-    const sidebar = fixture.debugElement.query(By.directive(BmbSidebarComponent));
-    expect(sidebar).not.toBeNull();
-    expect(sidebar.componentInstance.elements()).toEqual(sidebarOptions);
+    expect(compiled.querySelector('router-outlet')).not.toBeNull();
+  });
+
+  it('should serve the dashboard at the root and the playground under /sandbox', () => {
+    expect(appRoutes.map(({ path }) => path)).toEqual(['sandbox', '', '**']);
   });
 });

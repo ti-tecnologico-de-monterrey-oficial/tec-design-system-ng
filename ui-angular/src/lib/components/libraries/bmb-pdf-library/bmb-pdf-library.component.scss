@@ -1,0 +1,99 @@
+bmb-pdf-library {
+  display: block;
+  container: pdf-library / inline-size;
+
+  .pdf-toolbar-scroll {
+    min-inline-size: 0;
+    overflow-x: auto;
+  }
+
+  .pdf-toolbar {
+    inline-size: max-content;
+  }
+  .pdf-toolbar bmb-dropdown {
+    inline-size: 9rem;
+    max-inline-size: 100%;
+    flex: none;
+  }
+
+  .pdf-toolbar fieldset {
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .pdf-toolbar .bmb_paginator {
+    position: static;
+    margin: 0;
+  }
+  .pdf-toolbar .bmb_paginator-btn {
+    width: 2rem;
+  }
+  .pdf-toolbar .bmb_paginator-text {
+    margin-inline-end: var(--bmb-margin-s);
+  }
+
+  .pdf-viewer-layout {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    block-size: clamp(22rem, 75dvh, 58rem);
+  }
+
+  .pdf-thumbnail-sidebar {
+    position: relative;
+    border-inline-end: 1px solid var(--general-contrasts-container-outline);
+  }
+
+  .pdf-thumbnail-sidebar-content {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pdf-thumbnail-sidebar-content > * {
+    flex-shrink: 0;
+  }
+
+  .pdf-thumbnail-sidebar .pdf-sheet {
+    inline-size: 7.5rem;
+  }
+
+  .pdf-document .pdf-sheet {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    box-shadow: var(--bmb-box-shadow-2);
+  }
+
+  @container pdf-library (max-width: 62rem) {
+    &.pdf-responsive {
+      .pdf-toolbar {
+        inline-size: 100%;
+      }
+
+      .pdf-toolbar,
+      .pdf-toolbar > .bmb_layout,
+      .pdf-toolbar fieldset > .bmb_layout {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  }
+
+  @container pdf-library (max-width: 48rem) {
+    .pdf-viewer-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      block-size: clamp(26rem, 75dvh, 58rem);
+    }
+    .pdf-thumbnail-sidebar {
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--general-contrasts-container-outline);
+    }
+    .pdf-thumbnail-sidebar-content {
+      position: static;
+      flex-direction: row;
+    }
+    .pdf-thumbnail-sidebar .pdf-sheet {
+      inline-size: 4rem;
+    }
+  }
+}
