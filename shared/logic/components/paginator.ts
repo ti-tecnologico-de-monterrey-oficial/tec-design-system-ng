@@ -16,11 +16,12 @@ export const getPaginatorText = (
   itemsPerPage: number,
   currentPage: number,
   totalPages: number,
+  rangeSeparator = 'de',
 ): string => {
-  if (totalItems === 0) return `0 de ${totalPages || 0}`;
+  if (totalItems === 0) return `0 ${rangeSeparator} ${totalPages || 0}`;
 
   const startIndex = (currentPage - 1) * itemsPerPage + 1;
   const endIndex = Math.min(currentPage * itemsPerPage, totalItems);
 
-  return `${startIndex} - ${endIndex} de ${totalItems}`;
+  return `${startIndex} - ${endIndex} ${rangeSeparator} ${totalItems}`;
 };

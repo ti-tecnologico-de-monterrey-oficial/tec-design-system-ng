@@ -1,0 +1,103 @@
+import { Canvas, Meta, Source, Title } from '@storybook/addon-docs/blocks';
+import * as pdfLibrary from './bmb-pdf-library.stories';
+import templateHtml from './bmb-pdf-library.component.html?raw';
+import templateStyles from './bmb-pdf-library.component.scss?raw';
+
+<Meta of={pdfLibrary} name="Documentation" />
+<Title />
+
+<section style={{ border: '1px solid var(--general-contrasts-container-outline)', borderRadius: 'var(--bmb-radius-2)', padding: 'var(--bmb-padding-m)' }}>
+
+## Description and implementation
+
+The **PDF Library** template shows a document viewer layout with a Bamboo toolbar, thumbnail sidebar, and a sample image. The same image appears in the thumbnail and the main preview.
+
+### Toolbar controls
+
+The controls illustrate the actions a document viewer can offer.
+
+- **Pagination.** Shows the current page and the total number of pages. The four arrows go to the first, previous, next, and last pages.
+- **Rotate left and right.** Rotates the document view 90 degrees in the selected direction.
+- **Open PDF.** Opens the file picker to load a local PDF.
+- **Download PDF.** Downloads the original file.
+- **Print PDF.** Opens the print dialog for the document.
+- **Annotation tool.** Lets you select content, add text, draw, highlight, or insert an image.
+- **Annotation color.** Sets the color for annotation tools that support it.
+- **Undo and redo.** Reverts or reapplies the most recent annotation change.
+- **Delete.** Removes the selected annotation.
+- **Save PDF.** Downloads a copy with annotations and form values.
+- **Thumbnails.** Shows or hides the sidebar. Select a thumbnail to navigate to that page.
+
+### Angular integration
+
+Import `BmbPdfLibraryComponent` from `@ti-tecnologico-de-monterrey-oficial/ds-ng` and use `<bmb-pdf-library />` to display the template.
+
+### Copy the starter files
+
+Copy these three files into the same folder in your Angular app. Import `PdfViewerComponent` in the parent component and add `<app-pdf-viewer />` to its template.
+
+Copy the [sample image](assets/doc/pdf-library/sample.png) into your app's public assets so it is served at `assets/doc/pdf-library/sample.png`. Change `previewImage` in `pdf-viewer.component.ts` to display your own image. Update the main image's alternative text and dimensions to match the new file.
+
+#### `pdf-viewer.component.ts`
+
+```ts
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+} from '@angular/core';
+import {
+  BmbButtonDirective,
+  BmbButtonIconComponent,
+  BmbContainerComponent,
+  BmbDividerComponent,
+  BmbDropdownComponent,
+  BmbPaginatorComponent,
+} from '@ti-tecnologico-de-monterrey-oficial/ds-ng';
+
+@Component({
+  selector: 'app-pdf-viewer',
+  imports: [
+    BmbButtonDirective,
+    BmbButtonIconComponent,
+    BmbContainerComponent,
+    BmbDividerComponent,
+    BmbDropdownComponent,
+    BmbPaginatorComponent,
+  ],
+  templateUrl: './pdf-viewer.component.html',
+  styleUrl: './pdf-viewer.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+})
+export class PdfViewerComponent {
+  readonly previewImage = 'assets/doc/pdf-library/sample.png';
+}
+```
+
+#### `pdf-viewer.component.html`
+
+<Source language="html" code={templateHtml} />
+
+#### `pdf-viewer.component.scss`
+
+<Source
+  language="scss"
+  code={templateStyles.replaceAll('bmb-pdf-library', 'app-pdf-viewer')}
+/>
+
+</section>
+
+## Preview
+
+The toolbar keeps its controls on one row. Scroll horizontally if the preview is too narrow for the full toolbar.
+
+<Canvas of={pdfLibrary.Template} layout="fullscreen" sourceState="none" />
+
+## Responsive preview
+
+The toolbar wraps into rows in narrow containers, and thumbnails move above the document. To use this layout with the starter files, add `class="pdf-responsive"` to `<app-pdf-viewer />`.
+
+<div style={{ maxWidth: '375px', marginInline: 'auto' }}>
+  <Canvas of={pdfLibrary.Responsive} layout="fullscreen" sourceState="none" />
+</div>
