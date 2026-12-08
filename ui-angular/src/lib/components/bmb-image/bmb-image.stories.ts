@@ -104,7 +104,11 @@ ${getBasicExampleBlock('BmbImageComponent')}
     showCaption: {
       control: 'boolean',
       description: 'Displays the active image alt text over the image.',
-      table: { defaultValue: { summary: 'false' } },
+      table: {
+        defaultValue: { summary: 'false' },
+        type: { summary: 'boolean' },
+        category: 'Properties'
+      },
     },
     width: DBmbImageParamDesc.width,
     ratio: DBmbImageParamDesc.ratio,
@@ -205,6 +209,7 @@ ${getBasicExampleBlock('BmbImageComponent')}
     avoidEncoding: false,
     enableCursorPointer: false,
     hasBackdrop: false,
+    showCaption: false
   },
 } as Meta<typeof BmbImageComponent>;
 
