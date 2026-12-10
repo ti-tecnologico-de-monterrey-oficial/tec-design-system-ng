@@ -26,6 +26,25 @@ const config: StorybookConfig = {
     name: '@storybook/angular',
     options: {},
   },
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: [
+        'Foundations',
+        ['*', 'Layouts', 'System elements'],
+        'Components',
+        ['*', 'Dev tools'],
+        '*',
+        'Particularities',
+        ['*', 'mitec web', ['*', 'Landings']],
+        'Templates',
+        'Dev tools',
+        'Internals',
+        'Deprecated',
+      ],
+      locales: 'en-US',
+    },
+  ],
   docs: {
     docsMode: process.env.STORYBOOK_DOCS_MODE === 'true',
     defaultName: 'Documentation',
