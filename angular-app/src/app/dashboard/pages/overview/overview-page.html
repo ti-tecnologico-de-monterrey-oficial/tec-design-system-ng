@@ -24,14 +24,11 @@
             color="general-contrasts-60"
           />
           @for (item of agendaItems(); track item.id) {
-          <bmb-item
+          <bmb-interactive-item-chevron
             bmbVerticalLayoutItem
-            icon="event"
-            [label]="item.title"
-            [subLabel]="item.detail"
-            rightIcon="chevron_right"
-            [isButton]="true"
-            (action)="openCalendar()"
+            [itemTitle]="item.title"
+            [itemSubtitle]="item.detail"
+            (getActionClick)="openCalendar()"
           />
           }
         </div>
@@ -84,14 +81,11 @@
             color="general-contrasts-60"
           />
           @for (item of notificationItems(); track item.id) {
-          <bmb-item
+          <bmb-interactive-item-chevron
             bmbVerticalLayoutItem
-            [icon]="item.icon"
-            [label]="item.title"
-            [subLabel]="item.detail"
-            rightIcon="chevron_right"
-            [isButton]="true"
-            (action)="openNotifications()"
+            [itemTitle]="item.title"
+            [itemSubtitle]="item.detail"
+            (getActionClick)="openNotifications()"
           />
           }
         </div>
@@ -137,20 +131,20 @@
             icon="calendar_today"
             appearance="blue"
             componentTitle="Calendario"
-            link="/calendar"
+            [link]="calendarUrl"
           />
           <bmb-interactive-icon
             icon="notifications"
             appearance="red"
             componentTitle="Notificaciones"
-            link="/notifications"
+            [link]="notificationsUrl"
             [dotNotification]="store.unreadCount() || undefined"
           />
           <bmb-interactive-icon
-            icon="science"
+            icon="collections_bookmark"
             appearance="purple"
-            componentTitle="Sandbox"
-            link="/sandbox"
+            componentTitle="Galería"
+            link="/"
           />
         </nav>
       </bmb-home-card>
