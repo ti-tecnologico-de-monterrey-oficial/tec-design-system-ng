@@ -1,7 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test('serves the dashboard at the root', async ({ page }) => {
+test('serves the gallery at the root', async ({ page }) => {
   await page.goto('/');
+
+  await expect(page.locator('bmb-title-content').first()).toContainText(
+    'Galería Bamboo',
+  );
+});
+
+test('serves the dashboard under /dashboard', async ({ page }) => {
+  await page.goto('/dashboard');
 
   await expect(page.locator('bmb-multi-dot-paginator')).toContainText(
     'Hola, Santiago',

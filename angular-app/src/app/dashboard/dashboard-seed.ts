@@ -87,8 +87,8 @@ export function createDashboardAlerts(
         },
         {
           type: 'link',
-          text: 'Open the sandbox',
-          href: '/sandbox',
+          text: 'Open the gallery',
+          href: '/',
         },
       ],
       date: date(0),
