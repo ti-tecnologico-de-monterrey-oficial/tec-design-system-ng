@@ -1,0 +1,14 @@
+<div class="bmb_template-single-home-card">
+  <bmb-top-bar
+    [userInformation]="userInformation"
+    lang="es"
+    [mitec]="true"
+    appName="Bamboo"
+    appSubTitle="Galería"
+  />
+  <main class="bmb_template-single-home-card-main">
+    <bmb-theme [showControls]="false" initialTheme="dark" />
+    <router-outlet />
+  </main>
+  <bmb-sidebar [elements]="navigation" componentTitle="Galería" />
+</div>

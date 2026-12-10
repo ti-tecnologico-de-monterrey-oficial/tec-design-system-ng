@@ -17,7 +17,13 @@ describe('App', () => {
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
   });
 
-  it('should serve the dashboard at the root and the playground under /sandbox', () => {
-    expect(appRoutes.map(({ path }) => path)).toEqual(['sandbox', '', '**']);
+  it('should serve the gallery at the root, the dashboard and the playground on their own paths', () => {
+    expect(appRoutes.map(({ path }) => path)).toEqual([
+      'sandbox',
+      'dashboard',
+      'vista-previa/:exampleId',
+      '',
+      '**',
+    ]);
   });
 });
