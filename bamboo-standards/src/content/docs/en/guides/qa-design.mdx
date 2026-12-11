@@ -3,7 +3,235 @@ title: Design QA
 description: Compare Figma with local Storybook, run the example, and read the QA report.
 ---
 
-import { QaDesignComponent } from '../../../../components/qa-design/qa-design.component';
+import { BmbBadgeComponent } from '../../../../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
 import '../../../../../../shared/assets/styles/mainTEC.scss';
 
-<QaDesignComponent locale="en" client:only="@analogjs/astro-angular" />
+
+Review a component against its design **before publishing**. The workflow
+identifies the Figma reference and its Angular connection, measures the component
+in local Storybook, and reports differences with screenshots and specific fixes.
+
+:::note[Start without credentials]
+
+<BmbBadgeComponent appearance="info" text="Simulated Figma reference" />
+
+This example uses a **simulated Figma reference** and real browser measurements.
+It demonstrates the process and output. It does not validate a Bamboo component
+or an authenticated Figma connection. The sample screenshots and PDF are in Spanish.
+:::
+
+## 1. Run the example
+
+Open a terminal at the root of `tec-design-system-ng`, with the project dependencies
+installed and Node.js 24. Run:
+
+```powershell
+npm exec nx run qa-design:smoke -- --keep-report
+```
+
+No Figma token or running Bamboo Storybook is required for this test. It uses a
+headless browser and a temporary local story server. If no browser is available,
+install Chromium once:
+
+```powershell
+npm exec playwright install chromium
+```
+
+Alternatively, set `DESIGN_AUDIT_CHROME_PATH` to an existing Chrome or Edge executable.
+
+## 2. See what it compares
+
+The reference expects a blue background; the example renders red. QA reads the
+DOM color and identifies **expected** `rgb(0, 0, 255)` versus **actual**
+`rgb(255, 0, 0)`.
+
+<figure>
+  <a
+    href="/examples/qa/comparacion.png"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      src="/examples/qa/comparacion.png"
+      alt="Sample report screenshot: blue reference on the left and red rendered component on the right."
+      width="890"
+      height="330"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <figcaption>
+    Actual screenshot of the demonstration PDF. Figma is simulated; the
+    component screenshot and measurements come from the browser. Select the
+    image to enlarge it.
+  </figcaption>
+</figure>
+
+A successful run verifies three scenarios:
+
+```text
+Offline smoke differences: OK (exit 1).
+Offline smoke clean: OK (exit 0).
+Offline smoke gallery: OK (exit 2).
+```
+
+| Scenario             | Verification                                                                |
+| -------------------- | --------------------------------------------------------------------------- |
+| Different background | Finds a measurable difference and generates a PDF                           |
+| Matching component   | Finds no differences in the measured properties and does not generate a PDF |
+| Ambiguous gallery    | Leaves the case pending rather than forcing a match or approving it         |
+
+These exit codes belong to the internal audits. The overall `qa-design:smoke`
+task succeeds when **all three scenarios** behave as expected; the first line's
+`exit 1` is not a failed smoke test.
+
+## 3. Open the final output
+
+The command prints the output directory:
+
+```text
+outputs/qa-demo/<timestamp>/
+  Demostracion_QA.pdf
+  resultado.json
+```
+
+The PDF contains side-by-side screenshots, numbered findings, the property,
+expected and actual values, and a recommended fix.
+
+<figure>
+  <a
+    href="/examples/qa/resultado.png"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      src="/examples/qa/resultado.png"
+      alt="Recommended fixes screenshot: finding number 1 highlights the red component and the table recommends changing its background from red to blue."
+      width="890"
+      height="400"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <figcaption>
+    The same exercise produces one backgroundColor finding and a specific
+    recommendation.
+  </figcaption>
+</figure>
+
+**[Download the sample PDF](/examples/qa/ejemplo-qa.pdf)** ·
+Demonstration document with a simulated reference.
+
+`resultado.json` contains the execution data. This reading excerpt shows the
+finding without personal paths or access information:
+
+```json
+{
+  "status": "diferencias",
+  "findings": 1,
+  "cases": [
+    {
+      "evidence": [
+        {
+          "layer": "QA fixture",
+          "property": "backgroundColor",
+          "expected": "rgb(0, 0, 255)",
+          "actual": "rgb(255, 0, 0)"
+        }
+      ]
+    }
+  ]
+}
+```
+
+In the full file, `evidence` belongs to each item in `cases`. This excerpt is
+not the complete JSON schema.
+
+## 4. Review your component
+
+A real audit requires the **Figma node URL** and the local implementation.
+The agent must be able to read Figma MCP and the DOM. Automatic PDF generation
+also requires a separate REST token.
+
+### Prepare local Storybook
+
+```powershell
+npm run storybook:angular
+```
+
+Keep it running in another terminal and wait for compilation. The configured
+Angular port is `4400`. Check that the actual story opens, not just the homepage.
+If the internal `_shared` copy has missing types or exports, run
+`npm exec nx run ui-angular:sync-shared` separately and restart Storybook.
+
+### Ask the agent to review it
+
+```text
+Read skills/qa-design/SKILL.md and audit this Figma component:
+<URL with node-id>.
+Compare it with this repository's local Storybook.
+Read Figma MCP and Code Connect; report findings and pending coverage.
+```
+
+The agent identifies stories and variants, records state, theme, and viewport,
+and compares supported values with evidence. To allow changes, add:
+**“Fix the differences and verify again.”**
+
+### Generate a report from the terminal
+
+Privately configure `FIGMA_ACCESS_TOKEN` in the environment or `.env`, with read
+permission and access to the file. Do not put credentials in commands or the PR.
+MCP authorization is not passed to the Node process.
+
+```powershell
+npm exec nx run qa-design:plan -- --figma="<Figma URL with node-id>"
+npm exec nx run qa-design:audit -- --figma="<Figma URL with node-id>" --storybook="http://localhost:4400/?path=/story/<actual-id>"
+```
+
+Replace the placeholders with real values. Discover actual story IDs with:
+
+```powershell
+$qaIndex = Invoke-RestMethod 'http://localhost:4400/index.json'
+$qaIndex.entries.PSObject.Properties.Value |
+  Where-Object { $_.type -eq 'story' -and $_.title -like '*Button*' } |
+  Select-Object id, title, name
+```
+
+`plan` reads local mappings; it does not prove publication. `audit` uses REST
+and Playwright and requires one individual story. Galleries without a safe
+association remain pending. Copy the Storybook URL after choosing controls and
+theme to preserve `args` and `globals`.
+
+## Interpret a real audit
+
+A real audit writes `summary.json` into `dist/design-audit/<timestamp>/`, plus
+`reporte.pdf` **when there are findings with screenshots**.
+
+| `qa-design:audit` exit code | Meaning                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| `0`                         | No differences in measured properties and no pending coverage recorded by the engine |
+| `1`                         | Measured differences; review the recommendations                                     |
+| `2`                         | Error, blocker, or partial coverage; inspect pending layers and references           |
+
+The comparison covers font size and weight, supported colors, padding, and
+measured gaps/margins. It excludes font family, dimensions, line-height, radii,
+shadows, opacity, and border thickness. It does not certify functionality or
+accessibility. **No differences does not mean full coverage**: review which
+states, properties, and layers could be measured.
+
+If no PDF is generated, inspect the summary: there may be no differences, or
+measurement may have failed. A blocker before measurement can produce no files.
+
+## Troubleshooting
+
+| Problem                 | Check                                                      |
+| ----------------------- | ---------------------------------------------------------- |
+| Missing browser         | Install Chromium or set `DESIGN_AUDIT_CHROME_PATH`         |
+| Figma tools unavailable | MCP connection and client authorization                    |
+| Missing token           | Private `FIGMA_ACCESS_TOKEN` configuration for REST        |
+| `ENOTFOUND`             | DNS and connectivity; this does not prove an invalid token |
+| Storybook unreachable   | Running server, compilation, and this checkout's port      |
+| Pending gallery         | Association of each instance with its variant and state    |
+
+See `docs/QA_AGENT.md` in the repository for operational details and the
+[branch and PR workflow](/en/guides/branches-and-pr-workflows/) for integration.
