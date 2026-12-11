@@ -28,7 +28,7 @@ const hour = Number(time?.[1])
 const date = time && hour >= 1 && hour <= 12
   ? '2026-05-05T' + String(hour % 12 + (time[3].toLowerCase() === 'pm' ? 12 : 0)).padStart(2, '0') + ':' + time[2] + ':00'
   : '2026-05-05T20:00:00'
-const contentLiteral = JSON.stringify(content).replace(/</g, '\u003c')
+const contentLiteral = JSON.stringify(content).replace(/</g, '\\u003c')
 
 export default {
   example: figma.code`<script lang="ts">
