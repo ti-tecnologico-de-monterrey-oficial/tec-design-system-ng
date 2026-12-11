@@ -31,9 +31,9 @@
 <ng-template #mediaCardContent>
   <div
     class="bmb_media-card-image-container"
-    [class.bmb_media-card-image-container-backdrop]="isBlurredBackdrop()"
+    [class.bmb_media-card-image-container-backdrop]="backdropEnabled()"
   >
-    @if (isBlurredBackdrop()) {
+    @if (backdropEnabled()) {
       <figure
         class="bmb_media-card-figure bmb_media-card-figure-backdrop"
         aria-hidden="true"

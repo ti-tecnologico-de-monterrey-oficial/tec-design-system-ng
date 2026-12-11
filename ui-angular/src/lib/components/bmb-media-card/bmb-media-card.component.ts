@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   input,
   output,
@@ -44,6 +45,8 @@ export class BmbMediaCardComponent {
   borderRadius = input<SizeNames>('m');
   loading = input<IBmbMediaCardLoading>('lazy');
   enableZoom = input<boolean>(false);
+  hasBackdrop = input<boolean>();
+  /** @deprecated Use hasBackdrop instead. */
   isBlurredBackdrop = input<boolean>(false);
   type = input<IBmbMediaCardType>('inline');
   subtitle = input<string>();
@@ -59,6 +62,10 @@ export class BmbMediaCardComponent {
   title = input<string>(); // deprecated
 
   mediaCardClicked = output<MouseEvent | KeyboardEvent>();
+
+  protected readonly backdropEnabled = computed(
+    () => this.hasBackdrop() ?? this.isBlurredBackdrop(),
+  );
 
   constructor() {
     effect(() => {
@@ -83,7 +90,7 @@ export class BmbMediaCardComponent {
     return getMediaCardContentClasses(
       this.type(),
       this.borderRadius(),
-      this.isBlurredBackdrop(),
+      this.backdropEnabled(),
       this.fullmediaCard(),
     );
   }

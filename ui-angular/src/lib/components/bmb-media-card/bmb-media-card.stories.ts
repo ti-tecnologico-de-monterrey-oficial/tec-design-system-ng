@@ -45,11 +45,20 @@ ${getBasicExampleBlock('BmbMediaCardComponent')}
     borderRadius: DBmbImageParamDesc.borderRadius,
     loading: DBmbImageParamDesc.loading,
     enableZoom: DBmbImageParamDesc.enableZoom,
-    isBlurredBackdrop: {
-      ...DBmbImageParamDesc.isBlurredBackdrop,
+    hasBackdrop: {
       control: { type: 'boolean' },
       description:
         'Fits the full image inside the frame and fills the space behind it with a blurred copy of the same image. Inline cards keep their text overlay and external links.',
+      table: {
+        category: 'Properties',
+        defaultValue: { summary: 'false' },
+        type: { summary: 'boolean' },
+      },
+    },
+    isBlurredBackdrop: {
+      control: null,
+      description: 'Deprecated. Use `hasBackdrop` instead.',
+      table: { category: 'Deprecated', type: { summary: 'boolean' } },
     },
     type: {
       control: {
@@ -167,7 +176,7 @@ ${getBasicExampleBlock('BmbMediaCardComponent')}
     borderRadius: 'm',
     loading: 'lazy',
     enableZoom: false,
-    isBlurredBackdrop: false,
+    hasBackdrop: false,
     componentTitle: 'Media card title',
     type: 'inline',
     link: 'https://www.youtube.com/',
@@ -201,6 +210,6 @@ export const BlurredBackdrop: Story = {
     width: '100%',
     ratio: '4 / 1',
     componentTitle: 'Conecta with full image',
-    isBlurredBackdrop: true,
+    hasBackdrop: true,
   },
 };

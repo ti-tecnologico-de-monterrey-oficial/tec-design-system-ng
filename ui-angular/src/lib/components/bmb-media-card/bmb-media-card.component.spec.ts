@@ -26,7 +26,7 @@ describe('BmbMediaCardComponent', () => {
     componentRef.setInput('type', 'floating');
     componentRef.setInput('borderRadius', 'l');
     componentRef.setInput('enableZoom', true);
-    componentRef.setInput('isBlurredBackdrop', true);
+    componentRef.setInput('hasBackdrop', true);
     componentRef.setInput('fullmediaCard', true);
     componentRef.setInput('boxShadow', true);
 
@@ -62,7 +62,7 @@ describe('BmbMediaCardComponent', () => {
 
     expect(host.querySelector('.bmb_media-card-figure-backdrop')).toBeNull();
 
-    componentRef.setInput('isBlurredBackdrop', true);
+    componentRef.setInput('hasBackdrop', true);
     fixture.detectChanges();
 
     const backdrop = host.querySelector('.bmb_media-card-figure-backdrop');
@@ -87,7 +87,7 @@ describe('BmbMediaCardComponent', () => {
     const host: HTMLElement = fixture.nativeElement;
     componentRef.setInput('link', 'https://example.com/');
     componentRef.setInput('componentTitle', 'Conecta');
-    componentRef.setInput('isBlurredBackdrop', true);
+    componentRef.setInput('hasBackdrop', true);
     fixture.detectChanges();
 
     const link = host.querySelector('a.bmb_media-card-inline');
@@ -96,6 +96,18 @@ describe('BmbMediaCardComponent', () => {
       link?.querySelector('.bmb_media-card-content-overlay'),
     ).not.toBeNull();
     expect(link?.querySelector('h1')?.textContent?.trim()).toBe('Conecta');
+  });
+
+  it('should fall back to isBlurredBackdrop when hasBackdrop is omitted', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const selector = '.bmb_media-card-figure-backdrop';
+    componentRef.setInput('isBlurredBackdrop', true);
+    fixture.detectChanges();
+    expect(host.querySelector(selector)).not.toBeNull();
+
+    componentRef.setInput('hasBackdrop', false);
+    fixture.detectChanges();
+    expect(host.querySelector(selector)).toBeNull();
   });
 
   it('should emit its interaction event', () => {
