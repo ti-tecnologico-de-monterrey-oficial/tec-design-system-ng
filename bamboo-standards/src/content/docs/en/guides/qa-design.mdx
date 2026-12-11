@@ -4,6 +4,11 @@ description: Compare Figma with local Storybook, run the example, and read the Q
 ---
 
 import { BmbBadgeComponent } from '../../../../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
+import { BmbIconComponent } from '../../../../../../ui-angular/src/lib/components/bmb-icon/bmb-icon.component';
+import infoIcon from '@material-symbols/svg-400/rounded/info-fill.svg?url&no-inline';
+import { BmbCardComponent, BmbCardContentComponent } from '../../../../../../ui-angular/src/lib/components/bmb-card/bmb-card.component';
+import { BmbDividerComponent } from '../../../../../../ui-angular/src/lib/components/bmb-divider/bmb-divider.component';
+import { BmbImageComponent } from '../../../../../../ui-angular/src/lib/components/bmb-image/bmb-image.component';
 import '../../../../../../shared/assets/styles/mainTEC.scss';
 
 
@@ -11,16 +16,23 @@ Review a component against its design **before publishing**. The workflow
 identifies the Figma reference and its Angular connection, measures the component
 in local Storybook, and reports differences with screenshots and specific fixes.
 
-:::note[Start without credentials]
+<aside aria-label="Start without credentials">
+<div class="bmb_layout bmb_align-items-center bmb_gap-xs">
+<div aria-hidden="true"><BmbIconComponent icon={infoIcon} size={20} alt="Information" /></div>
+<strong>Start without credentials</strong>
+</div>
 
 <BmbBadgeComponent appearance="info" text="Simulated Figma reference" />
 
 This example uses a **simulated Figma reference** and real browser measurements.
 It demonstrates the process and output. It does not validate a Bamboo component
 or an authenticated Figma connection. The sample screenshots and PDF are in Spanish.
-:::
+</aside>
 
 ## 1. Run the example
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 Open a terminal at the root of `tec-design-system-ng`, with the project dependencies
 installed and Node.js 24. Run:
@@ -39,7 +51,15 @@ npm exec playwright install chromium
 
 Alternatively, set `DESIGN_AUDIT_CHROME_PATH` to an existing Chrome or Edge executable.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
+<BmbDividerComponent />
+
 ## 2. See what it compares
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 The reference expects a blue background; the example renders red. QA reads the
 DOM color and identifies **expected** `rgb(0, 0, 255)` versus **actual**
@@ -51,14 +71,7 @@ DOM color and identifies **expected** `rgb(0, 0, 255)` versus **actual**
     target="_blank"
     rel="noopener noreferrer"
   >
-    <img
-      src="/examples/qa/comparacion.png"
-      alt="Sample report screenshot: blue reference on the left and red rendered component on the right."
-      width="890"
-      height="330"
-      loading="lazy"
-      decoding="async"
-    />
+    <BmbImageComponent src="/examples/qa/comparacion.png" alt="Sample report screenshot: blue reference on the left and red rendered component on the right." ratio="890 / 330" objectFit="contain" />
   </a>
   <figcaption>
     Actual screenshot of the demonstration PDF. Figma is simulated; the
@@ -85,7 +98,15 @@ These exit codes belong to the internal audits. The overall `qa-design:smoke`
 task succeeds when **all three scenarios** behave as expected; the first line's
 `exit 1` is not a failed smoke test.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
+<BmbDividerComponent />
+
 ## 3. Open the final output
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 The command prints the output directory:
 
@@ -104,14 +125,7 @@ expected and actual values, and a recommended fix.
     target="_blank"
     rel="noopener noreferrer"
   >
-    <img
-      src="/examples/qa/resultado.png"
-      alt="Recommended fixes screenshot: finding number 1 highlights the red component and the table recommends changing its background from red to blue."
-      width="890"
-      height="400"
-      loading="lazy"
-      decoding="async"
-    />
+    <BmbImageComponent src="/examples/qa/resultado.png" alt="Recommended fixes screenshot: finding number 1 highlights the red component and the table recommends changing its background from red to blue." ratio="890 / 400" objectFit="contain" />
   </a>
   <figcaption>
     The same exercise produces one backgroundColor finding and a specific
@@ -147,7 +161,15 @@ finding without personal paths or access information:
 In the full file, `evidence` belongs to each item in `cases`. This excerpt is
 not the complete JSON schema.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
+<BmbDividerComponent />
+
 ## 4. Review your component
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 A real audit requires the **Figma node URL** and the local implementation.
 The agent must be able to read Figma MCP and the DOM. Automatic PDF generation
@@ -202,7 +224,13 @@ and Playwright and requires one individual story. Galleries without a safe
 association remain pending. Copy the Storybook URL after choosing controls and
 theme to preserve `args` and `globals`.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
 ## Interpret a real audit
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 A real audit writes `summary.json` into `dist/design-audit/<timestamp>/`, plus
 `reporte.pdf` **when there are findings with screenshots**.
@@ -222,7 +250,13 @@ states, properties, and layers could be measured.
 If no PDF is generated, inspect the summary: there may be no differences, or
 measurement may have failed. A blocker before measurement can produce no files.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
 ## Troubleshooting
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 | Problem                 | Check                                                      |
 | ----------------------- | ---------------------------------------------------------- |
@@ -235,3 +269,6 @@ measurement may have failed. A blocker before measurement can produce no files.
 
 See `docs/QA_AGENT.md` in the repository for operational details and the
 [branch and PR workflow](/en/guides/branches-and-pr-workflows/) for integration.
+
+</BmbCardContentComponent>
+</BmbCardComponent>
