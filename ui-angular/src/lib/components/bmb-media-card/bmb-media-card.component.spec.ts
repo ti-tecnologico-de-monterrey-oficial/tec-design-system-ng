@@ -2,7 +2,7 @@ import { ComponentRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BmbMediaCardComponent } from './bmb-media-card.component';
 
-describe('BmbGenericCardComponent', () => {
+describe('BmbMediaCardComponent', () => {
   let component: BmbMediaCardComponent;
   let fixture: ComponentFixture<BmbMediaCardComponent>;
   let componentRef: ComponentRef<BmbMediaCardComponent>;
@@ -26,7 +26,7 @@ describe('BmbGenericCardComponent', () => {
     componentRef.setInput('type', 'floating');
     componentRef.setInput('borderRadius', 'l');
     componentRef.setInput('enableZoom', true);
-    componentRef.setInput('isBlurredBackdrop', true);
+    componentRef.setInput('hasBackdrop', true);
     componentRef.setInput('fullmediaCard', true);
     componentRef.setInput('boxShadow', true);
 
@@ -53,12 +53,76 @@ describe('BmbGenericCardComponent', () => {
     });
   });
 
-  it('should emit its interaction event', () => {
-    const event = new MouseEvent('click');
-    const emitSpy = jest.spyOn(component.mediaCardClicked, 'emit');
+  it('should add a decorative backdrop with the same desktop and mobile sources', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    componentRef.setInput('src', '/desktop.jpg');
+    componentRef.setInput('mobileSrc', '/mobile.jpg');
+    componentRef.setInput('alt', 'Portrait');
+    fixture.detectChanges();
 
-    component.mediaCardClicked.emit(event);
+    expect(host.querySelector('.bmb_media-card-figure-backdrop')).toBeNull();
 
-    expect(emitSpy).toHaveBeenCalledWith(event);
+    componentRef.setInput('hasBackdrop', true);
+    fixture.detectChanges();
+
+    const backdrop = host.querySelector('.bmb_media-card-figure-backdrop');
+    const foreground = host.querySelector(
+      '.bmb_media-card-figure:not(.bmb_media-card-figure-backdrop)',
+    );
+    expect(backdrop?.getAttribute('aria-hidden')).toBe('true');
+    expect(backdrop?.querySelector('img')?.getAttribute('alt')).toBe('');
+    expect(foreground?.querySelector('img')?.getAttribute('alt')).toBe(
+      'Portrait',
+    );
+    for (const figure of [foreground, backdrop]) {
+      const sources = Array.from(figure?.querySelectorAll('source') ?? []);
+      expect(sources.map((source) => source.getAttribute('srcset'))).toEqual([
+        '/desktop.jpg',
+        '/mobile.jpg',
+      ]);
+    }
+  });
+
+  it('should preserve the external link and inline content with the backdrop enabled', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    componentRef.setInput('link', 'https://example.com/');
+    componentRef.setInput('componentTitle', 'Conecta');
+    componentRef.setInput('hasBackdrop', true);
+    fixture.detectChanges();
+
+    const link = host.querySelector('a.bmb_media-card-inline');
+    expect(link?.getAttribute('href')).toBe('https://example.com/');
+    expect(
+      link?.querySelector('.bmb_media-card-content-overlay'),
+    ).not.toBeNull();
+    expect(link?.querySelector('h1')?.textContent?.trim()).toBe('Conecta');
+  });
+
+  it('should fall back to isBlurredBackdrop when hasBackdrop is omitted', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const selector = '.bmb_media-card-figure-backdrop';
+    componentRef.setInput('isBlurredBackdrop', true);
+    fixture.detectChanges();
+    expect(host.querySelector(selector)).not.toBeNull();
+
+    componentRef.setInput('hasBackdrop', false);
+    fixture.detectChanges();
+    expect(host.querySelector(selector)).toBeNull();
+  });
+
+  it('should emit the click event for an external link using the legacy backdrop input', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const onClick = jest.fn();
+    component.mediaCardClicked.subscribe(onClick);
+    componentRef.setInput('link', 'https://example.com/');
+    componentRef.setInput('isBlurredBackdrop', true);
+    fixture.detectChanges();
+
+    const card = host.querySelector('section.bmb_media-card-inline');
+    const event = new MouseEvent('click', { bubbles: true });
+    card?.dispatchEvent(event);
+
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledWith(event);
   });
 });

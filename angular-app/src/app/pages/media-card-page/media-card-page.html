@@ -157,9 +157,9 @@
     <label class="toggle"
       ><input
         type="checkbox"
-        [checked]="isBlurredBackdrop()"
-        (change)="isBlurredBackdrop.set($any($event.target).checked)"
-      />isBlurredBackdrop</label
+        [checked]="hasBackdrop()"
+        (change)="hasBackdrop.set($any($event.target).checked)"
+      />hasBackdrop</label
     >
     <label class="toggle"
       ><input
@@ -191,7 +191,7 @@
       [borderRadius]="borderRadius()"
       [loading]="loading()"
       [enableZoom]="enableZoom()"
-      [isBlurredBackdrop]="isBlurredBackdrop()"
+      [hasBackdrop]="hasBackdrop()"
       [type]="type()"
       [subtitle]="subtitle()"
       [content]="content()"
@@ -208,3 +208,13 @@
     </bmb-media-card>
   </div>
 </section>
+
+<bmb-media-card
+  class="conecta-example"
+  src="/assets/doc/bmb-image/photo-cats.svg"
+  alt="Ilustración vertical de gatos"
+  width="100%"
+  ratio="4 / 1"
+  componentTitle="Conecta con imagen completa"
+  [hasBackdrop]="true"
+/>
