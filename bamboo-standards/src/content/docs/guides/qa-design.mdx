@@ -4,6 +4,11 @@ description: Cómo comparar Figma con Storybook local, ejecutar el ejemplo y lee
 ---
 
 import { BmbBadgeComponent } from '../../../../../ui-angular/src/lib/components/bmb-badge/bmb-badge.component';
+import { BmbIconComponent } from '../../../../../ui-angular/src/lib/components/bmb-icon/bmb-icon.component';
+import infoIcon from '@material-symbols/svg-400/rounded/info-fill.svg?url&no-inline';
+import { BmbCardComponent, BmbCardContentComponent } from '../../../../../ui-angular/src/lib/components/bmb-card/bmb-card.component';
+import { BmbDividerComponent } from '../../../../../ui-angular/src/lib/components/bmb-divider/bmb-divider.component';
+import { BmbImageComponent } from '../../../../../ui-angular/src/lib/components/bmb-image/bmb-image.component';
 import '../../../../../shared/assets/styles/mainTEC.scss';
 
 
@@ -12,16 +17,23 @@ publicar**. El flujo identifica la referencia de Figma y su conexión con Angula
 mide el componente en Storybook local y entrega hallazgos con capturas y ajustes
 concretos.
 
-:::note[Empieza sin credenciales]
+<aside aria-label="Empieza sin credenciales">
+<div class="bmb_layout bmb_align-items-center bmb_gap-xs">
+<div aria-hidden="true"><BmbIconComponent icon={infoIcon} size={20} alt="Información" /></div>
+<strong>Empieza sin credenciales</strong>
+</div>
 
 <BmbBadgeComponent appearance="info" text="Referencia de Figma simulada" />
 
 El ejemplo de esta guía utiliza una **referencia Figma simulada** y medidas reales
 del navegador. Sirve para conocer el proceso y el resultado. No es una validación
 de un componente Bamboo ni de una conexión Figma autenticada.
-:::
+</aside>
 
 ## 1. Ejecuta el ejemplo
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 Abre una terminal en la raíz de `tec-design-system-ng`, con las dependencias del
 proyecto instaladas y Node.js 24. Ejecuta:
@@ -41,7 +53,15 @@ npm exec playwright install chromium
 También puedes indicar el ejecutable de Chrome o Edge existente mediante
 `DESIGN_AUDIT_CHROME_PATH`.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
+<BmbDividerComponent />
+
 ## 2. Mira qué compara
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 La referencia espera un fondo azul, mientras que el ejemplo renderiza un fondo
 rojo. QA lee el color del DOM y detecta la diferencia: **esperado**
@@ -53,14 +73,7 @@ rojo. QA lee el color del DOM y detecta la diferencia: **esperado**
     target="_blank"
     rel="noopener noreferrer"
   >
-    <img
-      src="/examples/qa/comparacion.png"
-      alt="Captura del reporte de demostración: referencia azul a la izquierda y componente rojo a la derecha."
-      width="890"
-      height="330"
-      loading="lazy"
-      decoding="async"
-    />
+    <BmbImageComponent src="/examples/qa/comparacion.png" alt="Captura del reporte de demostración: referencia azul a la izquierda y componente rojo a la derecha." ratio="890 / 330" objectFit="contain" />
   </a>
   <figcaption>
     Captura real del PDF de demostración. La referencia Figma es simulada; la
@@ -87,7 +100,15 @@ Estos códigos pertenecen a las auditorías internas del ejemplo. La tarea
 `qa-design:smoke` termina correctamente si **los tres escenarios** se comportan
 como se espera; ver `exit 1` en la primera línea no indica que la prueba haya fallado.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
+<BmbDividerComponent />
+
 ## 3. Abre el resultado final
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 El comando indica la carpeta creada:
 
@@ -106,14 +127,7 @@ la propiedad, el valor esperado, el encontrado y el ajuste recomendado.
     target="_blank"
     rel="noopener noreferrer"
   >
-    <img
-      src="/examples/qa/resultado.png"
-      alt="Captura de los ajustes recomendados: hallazgo número 1 sobre el componente rojo y tabla que recomienda cambiar el fondo de rojo a azul."
-      width="890"
-      height="400"
-      loading="lazy"
-      decoding="async"
-    />
+    <BmbImageComponent src="/examples/qa/resultado.png" alt="Captura de los ajustes recomendados: hallazgo número 1 sobre el componente rojo y tabla que recomienda cambiar el fondo de rojo a azul." ratio="890 / 400" objectFit="contain" />
   </a>
   <figcaption>
     Resultado del mismo ejercicio: una diferencia de backgroundColor y una
@@ -149,7 +163,15 @@ ejemplo muestra el hallazgo sin rutas personales ni información de acceso:
 `evidence` se encuentra dentro de cada caso de `cases` en el archivo completo.
 Este es un extracto de lectura, no un esquema completo del JSON.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
+<BmbDividerComponent />
+
 ## 4. Úsalo con tu componente
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 Para una auditoría real necesitas el **enlace del nodo de Figma** y la
 implementación local. El agente debe poder consultar Figma MCP y leer el DOM;
@@ -204,7 +226,13 @@ REST y Playwright y exige una historia individual. Las galerías sin asociación
 segura quedan pendientes. Copia la URL de Storybook tras seleccionar controles
 y tema para conservar sus `args` y `globals`.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
 ## Cómo interpretar una auditoría real
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 Los archivos de una auditoría real quedan en `dist/design-audit/<fecha>/`:
 `summary.json` y, **si hay diferencias con capturas**, `reporte.pdf`.
@@ -224,7 +252,13 @@ propiedades y capas pudieron medirse.
 Si no se genera PDF, consulta el resumen: puede no haber diferencias o puede
 haber fallado la medición. Un bloqueo antes de medir puede no generar archivos.
 
+</BmbCardContentComponent>
+</BmbCardComponent>
+
 ## Si algo falla
+
+<BmbCardComponent margin="none">
+<BmbCardContentComponent>
 
 | Problema                       | Qué revisar                                                |
 | ------------------------------ | ---------------------------------------------------------- |
@@ -237,3 +271,6 @@ haber fallado la medición. Un bloqueo antes de medir puede no generar archivos.
 
 Consulta `docs/QA_AGENT.md` en el repositorio para el detalle operativo y
 [el flujo de ramas y PR](/guides/branches-and-pr-workflows/) para integrar cambios.
+
+</BmbCardContentComponent>
+</BmbCardComponent>
