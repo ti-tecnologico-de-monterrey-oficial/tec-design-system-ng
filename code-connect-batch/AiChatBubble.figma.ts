@@ -6,17 +6,21 @@ import { getIcon } from './icon-image'
 
 const instance = figma.selectedInstance
 const isThinking = instance.getEnum('isThinking', { false: false, true: true })
+const error = instance.getEnum('error', { false: false, true: true })
 const showActions = instance.getBoolean('showActions')
 const isUser = instance.getEnum('role', { Chatbot: false, User: true })
 const type = instance.getEnum('type', {
   'Text only': 'text',
   'With image': 'mixed',
+  'Skill/Attachments': 'upload-file',
+  Slots: 'template',
   Options: 'options',
   'Options (Secondary)': 'options',
 }) ?? 'text'
 const text = instance.getString('content') ?? 'Hello! How can I help you today?'
 const content = {
   text,
+  ...(type === 'upload-file' ? { fileName: 'service file name' } : {}),
   ...(type === 'mixed' ? { imageUrl: 'https://picsum.photos/600/400' } : {}),
   ...(type === 'options' ? {
     options: [{ id: '1', label: 'Option for conversational text-based prompts 1' }],
@@ -57,18 +61,20 @@ export class ExampleComponent {
     console.info('imageNotFoundError');
   }
 
-  message: BmbChatMessage = {
+  ${type === 'template' ? 'message(template: TemplateRef<unknown>): BmbChatMessage { return {' : 'message: BmbChatMessage = {'}
     id: '1',
     type: '${type}',
     timestamp: new Date('${date}'),
     isUser: ${isUser ?? false},
+    status: '${error ? 'error' : 'sent'}',
     like: false,
     dislike: false,
-    content: ${contentLiteral},
-  };
+    content: ${type === 'template' ? '{ template }' : contentLiteral},
+  ${type === 'template' ? '}; }' : '};'}
 }
 </script>
 
+${type === 'template' ? figma.code`<ng-template #customTemplate><p>Root menu title</p></ng-template>` : figma.code``}
 <bmb-ai-chat-bubble
   (getAction)="handleGetAction($event)"
   (messageEdited)="handleMessageEdited($event)"
@@ -77,12 +83,13 @@ export class ExampleComponent {
   (uploadFileRequested)="handleUploadFileRequested($event)"
   (imageNotFoundError)="handleImageNotFoundError()"
   botIcon="${getIcon('bot_tecStandar')}"
-  [message]="message"
+  [message]="${type === 'template' ? 'message(customTemplate)' : 'message'}"
   [isThinking]="${isThinking ?? false}"
   [showActions]="${showActions ?? true}"
   [actions]="['repeat', 'voice', 'copy', 'like', 'dislike']"
 />`,
   imports: [
+    ...(type === 'template' ? ["import type { TemplateRef } from '@angular/core'"] : []),
     "import type { BmbChatMessage } from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
     "import { BmbAiChatBubbleComponent } from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
   ],
