@@ -4,12 +4,17 @@ import { By } from '@angular/platform-browser';
 import { DateTime } from 'luxon';
 
 import type { IBmbDataAlertsParsed } from '../../../_shared/types/components/alert-center';
+import { BmbTranslationsService } from '../../../services/translations/translations.service';
 import { BmbAlertCenterListComponent } from './bmb-alert-center-list.component';
 
 describe('BmbAlertCenterListComponent', () => {
   let component: BmbAlertCenterListComponent;
   let fixture: ComponentFixture<BmbAlertCenterListComponent>;
   let componentRef: ComponentRef<BmbAlertCenterListComponent>;
+
+  const mockTranslations: Record<string, string> = {
+    'alert_center.list.delete': 'Eliminar',
+  };
 
   const mockAlerts: IBmbDataAlertsParsed[] = [
     {
@@ -65,6 +70,16 @@ describe('BmbAlertCenterListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [BmbAlertCenterListComponent],
+      providers: [
+        {
+          provide: BmbTranslationsService,
+          useValue: {
+            getCurrentLanguage: () => 'es',
+            getTranslationVersion: () => 0,
+            translate: (key: string) => mockTranslations[key] ?? key,
+          },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(BmbAlertCenterListComponent);
