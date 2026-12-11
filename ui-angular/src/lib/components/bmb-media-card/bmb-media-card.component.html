@@ -1,8 +1,5 @@
 @if (
-  isExternalLink(link()) &&
-  type() !== 'floating' &&
-  type() !== 'author_detail' &&
-  !isBlurredBackdrop()
+  isExternalLink(link()) && type() !== 'floating' && type() !== 'author_detail'
 ) {
   <a
     class="bmb_media-card bmb_media-card-link"
@@ -32,12 +29,14 @@
 }
 
 <ng-template #mediaCardContent>
-  <div class="bmb_media-card-image-container">
+  <div
+    class="bmb_media-card-image-container"
+    [class.bmb_media-card-image-container-backdrop]="isBlurredBackdrop()"
+  >
     @if (isBlurredBackdrop()) {
       <figure
         class="bmb_media-card-figure bmb_media-card-figure-backdrop"
-        [ngClass]="getClasses()"
-        [ngStyle]="{ 'aspect-ratio': ratio() }"
+        aria-hidden="true"
       >
         <picture>
           <source media="(min-width: 1000px)" [srcset]="src()" />
@@ -46,7 +45,7 @@
           }
           <img
             [srcset]="src()"
-            [alt]="alt()"
+            alt=""
             [attr.loading]="loading()"
             class="bmb_media-card-figure-image"
           />

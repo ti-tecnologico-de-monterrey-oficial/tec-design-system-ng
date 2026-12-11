@@ -2,7 +2,7 @@ import { ComponentRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BmbMediaCardComponent } from './bmb-media-card.component';
 
-describe('BmbGenericCardComponent', () => {
+describe('BmbMediaCardComponent', () => {
   let component: BmbMediaCardComponent;
   let fixture: ComponentFixture<BmbMediaCardComponent>;
   let componentRef: ComponentRef<BmbMediaCardComponent>;
@@ -51,6 +51,51 @@ describe('BmbGenericCardComponent', () => {
     expect(component.getBackgroundColor()).toEqual({
       'background-color': 'rgb(var(--containers-main))',
     });
+  });
+
+  it('should add a decorative backdrop with the same desktop and mobile sources', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    componentRef.setInput('src', '/desktop.jpg');
+    componentRef.setInput('mobileSrc', '/mobile.jpg');
+    componentRef.setInput('alt', 'Portrait');
+    fixture.detectChanges();
+
+    expect(host.querySelector('.bmb_media-card-figure-backdrop')).toBeNull();
+
+    componentRef.setInput('isBlurredBackdrop', true);
+    fixture.detectChanges();
+
+    const backdrop = host.querySelector('.bmb_media-card-figure-backdrop');
+    const foreground = host.querySelector(
+      '.bmb_media-card-figure:not(.bmb_media-card-figure-backdrop)',
+    );
+    expect(backdrop?.getAttribute('aria-hidden')).toBe('true');
+    expect(backdrop?.querySelector('img')?.getAttribute('alt')).toBe('');
+    expect(foreground?.querySelector('img')?.getAttribute('alt')).toBe(
+      'Portrait',
+    );
+    for (const figure of [foreground, backdrop]) {
+      const sources = Array.from(figure?.querySelectorAll('source') ?? []);
+      expect(sources.map((source) => source.getAttribute('srcset'))).toEqual([
+        '/desktop.jpg',
+        '/mobile.jpg',
+      ]);
+    }
+  });
+
+  it('should preserve the external link and inline content with the backdrop enabled', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    componentRef.setInput('link', 'https://example.com/');
+    componentRef.setInput('componentTitle', 'Conecta');
+    componentRef.setInput('isBlurredBackdrop', true);
+    fixture.detectChanges();
+
+    const link = host.querySelector('a.bmb_media-card-inline');
+    expect(link?.getAttribute('href')).toBe('https://example.com/');
+    expect(
+      link?.querySelector('.bmb_media-card-content-overlay'),
+    ).not.toBeNull();
+    expect(link?.querySelector('h1')?.textContent?.trim()).toBe('Conecta');
   });
 
   it('should emit its interaction event', () => {

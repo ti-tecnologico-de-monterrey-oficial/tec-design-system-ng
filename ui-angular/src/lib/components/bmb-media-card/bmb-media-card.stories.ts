@@ -45,7 +45,12 @@ ${getBasicExampleBlock('BmbMediaCardComponent')}
     borderRadius: DBmbImageParamDesc.borderRadius,
     loading: DBmbImageParamDesc.loading,
     enableZoom: DBmbImageParamDesc.enableZoom,
-    isBlurredBackdrop: DBmbImageParamDesc.isBlurredBackdrop,
+    isBlurredBackdrop: {
+      ...DBmbImageParamDesc.isBlurredBackdrop,
+      control: { type: 'boolean' },
+      description:
+        'Fits the full image inside the frame and fills the space behind it with a blurred copy of the same image. Inline cards keep their text overlay and external links.',
+    },
     type: {
       control: {
         type: 'select',
@@ -126,9 +131,7 @@ ${getBasicExampleBlock('BmbMediaCardComponent')}
     target: DBmbGenericParamDesc.target,
     boxShadow: {
       control: { type: 'boolean' },
-      description: `
-Adds a box shadow to the card when true. <br><br/>
-The shadow only appears if the card is not an external link and is not \`floating\` type and is not \`author_detail\` type and the \`backdrop\` is disabled.`,
+      description: 'Adds a box shadow to the card when true.',
       table: {
         category: 'Properties',
         defaultValue: { summary: 'false' },
@@ -187,4 +190,17 @@ export const Default: Story = {
       </bmb-media-card>
     `,
   }),
+};
+
+export const BlurredBackdrop: Story = {
+  ...Default,
+  args: {
+    src: './assets/doc/bmb-image/photo-cats.svg',
+    mobileSrc: '',
+    alt: 'Vertical illustration of cats',
+    width: '100%',
+    ratio: '4 / 1',
+    componentTitle: 'Conecta with full image',
+    isBlurredBackdrop: true,
+  },
 };
