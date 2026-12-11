@@ -36,6 +36,11 @@
   width: 100%;
 }
 
+.conecta-example {
+  display: block;
+  margin-block: var(--bmb-spacing-xl);
+}
+
 @media (max-width: 700px) {
   .playground {
     align-items: stretch;

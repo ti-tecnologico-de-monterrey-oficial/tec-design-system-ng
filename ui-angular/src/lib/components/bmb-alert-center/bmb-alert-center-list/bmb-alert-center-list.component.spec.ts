@@ -4,12 +4,20 @@ import { By } from '@angular/platform-browser';
 import { DateTime } from 'luxon';
 
 import type { IBmbDataAlertsParsed } from '../../../_shared/types/components/alert-center';
+import { BmbIconService } from '../../../services/icon/icon.service';
+import { BmbTranslationsService } from '../../../services/translations/translations.service';
 import { BmbAlertCenterListComponent } from './bmb-alert-center-list.component';
 
 describe('BmbAlertCenterListComponent', () => {
   let component: BmbAlertCenterListComponent;
   let fixture: ComponentFixture<BmbAlertCenterListComponent>;
   let componentRef: ComponentRef<BmbAlertCenterListComponent>;
+
+  const mockTranslations: Record<string, string> = {
+    'alert_center.list.delete': 'Eliminar',
+  };
+  const mockIconSvg =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>';
 
   const mockAlerts: IBmbDataAlertsParsed[] = [
     {
@@ -65,6 +73,20 @@ describe('BmbAlertCenterListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [BmbAlertCenterListComponent],
+      providers: [
+        {
+          provide: BmbIconService,
+          useValue: { loadIconSvg: async () => mockIconSvg },
+        },
+        {
+          provide: BmbTranslationsService,
+          useValue: {
+            getCurrentLanguage: () => 'es',
+            getTranslationVersion: () => 0,
+            translate: (key: string) => mockTranslations[key] ?? key,
+          },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(BmbAlertCenterListComponent);
