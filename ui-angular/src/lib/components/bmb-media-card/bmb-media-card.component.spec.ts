@@ -110,12 +110,19 @@ describe('BmbMediaCardComponent', () => {
     expect(host.querySelector(selector)).toBeNull();
   });
 
-  it('should emit its interaction event', () => {
-    const event = new MouseEvent('click');
-    const emitSpy = jest.spyOn(component.mediaCardClicked, 'emit');
+  it('should emit the click event for an external link using the legacy backdrop input', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const onClick = jest.fn();
+    component.mediaCardClicked.subscribe(onClick);
+    componentRef.setInput('link', 'https://example.com/');
+    componentRef.setInput('isBlurredBackdrop', true);
+    fixture.detectChanges();
 
-    component.mediaCardClicked.emit(event);
+    const card = host.querySelector('section.bmb_media-card-inline');
+    const event = new MouseEvent('click', { bubbles: true });
+    card?.dispatchEvent(event);
 
-    expect(emitSpy).toHaveBeenCalledWith(event);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledWith(event);
   });
 });

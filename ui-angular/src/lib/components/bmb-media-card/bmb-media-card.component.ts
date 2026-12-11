@@ -46,7 +46,6 @@ export class BmbMediaCardComponent {
   loading = input<IBmbMediaCardLoading>('lazy');
   enableZoom = input<boolean>(false);
   hasBackdrop = input<boolean>();
-  /** @deprecated Use hasBackdrop instead. */
   isBlurredBackdrop = input<boolean>(false);
   type = input<IBmbMediaCardType>('inline');
   subtitle = input<string>();

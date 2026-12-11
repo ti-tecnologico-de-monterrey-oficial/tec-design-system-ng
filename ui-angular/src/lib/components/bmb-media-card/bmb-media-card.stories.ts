@@ -150,7 +150,7 @@ ${getBasicExampleBlock('BmbMediaCardComponent')}
     mediaCardClicked: {
       control: null,
       description:
-        'Event emitted when the media card is clicked, this property only works if the card has no link property defined.',
+        'Emits when a card rendered as a button is activated, including cards with an external link that enable the backdrop through the legacy input.',
       table: {
         category: 'Events',
       },

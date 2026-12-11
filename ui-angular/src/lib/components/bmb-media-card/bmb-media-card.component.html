@@ -1,6 +1,9 @@
 @if (
-  isExternalLink(link()) && type() !== 'floating' && type() !== 'author_detail'
-) {
+  isExternalLink(link()) &&
+  type() !== 'floating' &&
+  type() !== 'author_detail' &&
+  (this.hasBackdrop() === undefined && this.isBlurredBackdrop())
+  ) {
   <a
     class="bmb_media-card bmb_media-card-link"
     [ngClass]="getMediaCardClasses(true)"
