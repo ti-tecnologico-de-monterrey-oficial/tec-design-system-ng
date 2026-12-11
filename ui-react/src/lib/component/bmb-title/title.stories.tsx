@@ -18,7 +18,7 @@ const sizes = [
 ];
 const weights = ['100', '200', '300', '400', '500', '600', '700', '800', '900'];
 
-const meta: Meta<typeof BmbTitle> = {
+const meta = {
   title: 'Dev tools/Title',
   component: BmbTitle,
   argTypes: {
@@ -39,9 +39,9 @@ const meta: Meta<typeof BmbTitle> = {
     subtitleFontWeight: '400',
     isCenterContent: false,
   },
-};
+} satisfies Meta<typeof BmbTitle>;
 
 export default meta;
-type Story = StoryObj<typeof BmbTitle>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};

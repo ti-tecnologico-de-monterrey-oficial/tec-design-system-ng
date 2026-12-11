@@ -1,8 +1,6 @@
 import './title.scss';
 import { getClassNames } from '../../_shared/logic/components/title';
-import type { IBmbFontWeightContent } from '../../_shared/types/components/title';
-
-export type { IBmbFontWeightContent };
+export type { IBmbFontWeightContent } from '../../_shared/types/components/title';
 
 export interface BmbTitleProps {
   componentTitle: string;
@@ -28,7 +26,7 @@ export const BmbTitle = ({
     ...getClassNames(
       'bmb_title-wrapper-title',
       titleSize,
-      titleFontWeight as IBmbFontWeightContent,
+      titleFontWeight,
       isCenterContent,
     ),
   ].join(' ');
@@ -37,7 +35,7 @@ export const BmbTitle = ({
     ...getClassNames(
       'bmb_title-wrapper-subtitle',
       subtitleSize,
-      subtitleFontWeight as IBmbFontWeightContent,
+      subtitleFontWeight,
       isCenterContent,
     ),
   ].join(' ');
