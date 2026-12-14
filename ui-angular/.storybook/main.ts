@@ -27,6 +27,7 @@ const config: StorybookConfig = {
     options: {},
   },
   storySorts: [
+    // Sort stories alphabetically with custom order for specific sections
     {
       method: 'alphabetical',
       order: [
