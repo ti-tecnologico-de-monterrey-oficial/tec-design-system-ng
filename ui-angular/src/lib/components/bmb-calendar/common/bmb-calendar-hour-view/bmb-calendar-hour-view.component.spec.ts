@@ -41,18 +41,93 @@ describe('BmbCalendarHourViewComponent', () => {
     expect(component.hours.length).toBe(24);
   });
 
-  it('should scroll current hour row into view when row exists', () => {
-    component.uuid = 'unit-test-uuid';
-    component.scrollToHour = 6;
+  describe('scroll to the current hour', () => {
+    let calendar: HTMLElement;
+    let container: HTMLElement;
+    let row: HTMLElement;
 
-    const row = document.createElement('div');
-    row.id = 'bmbCalendarHourViewHour_unit-test-uuid_6';
-    const scrollSpy = jest.spyOn(row, 'scrollIntoView');
-    document.body.appendChild(row);
+    beforeEach(() => {
+      component.uuid = 'unit-test-uuid';
+      component.scrollToHour = 6;
 
-    component.ngAfterViewInit();
+      calendar = document.createElement('div');
+      calendar.classList.add('bmb_calendar');
+      container = document.createElement('div');
+      container.style.overflowY = 'auto';
+      container.scrollTo = jest.fn();
+      row = document.createElement('div');
+      row.id = 'bmbCalendarHourViewHour_unit-test-uuid_6';
+      row.scrollIntoView = jest.fn();
 
-    expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth' });
-    document.body.removeChild(row);
+      container.appendChild(row);
+      calendar.appendChild(container);
+      document.body.appendChild(calendar);
+    });
+
+    afterEach(() => {
+      document.body.removeChild(calendar);
+    });
+
+    const setContainerSize = (scrollHeight: number, clientHeight: number) => {
+      Object.defineProperty(container, 'scrollHeight', {
+        configurable: true,
+        value: scrollHeight,
+      });
+      Object.defineProperty(container, 'clientHeight', {
+        configurable: true,
+        value: clientHeight,
+      });
+    };
+
+    it('should scroll only the calendar scroll container to the current hour row', () => {
+      setContainerSize(1000, 300);
+      container.scrollTop = 20;
+      jest
+        .spyOn(container, 'getBoundingClientRect')
+        .mockReturnValue({ top: 100 } as DOMRect);
+      jest
+        .spyOn(row, 'getBoundingClientRect')
+        .mockReturnValue({ top: 300 } as DOMRect);
+
+      component.ngAfterViewInit();
+
+      expect(container.scrollTo).toHaveBeenCalledWith({
+        top: 220,
+        behavior: 'smooth',
+      });
+      expect(row.scrollIntoView).not.toHaveBeenCalled();
+    });
+
+    it('should wait until the container becomes scrollable before scrolling', () => {
+      let notifyResize: () => void = () => undefined;
+      const disconnect = jest.fn();
+      const originalResizeObserver = globalThis.ResizeObserver;
+      globalThis.ResizeObserver = jest.fn((callback: ResizeObserverCallback) => {
+        notifyResize = () => callback([], {} as ResizeObserver);
+        return { observe: jest.fn(), unobserve: jest.fn(), disconnect };
+      }) as unknown as typeof ResizeObserver;
+
+      setContainerSize(800, 800);
+      component.ngAfterViewInit();
+      expect(container.scrollTo).not.toHaveBeenCalled();
+
+      setContainerSize(800, 300);
+      notifyResize();
+
+      expect(container.scrollTo).toHaveBeenCalledTimes(1);
+      expect(disconnect).toHaveBeenCalled();
+      globalThis.ResizeObserver = originalResizeObserver;
+    });
+
+    it('should not scroll anything outside the calendar', () => {
+      container.style.overflowY = 'visible';
+      const pageScroll = jest.spyOn(window, 'scrollTo').mockImplementation();
+
+      component.ngAfterViewInit();
+
+      expect(container.scrollTo).not.toHaveBeenCalled();
+      expect(row.scrollIntoView).not.toHaveBeenCalled();
+      expect(pageScroll).not.toHaveBeenCalled();
+    });
   });
 });

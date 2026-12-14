@@ -48,7 +48,7 @@ import { BmbVerticalLayoutItemDirective } from '../../../../ui-angular/src/lib/d
             <bmb-card
               bmbLayoutItem
               [colSm]="4"
-              [colLg]="4"
+              [colLg]="3"
               margin="none"
               borderRadius="m"
             >
@@ -153,6 +153,16 @@ export class HomeComponent {
     const prefix = english ? '/en' : '';
 
     return [
+      {
+        category: english ? 'Guide' : 'Guía',
+        appearance: 'info',
+        title: english ? 'Design QA' : 'QA de diseño',
+        description: english
+          ? 'Compare Figma with local Storybook. Run an example, see screenshots, and download the sample report.'
+          : 'Compara Figma con Storybook local. Ejecuta el ejemplo, mira las capturas y descarga el reporte de muestra.',
+        linkLabel: english ? 'Try the QA example' : 'Ver ejemplo de QA',
+        href: `${prefix}/guides/qa-design/`,
+      },
       {
         category: english ? 'Guide' : 'Guía',
         appearance: 'info',

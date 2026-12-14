@@ -1,0 +1,115 @@
+@if (item(); as item) {
+  <div bmbVerticalLayout gapSize="l">
+    <bmb-title-content
+      bmbVerticalLayoutItem
+      [componentTitle]="item.title"
+      [subtitle]="sectionTitle()"
+      [icon]="item.icon"
+      [bgIconAppearance]="item.color"
+      titleSize="6"
+      [transparentBgC]="true"
+    />
+    <bmb-simple-text bmbVerticalLayoutItem [text]="item.description" />
+
+    <bmb-home-card
+      bmbVerticalLayoutItem
+      componentTitle="Reglas clave"
+      [showRightButton]="false"
+    >
+      <div bmbVerticalLayout gapSize="s">
+        @for (rule of item.rules; track rule) {
+          <bmb-item-default bmbVerticalLayoutItem icon="check_circle" [label]="rule" />
+        }
+        @if (item.referenceUrl) {
+          <div bmbVerticalLayoutItem>
+            <bmb-text-link
+              textLink="Ver el patrón completo en Bamboo"
+              [link]="item.referenceUrl"
+              target="_blank"
+            />
+          </div>
+        }
+      </div>
+    </bmb-home-card>
+
+    @for (example of item.examples; track example.id) {
+      <bmb-divider bmbVerticalLayoutItem />
+      <bmb-title-content
+        bmbVerticalLayoutItem
+        [componentTitle]="example.title"
+        [subtitle]="example.description"
+        [transparentBgC]="true"
+      />
+
+      @if (example.preview === 'fullscreen') {
+        <bmb-home-card
+          bmbVerticalLayoutItem
+          componentTitle="Vista previa en pantalla completa"
+          icon="open_in_new"
+          bgIconAppearance="blue-primary"
+          [showRightButton]="false"
+        >
+          <div bmbVerticalLayout gapSize="m">
+            <bmb-simple-text
+              bmbVerticalLayoutItem
+              text="Este ejemplo incluye su propio header y sidebar, por eso se abre en una pestaña nueva."
+            />
+            <div bmbVerticalLayoutItem>
+              <bmb-text-link
+                textLink="Abrir ejemplo"
+                [link]="previewUrl(example)"
+                target="_blank"
+                icon="open_in_new"
+              />
+            </div>
+          </div>
+        </bmb-home-card>
+      } @else {
+        <div bmbVerticalLayoutItem>
+          <div
+            bmbVerticalLayout
+            alignItems="stretch"
+            [layoutHeight]="exampleHeight(example)"
+          >
+            <ng-container *ngComponentOutlet="example.component" />
+          </div>
+        </div>
+      }
+
+      <div bmbVerticalLayoutItem>
+        <div bmbLayout margin="none" gapSize="m" [flow]="primaryOnRight">
+          <button
+            type="button"
+            bmbButton
+            appearance="primary"
+            icon="download"
+            [isMobile]="true"
+            (click)="downloadCode(example)"
+          >
+            Descargar código
+          </button>
+          <button
+            type="button"
+            bmbButton
+            appearance="secondary-outlined"
+            icon="content_copy"
+            [isMobile]="true"
+            (click)="copyCode(example)"
+          >
+            Copiar código
+          </button>
+        </div>
+      </div>
+
+      @if (feedback(); as feedback) {
+        @if (feedback.exampleId === example.id) {
+          <bmb-toast
+            bmbVerticalLayoutItem
+            [appearance]="feedback.appearance"
+            [description]="feedback.message"
+          />
+        }
+      }
+    }
+  </div>
+}

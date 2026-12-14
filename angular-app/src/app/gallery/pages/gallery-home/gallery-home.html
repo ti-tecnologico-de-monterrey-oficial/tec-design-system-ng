@@ -1,0 +1,42 @@
+<div bmbVerticalLayout gapSize="xl">
+  <bmb-title-content
+    bmbVerticalLayoutItem
+    componentTitle="Galería Bamboo"
+    subtitle="Organismos y patrones UX listos para usar en tus aplicaciones Angular."
+    icon="collections_bookmark"
+    bgIconAppearance="blue-primary"
+    titleSize="6"
+    [transparentBgC]="true"
+  />
+
+  @for (section of sections; track section.id) {
+    <div bmbVerticalLayoutItem>
+      <div bmbVerticalLayout gapSize="m">
+        <bmb-title-content
+          bmbVerticalLayoutItem
+          [componentTitle]="section.title"
+          [subtitle]="section.description"
+          [icon]="section.icon"
+          [bgIconAppearance]="section.color"
+          [transparentBgC]="true"
+        />
+        <div bmbVerticalLayoutItem>
+          <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
+            @for (item of section.items; track item.slug) {
+              <div bmbLayoutItem [colSm]="4" [colLg]="6" [colXl]="4">
+                <bmb-container-button
+                  [componentTitle]="item.title"
+                  [subtitle]="item.description"
+                  [iconLeft]="item.icon"
+                  iconRight="chevron_right"
+                  [link]="itemUrl(item)"
+                  target="_self"
+                />
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

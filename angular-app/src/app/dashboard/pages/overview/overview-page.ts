@@ -10,7 +10,7 @@ import {
   BmbHomeCardComponent,
   BmbIconComponent,
   BmbInteractiveIconComponent,
-  BmbItemComponent,
+  BmbInteractiveItemChevronComponent,
   BmbLayoutDirective,
   BmbMultiDotPaginatorComponent,
   BmbMultiDotPaginatorItemComponent,
@@ -18,7 +18,11 @@ import {
   BmbVerticalLayoutDirective,
   BmbVerticalLayoutItemDirective,
 } from 'ui-angular';
-import { DashboardFlow } from '../../dashboard-flow';
+import {
+  DASHBOARD_CALENDAR_URL,
+  DASHBOARD_NOTIFICATIONS_URL,
+  DashboardFlow,
+} from '../../dashboard-flow';
 import { DashboardStore } from '../../dashboard-store';
 
 @Component({
@@ -28,7 +32,7 @@ import { DashboardStore } from '../../dashboard-store';
     BmbHomeCardComponent,
     BmbIconComponent,
     BmbInteractiveIconComponent,
-    BmbItemComponent,
+    BmbInteractiveItemChevronComponent,
     BmbLayoutDirective,
     BmbMultiDotPaginatorComponent,
     BmbMultiDotPaginatorItemComponent,
@@ -45,6 +49,8 @@ export class OverviewPage {
   readonly store = inject(DashboardStore);
 
   readonly selectedColumn = signal(0);
+  readonly calendarUrl = DASHBOARD_CALENDAR_URL;
+  readonly notificationsUrl = DASHBOARD_NOTIFICATIONS_URL;
 
   readonly notificationsLabel = computed(() => {
     const unread = this.store.unreadCount();
@@ -56,7 +62,6 @@ export class OverviewPage {
     this.store.activeAlerts().map((alert) => ({
       id: alert.id,
       title: alert.title,
-      icon: alert.isRead ? 'drafts' : 'mark_email_unread',
       detail: [alert.date, alert.time, alert.isRead ? '' : 'Sin leer']
         .filter(Boolean)
         .join(' · '),
@@ -81,14 +86,16 @@ export class OverviewPage {
   );
 
   openCalendar(): void {
-    this.flow.openFullScreen('/calendar');
+    this.flow.openFullScreen(DASHBOARD_CALENDAR_URL);
   }
 
   openNotifications(): void {
-    this.flow.openFullScreen('/notifications');
+    this.flow.openFullScreen(DASHBOARD_NOTIFICATIONS_URL);
   }
 
   scheduleFirstReminder(): void {
-    this.flow.openFullScreen('/calendar', { recordatorio: 'nuevo' });
+    this.flow.openFullScreen(DASHBOARD_CALENDAR_URL, {
+      recordatorio: 'nuevo',
+    });
   }
 }

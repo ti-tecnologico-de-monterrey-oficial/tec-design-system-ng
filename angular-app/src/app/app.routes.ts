@@ -18,11 +18,26 @@ export const appRoutes: Route[] = [
       import('./sandbox.routes').then((m) => m.sandboxRoutes),
   },
   {
-    path: '',
+    path: 'dashboard',
     loadComponent: () =>
       import('./dashboard/dashboard-shell').then((m) => m.DashboardShell),
     loadChildren: () =>
       import('./dashboard/dashboard.routes').then((m) => m.dashboardRoutes),
+  },
+  {
+    path: 'vista-previa/:exampleId',
+    title: 'Vista previa | Galería Bamboo',
+    loadComponent: () =>
+      import('./gallery/pages/example-preview/example-preview').then(
+        (m) => m.ExamplePreview,
+      ),
+  },
+  {
+    path: '',
+    loadComponent: () =>
+      import('./gallery/gallery-shell').then((m) => m.GalleryShell),
+    loadChildren: () =>
+      import('./gallery/gallery.routes').then((m) => m.galleryRoutes),
   },
   { path: '**', redirectTo: '' },
 ];

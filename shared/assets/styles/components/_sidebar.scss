@@ -154,7 +154,7 @@ $_min_width: rem.rem_calc(88);
 
     &:hover,
     &:focus-visible,
-    &:focus-within {
+    &:has(:focus-visible) {
       width: $_max_width;
       overflow: visible;
 

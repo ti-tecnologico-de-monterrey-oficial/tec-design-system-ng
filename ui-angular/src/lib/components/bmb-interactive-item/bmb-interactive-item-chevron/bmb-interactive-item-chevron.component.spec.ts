@@ -37,7 +37,7 @@ describe('BmbInteractiveItemChevronComponent', () => {
     expect(
       fixture.nativeElement
         .querySelector('button')
-        .classList.contains('bmb_interactive-item-default'),
+        .classList.contains('bmb_interactive-item-chevron'),
     ).toBe(true);
   });
   it('emits clicks only while the native button is enabled', async () => {

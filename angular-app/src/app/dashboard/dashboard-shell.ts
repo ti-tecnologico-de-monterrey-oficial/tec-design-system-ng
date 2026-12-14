@@ -20,7 +20,7 @@ import {
   type IBmbHomeCardChatMode,
   type IBotType,
 } from 'ui-angular';
-import { DashboardFlow } from './dashboard-flow';
+import { DASHBOARD_NOTIFICATIONS_URL, DashboardFlow } from './dashboard-flow';
 import { dashboardNavigation } from './dashboard-navigation';
 import { DashboardStore } from './dashboard-store';
 
@@ -76,6 +76,6 @@ export class DashboardShell {
   ];
 
   handleAlertButtonClick(): void {
-    void this.router.navigate(['/notifications']);
+    void this.router.navigateByUrl(DASHBOARD_NOTIFICATIONS_URL);
   }
 }
