@@ -26,6 +26,11 @@ const config: StorybookConfig = {
     name: '@storybook/angular',
     options: {},
   },
+  tags: {
+    hideInSidebar: {
+      hideFromSidebar: true,
+    },
+  },
   storySorts: [
     // Sort stories alphabetically with custom order for specific sections
     {

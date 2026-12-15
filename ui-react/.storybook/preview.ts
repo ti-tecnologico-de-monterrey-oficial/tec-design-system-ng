@@ -86,24 +86,6 @@ const preview: Preview = {
         sourceState: 'shown',
       },
     },
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: [
-          'Foundations',
-          ['*', 'Layouts', 'System elements'],
-          'Components',
-          ['*', 'Dev tools'],
-          '*',
-          'Particularities',
-          ['*', 'mitec web', ['*', 'Landings']],
-          'Templates',
-          'Dev tools',
-          'Internals',
-        ],
-        locales: 'en-US',
-      },
-    },
   },
   tags: ['autodocs'],
   globalTypes: {
