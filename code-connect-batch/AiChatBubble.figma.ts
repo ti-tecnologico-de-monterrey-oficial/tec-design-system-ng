@@ -5,15 +5,34 @@ import figma from 'figma'
 import { getIcon } from './icon-image'
 
 const instance = figma.selectedInstance
-const isThinking = instance.getEnum('Chatbubble type', {
-  'Text only': 'false',
-  'With image': 'false',
-  'Skill/Attachments': 'false',
-  Slots: 'false',
-  Writing: 'true',
-  Options: 'false',
-  'Options (Secondary)': 'false',
-})
+const isThinking = instance.getEnum('isThinking', { false: false, true: true })
+const error = instance.getEnum('error', { false: false, true: true })
+const showActions = instance.getBoolean('showActions')
+const isUser = instance.getEnum('role', { Chatbot: false, User: true })
+const type = instance.getEnum('type', {
+  'Text only': 'text',
+  'With image': 'mixed',
+  'Skill/Attachments': 'upload-file',
+  Slots: 'template',
+  Options: 'options',
+  'Options (Secondary)': 'options',
+}) ?? 'text'
+const text = instance.getString('content') ?? 'Hello! How can I help you today?'
+const content = {
+  text,
+  ...(type === 'upload-file' ? { fileName: 'service file name' } : {}),
+  ...(type === 'mixed' ? { imageUrl: 'https://picsum.photos/600/400' } : {}),
+  ...(type === 'options' ? {
+    options: [{ id: '1', label: 'Option for conversational text-based prompts 1' }],
+  } : {}),
+}
+const timestamp = instance.getString('timestamp')?.trim()
+const time = timestamp?.match(/^(\d{1,2}):([0-5]\d)\s*(am|pm)$/i)
+const hour = Number(time?.[1])
+const date = time && hour >= 1 && hour <= 12
+  ? '2026-05-05T' + String(hour % 12 + (time[3].toLowerCase() === 'pm' ? 12 : 0)).padStart(2, '0') + ':' + time[2] + ':00'
+  : '2026-05-05T20:00:00'
+const contentLiteral = JSON.stringify(content).replace(/</g, '\\u003c')
 
 export default {
   example: figma.code`<script lang="ts">
@@ -42,18 +61,20 @@ export class ExampleComponent {
     console.info('imageNotFoundError');
   }
 
-  message: BmbChatMessage = {
+  ${type === 'template' ? 'message(template: TemplateRef<unknown>): BmbChatMessage { return {' : 'message: BmbChatMessage = {'}
     id: '1',
-    type: 'text',
-    timestamp: new Date('2026-04-09T12:00:00'),
-    isUser: false,
+    type: '${type}',
+    timestamp: new Date('${date}'),
+    isUser: ${isUser ?? false},
+    status: '${error ? 'error' : 'sent'}',
     like: false,
     dislike: false,
-    content: { text: 'Hello! How can I help you today?' },
-  };
+    content: ${type === 'template' ? '{ template }' : contentLiteral},
+  ${type === 'template' ? '}; }' : '};'}
 }
 </script>
 
+${type === 'template' ? figma.code`<ng-template #customTemplate><p>Root menu title</p></ng-template>` : figma.code``}
 <bmb-ai-chat-bubble
   (getAction)="handleGetAction($event)"
   (messageEdited)="handleMessageEdited($event)"
@@ -62,12 +83,13 @@ export class ExampleComponent {
   (uploadFileRequested)="handleUploadFileRequested($event)"
   (imageNotFoundError)="handleImageNotFoundError()"
   botIcon="${getIcon('bot_tecStandar')}"
-  [message]="message"
+  [message]="${type === 'template' ? 'message(customTemplate)' : 'message'}"
   [isThinking]="${isThinking ?? false}"
-  [showActions]="true"
+  [showActions]="${showActions ?? true}"
   [actions]="['repeat', 'voice', 'copy', 'like', 'dislike']"
 />`,
   imports: [
+    ...(type === 'template' ? ["import type { TemplateRef } from '@angular/core'"] : []),
     "import type { BmbChatMessage } from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
     "import { BmbAiChatBubbleComponent } from '@ti-tecnologico-de-monterrey-oficial/ds-ng'",
   ],
