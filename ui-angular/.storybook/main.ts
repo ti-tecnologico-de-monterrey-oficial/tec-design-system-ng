@@ -26,6 +26,31 @@ const config: StorybookConfig = {
     name: '@storybook/angular',
     options: {},
   },
+  tags: {
+    hideInSidebar: {
+      hideFromSidebar: true,
+    },
+  },
+  storySorts: [
+    // Sort stories alphabetically with custom order for specific sections
+    {
+      method: 'alphabetical',
+      order: [
+        'Foundations',
+        ['*', 'Layouts', 'System elements'],
+        'Components',
+        ['*', 'Dev tools'],
+        '*',
+        'Particularities',
+        ['*', 'mitec web', ['*', 'Landings']],
+        'Templates',
+        'Dev tools',
+        'Internals',
+        'Deprecated',
+      ],
+      locales: 'en-US',
+    },
+  ],
   docs: {
     docsMode: process.env.STORYBOOK_DOCS_MODE === 'true',
     defaultName: 'Documentation',
