@@ -55,6 +55,11 @@ export default defineConfig({
           translations: { en: 'Guides' },
           items: [
             {
+              label: 'QA de diseño',
+              translations: { en: 'Design QA' },
+              slug: 'guides/qa-design',
+            },
+            {
               label: 'Guía de ejemplo',
               translations: { en: 'Example Guide' },
               slug: 'guides/example',
