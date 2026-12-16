@@ -46,7 +46,7 @@ export class BmbMediaCardComponent {
   loading = input<IBmbMediaCardLoading>('lazy');
   enableZoom = input<boolean>(false);
   hasBackdrop = input<boolean>();
-  isBlurredBackdrop = input<boolean>(false);
+  isBlurredBackdrop = input<boolean>();
   type = input<IBmbMediaCardType>('inline');
   subtitle = input<string>();
   content = input<string>();
@@ -63,10 +63,19 @@ export class BmbMediaCardComponent {
   mediaCardClicked = output<MouseEvent | KeyboardEvent>();
 
   protected readonly backdropEnabled = computed(
-    () => this.hasBackdrop() ?? this.isBlurredBackdrop(),
+    () => this.hasBackdrop() ?? this.isBlurredBackdrop() ?? false,
   );
 
   constructor() {
+    effect(() => {
+      if (this.isBlurredBackdrop() === undefined) return;
+
+      logDeprecatedInput(
+        { name: 'isBlurredBackdrop', hasValue: true },
+        { name: 'hasBackdrop', hasValue: this.hasBackdrop() !== undefined },
+      );
+    });
+
     effect(() => {
       const deprecatedTitle = this.title();
       const newTitle = this.componentTitle();

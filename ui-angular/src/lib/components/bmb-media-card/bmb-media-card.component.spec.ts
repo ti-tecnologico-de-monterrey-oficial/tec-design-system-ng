@@ -120,6 +120,23 @@ describe('BmbMediaCardComponent', () => {
     expect(host.querySelector(selector)).toBeNull();
   });
 
+  it('should warn when the legacy backdrop input is explicitly disabled', () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      componentRef.setInput('hasBackdrop', false);
+      fixture.detectChanges();
+      expect(warn).not.toHaveBeenCalled();
+
+      componentRef.setInput('isBlurredBackdrop', false);
+      fixture.detectChanges();
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('Please use "hasBackdrop" instead.'),
+      );
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it('should emit the click event for an external link using the legacy backdrop input', () => {
     const host: HTMLElement = fixture.nativeElement;
     const onClick = jest.fn();
