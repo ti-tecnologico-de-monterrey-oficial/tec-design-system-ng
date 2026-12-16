@@ -41,3 +41,15 @@ export type {
 	IBmbFontWeightContent,
 } from './lib/component/bmb-title';
 
+export {
+	BmbCard,
+	BmbCardHeader,
+	BmbCardContent,
+	BmbCardFooter,
+} from './lib/component/bmb-card';
+export type {
+	BmbCardProps,
+	BmbCardSectionProps,
+	BmbCardContentProps,
+} from './lib/component/bmb-card';
+
