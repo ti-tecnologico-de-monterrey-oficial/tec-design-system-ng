@@ -17,7 +17,7 @@ export function BmbContainer({
   appearance = 'primary-container',
   isHidden = false,
   children,
-}: BmbContainerProps) {
+}: Readonly<BmbContainerProps>) {
   const className = getContainerClasses({ appearance, isHidden }).join(' ');
   return <div className={className}>{children}</div>;
 }
