@@ -41,3 +41,6 @@ export type {
 	IBmbFontWeightContent,
 } from './lib/component/bmb-title';
 
+export { BmbOverlay } from './lib/component/bmb-overlay';
+export type { BmbOverlayProps } from './lib/component/bmb-overlay';
+
