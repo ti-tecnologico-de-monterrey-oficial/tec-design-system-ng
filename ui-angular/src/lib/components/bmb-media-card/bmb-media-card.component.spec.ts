@@ -98,6 +98,16 @@ describe('BmbMediaCardComponent', () => {
     expect(link?.querySelector('h1')?.textContent?.trim()).toBe('Conecta');
   });
 
+  it('should preserve external navigation when no backdrop is configured', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    componentRef.setInput('link', 'https://example.com/');
+    fixture.detectChanges();
+
+    expect(
+      host.querySelector('a.bmb_media-card-inline')?.getAttribute('href'),
+    ).toBe('https://example.com/');
+  });
+
   it('should fall back to isBlurredBackdrop when hasBackdrop is omitted', () => {
     const host: HTMLElement = fixture.nativeElement;
     const selector = '.bmb_media-card-figure-backdrop';
