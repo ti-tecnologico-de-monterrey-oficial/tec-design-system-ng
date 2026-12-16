@@ -41,3 +41,9 @@ export type {
 	IBmbFontWeightContent,
 } from './lib/component/bmb-title';
 
+export { BmbContainer } from './lib/component/bmb-container';
+export type {
+	BmbContainerProps,
+	IBmbAppearanceType,
+} from './lib/component/bmb-container';
+
