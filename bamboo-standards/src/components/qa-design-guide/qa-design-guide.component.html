@@ -1,0 +1,86 @@
+<main class="not-content" bmbVerticalLayout gapSize="m">
+  <header bmbVerticalLayoutItem>
+    <bmb-title
+      [componentTitle]="copy.title"
+      [subtitle]="copy.subtitle"
+      titleSize="1"
+    />
+    <bmb-simple-text [text]="copy.introduction" [showFullText]="true" />
+    <bmb-card margin="none">
+      <bmb-card-content>
+        <div bmbVerticalLayout gapSize="s">
+          <div bmbVerticalLayoutItem aria-hidden="true">
+            <bmb-icon icon="info" [alt]="copy.infoAlt" />
+          </div>
+          <bmb-badge
+            bmbVerticalLayoutItem
+            [text]="copy.infoLabel"
+            appearance="info"
+          />
+          <bmb-badge
+            bmbVerticalLayoutItem
+            [text]="copy.infoBadge"
+            appearance="info"
+          />
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            [text]="copy.infoText"
+            [showFullText]="true"
+          />
+        </div>
+      </bmb-card-content>
+    </bmb-card>
+  </header>
+
+  <bmb-divider bmbVerticalLayoutItem />
+
+  @for (section of sections; track section.id) {
+    <section bmbVerticalLayoutItem [attr.id]="section.id">
+      <bmb-card margin="none">
+        <bmb-card-header>
+          <div
+            bmbLayout
+            margin="none"
+            gapSize="m"
+            alignItems="center"
+            [dynamicCols]="true"
+          >
+            <bmb-badge
+              bmbLayoutItem
+              [text]="copy.stepLabel + ' ' + section.step"
+              appearance="info"
+            />
+            <bmb-title
+              bmbLayoutItem
+              [componentTitle]="section.title"
+              titleSize="4"
+            />
+          </div>
+        </bmb-card-header>
+        <bmb-card-content>
+          <div class="qa-design-guide__content" [innerHTML]="section.html"></div>
+          @if (section.image) {
+            <figure>
+              <a
+                [href]="section.image.src"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <bmb-image
+                  [src]="section.image.src"
+                  [alt]="section.image.alt"
+                  [ratio]="section.image.ratio"
+                  objectFit="contain"
+                />
+              </a>
+              <figcaption>{{ section.image.alt }}</figcaption>
+            </figure>
+          }
+        </bmb-card-content>
+      </bmb-card>
+    </section>
+    @if (!$last) {
+      <bmb-divider bmbVerticalLayoutItem />
+    }
+  }
+</main>
