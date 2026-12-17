@@ -19,7 +19,8 @@ describe('BmbCheckExternalLinkButton', () => {
     );
     const button = screen.getByRole('button', { name: 'Open' });
     fireEvent.mouseDown(button);
-    fireEvent.keyPress(button, { key: 'Enter', charCode: 13 });
+    fireEvent.keyDown(button, { key: 'Tab' });
+    fireEvent.keyDown(button, { key: 'Enter' });
     fireEvent.click(button);
     expect(buttonClick).toHaveBeenCalledTimes(1);
     expect(buttonPress).toHaveBeenCalledTimes(1);

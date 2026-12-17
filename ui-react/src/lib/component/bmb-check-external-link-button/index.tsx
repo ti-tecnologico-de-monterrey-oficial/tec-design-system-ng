@@ -53,7 +53,11 @@ export function BmbCheckExternalLinkButton({
             event.stopPropagation();
             buttonPress?.(event);
           }}
-          onKeyPress={buttonKeyPress}
+          onKeyDown={(event) => {
+            if (event.key.length === 1 || event.key === 'Enter') {
+              buttonKeyPress?.(event);
+            }
+          }}
         >
           {children}
         </button>
