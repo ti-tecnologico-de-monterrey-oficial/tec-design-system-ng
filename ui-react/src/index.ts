@@ -41,3 +41,9 @@ export type {
 	IBmbFontWeightContent,
 } from './lib/component/bmb-title';
 
+export { BmbGenericCardButton } from './lib/component/bmb-generic-card-button';
+export type {
+	BmbGenericCardButtonProps,
+	IBmbGenericCardButtonAppearance,
+} from './lib/component/bmb-generic-card-button';
+
