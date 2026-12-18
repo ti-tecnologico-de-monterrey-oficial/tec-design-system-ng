@@ -4,7 +4,6 @@ import { BmbGenericCardButton } from './index';
 
 const meta = {
   title: 'Components/Buttons/Card button/Generic',
-  tags: ['!autodocs'],
   component: BmbGenericCardButton,
   argTypes: {
     disabled: {
