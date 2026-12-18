@@ -41,3 +41,9 @@ export type {
 	IBmbFontWeightContent,
 } from './lib/component/bmb-title';
 
+export { BmbTooltipBase } from './lib/component/bmb-tooltip-base';
+export type {
+	BmbTooltipBaseProps,
+	BmbTooltipBaseHandle,
+} from './lib/component/bmb-tooltip-base';
+
