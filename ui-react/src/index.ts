@@ -52,4 +52,6 @@ export type {
 	BmbCardSectionProps,
 	BmbCardContentProps,
 } from './lib/component/bmb-card';
+export { BmbOverlay } from './lib/component/bmb-overlay';
+export type { BmbOverlayProps } from './lib/component/bmb-overlay';
 
