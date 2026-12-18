@@ -41,6 +41,8 @@ export type {
 	IBmbFontWeightContent,
 } from './lib/component/bmb-title';
 
+export { BmbCheckExternalLinkButton } from './lib/component/bmb-check-external-link-button';
+export type { BmbCheckExternalLinkButtonProps } from './lib/component/bmb-check-external-link-button';
 export {
 	BmbCard,
 	BmbCardHeader,
