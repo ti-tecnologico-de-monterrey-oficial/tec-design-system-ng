@@ -40,7 +40,7 @@ export class MediaCardPage {
   readonly borderRadius = signal<SizeNames>('m');
   readonly loading = signal<IBmbMediaCardLoading>('lazy');
   readonly enableZoom = signal(true);
-  readonly isBlurredBackdrop = signal(false);
+  readonly hasBackdrop = signal(false);
   readonly type = signal<IBmbMediaCardType>('inline');
   readonly subtitle = signal('Contenido destacado');
   readonly content = signal('Descripción para validar la tarjeta multimedia.');
