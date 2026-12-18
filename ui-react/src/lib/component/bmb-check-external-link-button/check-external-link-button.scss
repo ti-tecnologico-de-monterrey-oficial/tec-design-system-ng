@@ -1,0 +1,6 @@
+@use '../../_shared/assets/styles/components/check-external-link-button';
+
+.bmb_check-external-link-button-element:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
