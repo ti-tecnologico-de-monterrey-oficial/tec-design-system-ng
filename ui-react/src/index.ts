@@ -41,3 +41,6 @@ export type {
 	IBmbFontWeightContent,
 } from './lib/component/bmb-title';
 
+
+export { BmbPullWedge } from './lib/component/bmb-pull-wedge';
+export type { BmbPullWedgeProps } from './lib/component/bmb-pull-wedge';
