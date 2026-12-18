@@ -41,3 +41,6 @@ export type {
 	IBmbFontWeightContent,
 } from './lib/component/bmb-title';
 
+
+export { BmbBookmark } from './lib/component/bmb-bookmark';
+export type { BmbBookmarkProps } from './lib/component/bmb-bookmark';
