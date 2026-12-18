@@ -7,7 +7,10 @@ import { escapeAttribute } from './escape-attribute'
 const instance = figma.selectedInstance
 const header = instance.findInstance('Home card header', { traverseInstances: true })
 const leftIcon = header?.findInstance('leftIcon', { traverseInstances: true })
-const boxIcon = header?.findInstance('Box Icon', { traverseInstances: true })
+const appearanceIcon = header?.findInstance('bgIconAppearance', { traverseInstances: true })
+const boxIcon = appearanceIcon?.type === 'INSTANCE'
+  ? appearanceIcon
+  : header?.findInstance('Box Icon', { traverseInstances: true })
 const icon = boxIcon?.type === 'INSTANCE' ? boxIcon.findInstance('Icon_base', { traverseInstances: true }) : undefined
 const isExpanded = instance.getEnum('isExpanded', { true: true, false: false })
 const isMobile = instance.getEnum('isMobile', { true: true, false: false })
