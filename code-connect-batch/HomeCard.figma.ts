@@ -8,16 +8,16 @@ const instance = figma.selectedInstance
 const header = instance.findInstance('Home card header', { traverseInstances: true })
 const leftIcon = header?.findInstance('leftIcon', { traverseInstances: true })
 const boxIcon = header?.findInstance('Box Icon', { traverseInstances: true })
-const icon = boxIcon?.findInstance('Icon_base', { traverseInstances: true })
+const icon = boxIcon?.type === 'INSTANCE' ? boxIcon.findInstance('Icon_base', { traverseInstances: true }) : undefined
 const isExpanded = instance.getEnum('isExpanded', { true: true, false: false })
 const isMobile = instance.getEnum('isMobile', { true: true, false: false })
 const showSubtitle = header?.getPropertyValue('showSubtitle')
 const showBreadcrumb = header?.getPropertyValue('showBreadcrumb')
 const title = header?.getPropertyValue('title')
 const subtitle = header?.getPropertyValue('subtitle')
-const iconName = icon?.getPropertyValue('Icon')
-const leftIconName = leftIcon?.getPropertyValue('icon')
-const boxColor = boxIcon?.getPropertyValue('boxColor')
+const iconName = icon?.type === 'INSTANCE' ? icon.getPropertyValue('Icon') : undefined
+const leftIconName = leftIcon?.type === 'INSTANCE' ? leftIcon.getPropertyValue('icon') : undefined
+const boxColor = boxIcon?.type === 'INSTANCE' ? boxIcon.getPropertyValue('boxColor') : undefined
 
 export default {
   example: figma.code`<script lang="ts">
