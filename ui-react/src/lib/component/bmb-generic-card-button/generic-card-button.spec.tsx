@@ -35,9 +35,10 @@ describe('BmbGenericCardButton', () => {
       </BmbGenericCardButton>,
     );
     const card = screen.getByRole('button');
-    expect(card.tabIndex).toBe(-1);
-    expect(card.getAttribute('aria-disabled')).toBe('true');
-    expect(card.className).toContain('bmb_generic-card-button-alternative');
+    expect((card as HTMLButtonElement).disabled).toBe(true);
+    expect(card.parentElement?.className).toContain(
+      'bmb_generic-card-button-alternative',
+    );
     fireEvent.click(card);
     fireEvent.keyDown(card, { key: 'Enter' });
     expect(cardClick).not.toHaveBeenCalled();
@@ -52,5 +53,22 @@ describe('BmbGenericCardButton', () => {
     expect(screen.getByText('Medium').className).toContain('slot-medium');
     expect(screen.getByText('Large').className).toContain('slot-large');
     expect(screen.getByText('Default').className).toContain('slot-default');
+  });
+
+  it('keeps controls inside the card independent of its primary action', () => {
+    const cardClick = jest.fn();
+    const menuClick = jest.fn();
+    render(
+      <BmbGenericCardButton cardClick={cardClick}>
+        Summary
+        <button type="button" onClick={menuClick}>
+          More options
+        </button>
+      </BmbGenericCardButton>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'More options' }));
+    expect(menuClick).toHaveBeenCalledTimes(1);
+    expect(cardClick).not.toHaveBeenCalled();
   });
 });
