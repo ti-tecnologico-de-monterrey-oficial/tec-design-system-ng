@@ -88,6 +88,7 @@ ${RELEVANT_TITLE.note} \`showContainer\` must also be true.
     },
     onButtonClick: getOnClickParam(onEvent),
     alt: DBmbIconParamDesc.alt,
+    testId: DBmbGenericParamDesc.testId,
   },
   args: {
     idElement: '',
@@ -97,6 +98,7 @@ ${RELEVANT_TITLE.note} \`showContainer\` must also be true.
     active: false,
     onButtonClick: action('on-click'),
     alt: 'Button icon',
+    testId: 'button-icon',
   },
 } as Meta<typeof BmbButtonIconComponent>;
 

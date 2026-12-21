@@ -7,6 +7,7 @@ import {
   getGeneralDescription,
 } from '@docs/utils/utils';
 import {
+  DBmbGenericParamDesc,
   DBmbIconParamDesc,
   DBmbImageParamDesc,
 } from '@docs/utils/parameterDescriptions';
@@ -192,6 +193,7 @@ ${getBasicExampleBlock('BmbImageComponent')}
         category: 'Properties',
       },
     },
+    testId: DBmbGenericParamDesc.testId,
   },
   args: {
     src: './assets/doc/bmb-image/photo-fruits.svg',
@@ -209,6 +211,7 @@ ${getBasicExampleBlock('BmbImageComponent')}
     avoidEncoding: false,
     enableCursorPointer: false,
     hasBackdrop: false,
+    testId: 'bmb-image',
     showCaption: false
   },
 } as Meta<typeof BmbImageComponent>;
