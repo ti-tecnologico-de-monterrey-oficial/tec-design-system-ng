@@ -118,7 +118,6 @@
   },
   "overrides": {
     "semver@^7": "7.8.6",
-    "css-what": "8.1.0",
     "terser@^5": "5.51.3"
   },
   "files": [
