@@ -6,14 +6,15 @@ export function BmbCustomIcons({
   icon,
   size = 16,
   testId,
-}: {
+}: Readonly<{
   icon: BmbCustomIconListType;
   size?: number;
   testId: string;
-}) {
+}>) {
   const { width, height } = getIconImageStyles(size);
   return (
     <svg
+      aria-hidden="true"
       width={width}
       height={height}
       viewBox="0 0 24 24"

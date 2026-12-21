@@ -8,12 +8,10 @@ describe('BmbIcon', () => {
     globalThis.fetch = original;
   });
   it('normalizes and caches Material icons, sanitizes SVG and displays a counter', async () => {
-    globalThis.fetch = jest
-      .fn()
-      .mockResolvedValue({
-        ok: true,
-        text: async () => '<svg onload="alert(1)"><path/></svg>',
-      });
+    globalThis.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: async () => '<svg onload="alert(1)"><path/></svg>',
+    });
     const { container, rerender } = render(
       <BmbIcon icon=" My Home " dotNotification={3} size={24} testId="home" />,
     );
@@ -32,6 +30,23 @@ describe('BmbIcon', () => {
       '/assets/icons/material-rounded/my_home-fill.svg',
     );
     expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+  });
+  it('loads the outlined variant and exposes the label once', async () => {
+    globalThis.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: async () => '<svg><path/></svg>',
+    });
+    const { container } = render(
+      <BmbIcon icon="star" isFill={false} alt="Favorite" />,
+    );
+    await waitFor(() => expect(container.querySelector('svg')).toBeTruthy());
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      '/assets/icons/material-rounded/star.svg',
+    );
+    expect(screen.getByText('Favorite')).toBeTruthy();
+    expect(
+      container.querySelector('svg')?.closest('[aria-hidden="true"]'),
+    ).toBeTruthy();
   });
   it.each(BmbCustomIconList)('renders %s locally', (icon) => {
     globalThis.fetch = jest.fn();

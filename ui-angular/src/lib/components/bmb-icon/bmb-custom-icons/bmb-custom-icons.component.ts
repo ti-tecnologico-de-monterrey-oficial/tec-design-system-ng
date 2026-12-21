@@ -10,7 +10,7 @@ import { BmbCustomIconListType } from '../../../_shared/types/components/icon';
   templateUrl: './bmb-custom-icons.component.html',
 })
 export class BmbCustomIconsComponent {
-  readonly paths = customIconPaths;
+  readonly paths: typeof customIconPaths = customIconPaths;
   icon = input.required<BmbCustomIconListType>();
   size = input<number | undefined>();
   testId = input<string>(getUUID());

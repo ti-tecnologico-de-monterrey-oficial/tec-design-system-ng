@@ -1,10 +1,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { getIconImageStyles } from '../../_shared/logic/components/icon';
 import { BROKEN_IMAGE, isImage } from '../../_shared/logic/utils';
-import {
-  BmbCustomIconList,
-  type BmbCustomIconListType,
-} from '../../_shared/types/components/icon';
+import { BmbCustomIconList } from '../../_shared/types/components/icon';
 import { BmbNotificationCounter } from '../bmb-notification-counter';
 import { BmbCustomIcons } from './bmb-custom-icons';
 import { loadIconSvg } from './icon-loader';
@@ -12,7 +9,6 @@ import './icon.scss';
 
 export interface BmbIconProps {
   icon?: string;
-  /** @deprecated Material icons always use the filled variant. */
   isFill?: boolean;
   size?: number;
   alt?: string;
@@ -25,36 +21,41 @@ export interface BmbIconProps {
 
 function MaterialIcon({
   name,
+  isFill,
   size,
   alt,
   testId,
-}: {
+}: Readonly<{
+  isFill: boolean;
   name: string;
   size?: number;
   alt: string;
   testId: string;
-}) {
+}>) {
   const [svg, setSvg] = useState('');
   useEffect(() => {
     let active = true;
-    loadIconSvg(name).then((content) => {
+    void loadIconSvg(name, isFill).then((content) => {
       if (active) setSvg(content);
     });
     return () => {
       active = false;
     };
-  }, [name]);
+  }, [name, isFill]);
 
   return (
-    <span
-      className={size ? 'bmb_icon-svg bmb_icon-svg-auto-size' : 'bmb_icon-svg'}
-      style={getIconImageStyles(size)}
-      data-automation-id={testId}
-      role={alt ? 'img' : undefined}
-      aria-label={alt || undefined}
-      aria-hidden={!alt}
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    <>
+      {alt && <span className="bmb_icon-label">{alt}</span>}
+      <span
+        className={
+          size ? 'bmb_icon-svg bmb_icon-svg-auto-size' : 'bmb_icon-svg'
+        }
+        style={getIconImageStyles(size)}
+        data-automation-id={testId}
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: svg }}
+      />
+    </>
   );
 }
 
@@ -62,12 +63,13 @@ export function BmbIcon({
   icon = '',
   size,
   alt = '',
+  isFill = true,
   dotNotification,
   isSVGTemplate,
   children,
   testId,
   onImageNotFoundError,
-}: BmbIconProps) {
+}: Readonly<BmbIconProps>) {
   const defaultId = useId();
   const id = testId ?? defaultId;
   const style = getIconImageStyles(size);
@@ -112,7 +114,14 @@ export function BmbIcon({
   }
   if (!icon) return null;
   const material = (
-    <MaterialIcon key={icon} name={icon} size={size} alt={alt} testId={id} />
+    <MaterialIcon
+      key={icon}
+      name={icon}
+      isFill={isFill}
+      size={size}
+      alt={alt}
+      testId={id}
+    />
   );
   return dotNotification ? (
     <BmbNotificationCounter counter={dotNotification}>
@@ -123,4 +132,4 @@ export function BmbIcon({
   );
 }
 
-export type { BmbCustomIconListType };
+export type { BmbCustomIconListType } from '../../_shared/types/components/icon';
