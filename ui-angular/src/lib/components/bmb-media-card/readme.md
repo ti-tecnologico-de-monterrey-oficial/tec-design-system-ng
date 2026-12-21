@@ -20,7 +20,8 @@
 | `borderRadius`      | `SizeNames`            | Radio de borde de la tarjeta                            | `'m'`             | No          |
 | `loading`           | `IBmbMediaCardLoading` | Estrategia de carga de la imagen (`lazy`, `eager`)      | `'lazy'`          | No          |
 | `enableZoom`        | `boolean`              | Permite hacer zoom en la imagen                         | `false`           | No          |
-| `isBlurredBackdrop` | `boolean`              | Muestra fondo difuminado detrás del contenido           | `false`           | No          |
+| `hasBackdrop`      | `boolean`              | Muestra la imagen completa sobre un fondo desenfocado   | `false`           | No          |
+| `isBlurredBackdrop` | `boolean`              | Obsoleto. Usa `hasBackdrop`.                             | `false`           | No          |
 | `type`              | `IBmbMediaCardType`    | Tipo de tarjeta (`inline`, `floating`, `author_detail`) | `'inline'`        | No          |
 | `title`             | `string`               | Título principal de la tarjeta                          | -                 | No          |
 | `subtitle`          | `string`               | Subtítulo o descripción breve                           | -                 | No          |

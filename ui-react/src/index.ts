@@ -35,3 +35,23 @@ export type { BmbSkeletonProps } from './lib/component/bmb-skeleton';
 export { BmbLegend } from './lib/component/bmb-legend';
 export type { BmbLegendProps } from './lib/component/bmb-legend';
 
+export { BmbTitle } from './lib/component/bmb-title';
+export type {
+	BmbTitleProps,
+	IBmbFontWeightContent,
+} from './lib/component/bmb-title';
+
+export {
+	BmbCard,
+	BmbCardHeader,
+	BmbCardContent,
+	BmbCardFooter,
+} from './lib/component/bmb-card';
+export type {
+	BmbCardProps,
+	BmbCardSectionProps,
+	BmbCardContentProps,
+} from './lib/component/bmb-card';
+export { BmbOverlay } from './lib/component/bmb-overlay';
+export type { BmbOverlayProps } from './lib/component/bmb-overlay';
+
