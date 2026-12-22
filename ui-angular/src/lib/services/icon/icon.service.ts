@@ -1,18 +1,18 @@
-import { Injectable } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 export class BmbIconService {
   private iconCache = new Map<string, string>();
-  private readonly storybookPath = '/assets/icons/material-rounded';
-  private readonly angularAppPath = '/assets/icons/material-rounded';
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   async loadIconSvg(
     iconName: string,
     isFilled: boolean,
   ): Promise<string | null> {
-    if (!iconName || iconName.trim() === '') {
+    if (!this.isBrowser || !iconName || iconName.trim() === '') {
       return null;
     }
 
@@ -21,14 +21,7 @@ export class BmbIconService {
       return this.iconCache.get(cleanName) || null;
     }
 
-    const isStorybook =
-      window.location.href.includes('chromatic') ||
-      window.location.port === '6006' ||
-      document.querySelector('#storybook-preview-wrapper') !== null;
-
-    const url: string = isStorybook
-      ? `${this.storybookPath}/${cleanName}${isFilled ? '-fill' : ''}.svg`
-      : `${this.angularAppPath}/${cleanName}${isFilled ? '-fill' : ''}.svg`;
+    const url = `/assets/icons/material-rounded/${cleanName}${isFilled ? '-fill' : ''}.svg`;
 
     try {
       const response = await fetch(url);

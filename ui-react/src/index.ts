@@ -1,5 +1,8 @@
 export const BAMBOO_VERSION = '0.0.1';
 
+export { BmbIcon } from './lib/component/bmb-icon';
+export type { BmbIconProps, BmbCustomIconListType } from './lib/component/bmb-icon';
+
 export {
   BmbTranslateProvider,
   useBmbTranslate,
@@ -61,4 +64,9 @@ export type {
 	BmbTooltipBaseProps,
 	BmbTooltipBaseHandle,
 } from './lib/component/bmb-tooltip-base';
+export { BmbGenericCardButton } from './lib/component/bmb-generic-card-button';
+export type {
+	BmbGenericCardButtonProps,
+	IBmbGenericCardButtonAppearance,
+} from './lib/component/bmb-generic-card-button';
 

@@ -1,0 +1,54 @@
+@use '../../_shared/assets/styles/components/generic-card-button';
+
+.bmb_generic-card-button {
+  position: relative;
+
+  &:has(> .bmb_generic-card-button-trigger:focus-visible) {
+    background-color: var(--general-contrasts-50);
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}
+
+.bmb_generic-card-button-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: inherit;
+}
+
+.bmb_generic-card-button-slot {
+  position: relative;
+  pointer-events: none;
+
+  :is(
+    a[href],
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [role='button'],
+    [tabindex]
+  ) {
+    pointer-events: auto;
+  }
+}
+
+.bmb_generic-card-button-disabled .bmb_generic-card-button-slot {
+  :is(
+    a[href],
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [role='button'],
+    [tabindex]
+  ) {
+    pointer-events: none;
+  }
+}
