@@ -38,12 +38,6 @@ export type { BmbSkeletonProps } from './lib/component/bmb-skeleton';
 export { BmbLegend } from './lib/component/bmb-legend';
 export type { BmbLegendProps } from './lib/component/bmb-legend';
 
-export { BmbTitle } from './lib/component/bmb-title';
-export type {
-	BmbTitleProps,
-	IBmbFontWeightContent,
-} from './lib/component/bmb-title';
-
 export { BmbCheckExternalLinkButton } from './lib/component/bmb-check-external-link-button';
 export type { BmbCheckExternalLinkButtonProps } from './lib/component/bmb-check-external-link-button';
 export {
