@@ -192,8 +192,12 @@ export function BmbTranslateProvider({
 	);
 }
 
+export function useOptionalBmbTranslate() {
+  return useContext(BmbTranslateContext);
+}
+
 export function useBmbTranslate() {
-	const context = useContext(BmbTranslateContext);
+	const context = useOptionalBmbTranslate();
 
 	if (!context) {
 		throw new Error(
