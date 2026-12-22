@@ -15,3 +15,12 @@ class ResizeObserverMock {
   unobserve(): void {}
   disconnect(): void {}
 }
+
+// jsdom no implementa la propiedad loading de HTMLImageElement.
+if (!('loading' in HTMLImageElement.prototype)) {
+  Object.defineProperty(HTMLImageElement.prototype, 'loading', {
+    configurable: true,
+    writable: true,
+    value: 'eager',
+  });
+}
