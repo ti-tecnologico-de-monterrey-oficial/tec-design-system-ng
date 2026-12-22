@@ -65,5 +65,8 @@ export type {
 } from './lib/component/bmb-generic-card-button';
 
 
+
+export { BmbBookmark } from './lib/component/bmb-bookmark';
+export type { BmbBookmarkProps } from './lib/component/bmb-bookmark';
 export { BmbPullWedge } from './lib/component/bmb-pull-wedge';
 export type { BmbPullWedgeProps } from './lib/component/bmb-pull-wedge';

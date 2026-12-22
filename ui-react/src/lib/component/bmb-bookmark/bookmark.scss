@@ -1,0 +1,22 @@
+@use '../../_shared/assets/styles/components/bookmark';
+@use '../../_shared/assets/styles/components/action-icon';
+@use '../../_shared/assets/styles/components/check-external-link-button';
+
+.bmb_bookmark {
+  .bmb_check-external-link-button-element {
+    border: 0;
+    background: transparent;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  &-icon {
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+    mask: url('@material-symbols/svg-400/rounded/bookmark-fill.svg') center / contain no-repeat;
+  }
+}
