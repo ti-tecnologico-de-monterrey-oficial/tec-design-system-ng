@@ -56,4 +56,9 @@ export type {
 } from './lib/component/bmb-card';
 export { BmbOverlay } from './lib/component/bmb-overlay';
 export type { BmbOverlayProps } from './lib/component/bmb-overlay';
+export { BmbTooltipBase } from './lib/component/bmb-tooltip-base';
+export type {
+	BmbTooltipBaseProps,
+	BmbTooltipBaseHandle,
+} from './lib/component/bmb-tooltip-base';
 
