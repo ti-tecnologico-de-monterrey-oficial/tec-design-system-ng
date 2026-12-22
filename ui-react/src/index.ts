@@ -64,3 +64,6 @@ export type {
 	IBmbGenericCardButtonAppearance,
 } from './lib/component/bmb-generic-card-button';
 
+
+export { BmbPullWedge } from './lib/component/bmb-pull-wedge';
+export type { BmbPullWedgeProps } from './lib/component/bmb-pull-wedge';
