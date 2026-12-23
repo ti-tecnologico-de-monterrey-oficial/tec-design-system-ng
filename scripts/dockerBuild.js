@@ -35,7 +35,7 @@ async function runDockerCommands(version) {
       `dockers/Dockerfile-${version}`,
       '.',
     ]);
-    console.log('Docker image built successfully');
+    console.log('\x1b[32mDocker image built successfully\x1b[0m');
 
     // 2. Create temporary container
     await runCommand('docker', [
