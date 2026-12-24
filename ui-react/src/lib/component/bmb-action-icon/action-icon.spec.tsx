@@ -1,7 +1,13 @@
-﻿import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { BmbActionIcon } from './action-icon';
 
 describe('BmbActionIcon', () => {
+  const original = globalThis.fetch;
+  beforeEach(() => {
+    globalThis.fetch = jest
+      .fn()
+      .mockResolvedValue({ ok: true, text: async () => '<svg><path/></svg>' });
+  });
   const icons = { icon: 'bmb_android', toggleIconActive: 'bmb_apple' };
   it('emits native events and toggles before click', () => {
     const calls: unknown[] = [];
@@ -91,6 +97,29 @@ describe('BmbActionIcon', () => {
     rerender(<BmbActionIcon icon="bmb_android" isSVGTemplate />);
     expect(screen.getByRole('button').querySelector('path')).toBeTruthy();
   });
+  it.each(['/settings', 'https://tec.mx'])(
+    'names the link to %s',
+    async (link) => {
+      const props = { icon: 'settings', link };
+      const { rerender } = render(<BmbActionIcon {...props} />);
+      expect(
+        await screen.findByRole('link', { name: 'settings' }),
+      ).toBeTruthy();
+
+      rerender(<BmbActionIcon {...props} alt="Preferences" />);
+      expect(screen.getByRole('link', { name: 'Preferences' })).toBeTruthy();
+
+      rerender(
+        <BmbActionIcon
+          {...props}
+          alt="Preferences"
+          tooltipText="Open settings"
+        />,
+      );
+      expect(screen.getByRole('link', { name: 'Open settings' })).toBeTruthy();
+    },
+  );
+
   it('uses exact internal links and secure external links', () => {
     const { rerender } = render(
       <BmbActionIcon icon="bmb_android" link="/" testId="internal" />,
@@ -110,34 +139,29 @@ describe('BmbActionIcon', () => {
     expect(link.getAttribute('rel')).toBe('noopener noreferrer');
   });
   it('keeps filled icons, sizing and counters without toggling', async () => {
-    const original = globalThis.fetch;
-    globalThis.fetch = jest
-      .fn()
-      .mockResolvedValue({ ok: true, text: async () => '<svg><path/></svg>' });
-    try {
-      const change = jest.fn();
-      render(
-        <BmbActionIcon
-          icon="mail"
-          iconSize={28}
-          isFill={false}
-          dotNotification={3}
-          isToggleActiveChange={change}
-        />,
-      );
-      const button = screen.getByRole('button');
-      await waitFor(() => expect(button.querySelector('svg')).toBeTruthy());
-      expect(globalThis.fetch).toHaveBeenCalledWith(
-        '/assets/icons/material-rounded/mail-fill.svg',
-      );
-      expect(
-        button.querySelector<HTMLElement>('.bmb_icon-svg')?.style.width,
-      ).toBe('28px');
-      expect(screen.getByText('3')).toBeTruthy();
-      fireEvent.click(button);
-      expect(change).not.toHaveBeenCalled();
-    } finally {
-      globalThis.fetch = original;
-    }
+    const change = jest.fn();
+    render(
+      <BmbActionIcon
+        icon="mail"
+        iconSize={28}
+        isFill={false}
+        dotNotification={3}
+        isToggleActiveChange={change}
+      />,
+    );
+    const button = screen.getByRole('button');
+    await waitFor(() => expect(button.querySelector('svg')).toBeTruthy());
+    expect(globalThis.fetch).toHaveBeenCalledWith(
+      '/assets/icons/material-rounded/mail-fill.svg',
+    );
+    expect(
+      button.querySelector<HTMLElement>('.bmb_icon-svg')?.style.width,
+    ).toBe('28px');
+    expect(screen.getByText('3')).toBeTruthy();
+    fireEvent.click(button);
+    expect(change).not.toHaveBeenCalled();
+  });
+  afterEach(() => {
+    globalThis.fetch = original;
   });
 });

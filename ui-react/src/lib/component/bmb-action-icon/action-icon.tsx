@@ -29,7 +29,6 @@ export interface BmbActionIconProps {
   buttonPress?: (event: MouseEvent) => void;
   buttonClick?: (event: MouseEvent) => void;
   isToggleActiveChange?: (active: boolean) => void;
-  isAccentColorChange?: (accent: boolean) => void;
 }
 
 function subscribeToNavigation(update: () => void) {
@@ -39,9 +38,15 @@ function subscribeToNavigation(update: () => void) {
 
 function InternalLink({
   link,
+  label,
   idElement,
   children,
-}: Readonly<{ link: string; idElement?: string; children: ReactNode }>) {
+}: Readonly<{
+  link: string;
+  label: string;
+  idElement?: string;
+  children: ReactNode;
+}>) {
   const current = useSyncExternalStore(
     subscribeToNavigation,
     () => window.location.href,
@@ -52,6 +57,7 @@ function InternalLink({
     <span className="bmb_check-external-link-button">
       <a
         href={link}
+        aria-label={label}
         id={idElement}
         aria-current={active ? 'page' : undefined}
         className={
@@ -95,6 +101,7 @@ export function BmbActionIcon({
     isToggleActive: active,
   });
   const tooltip = tooltipText || (isImage(name) && alt) || name;
+  const linkLabel = tooltipText.trim() || alt.trim() || name;
 
   function handleClick(event: MouseEvent) {
     if (toggleIconActive) {
@@ -134,7 +141,7 @@ export function BmbActionIcon({
       <span className="bmb_action-icon">
         <span data-testid={testId} className="bmb_action-icon-button-link">
           {link && !isExternalLink(link) ? (
-            <InternalLink link={link} idElement={idElement}>
+            <InternalLink link={link} label={linkLabel} idElement={idElement}>
               {content}
             </InternalLink>
           ) : (
@@ -144,6 +151,7 @@ export function BmbActionIcon({
               target={target}
               disabled={disabled}
               buttonName={name}
+              linkLabel={linkLabel}
               buttonPress={(event) => buttonPress?.(event.nativeEvent)}
               buttonClick={(event) => handleClick(event.nativeEvent)}
             >
