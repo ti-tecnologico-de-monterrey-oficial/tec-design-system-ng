@@ -1,5 +1,7 @@
 export const BAMBOO_VERSION = '0.0.1';
 
+export { BmbActionIcon, type BmbActionIconProps } from './lib/component/bmb-action-icon/action-icon';
+
 export { BmbIcon } from './lib/component/bmb-icon';
 export type { BmbIconProps, BmbCustomIconListType } from './lib/component/bmb-icon';
 
