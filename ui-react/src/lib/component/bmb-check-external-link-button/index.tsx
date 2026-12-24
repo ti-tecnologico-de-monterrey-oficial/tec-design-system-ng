@@ -12,6 +12,7 @@ export interface BmbCheckExternalLinkButtonProps {
   target?: IBmbTargetLink;
   disabled?: boolean;
   buttonName?: string;
+  linkLabel?: string;
   buttonPress?: (event: MouseEvent<HTMLButtonElement>) => void;
   buttonClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   buttonKeyPress?: (event: KeyboardEvent<HTMLButtonElement>) => void;
@@ -26,6 +27,7 @@ export function BmbCheckExternalLinkButton({
   target = '_blank',
   disabled = false,
   buttonName = 'button',
+  linkLabel,
   buttonPress,
   buttonClick,
   buttonKeyPress,
@@ -63,6 +65,7 @@ export function BmbCheckExternalLinkButton({
         </button>
       ) : (
         <a
+          aria-label={linkLabel}
           id={idElement}
           className={elementClass}
           href={link}
