@@ -161,6 +161,14 @@ describe('BmbActionIcon', () => {
     fireEvent.click(button);
     expect(change).not.toHaveBeenCalled();
   });
+  it('blocks disabled internal links and unsupported protocols', () => {
+    const { rerender } = render(
+      <BmbActionIcon icon="bmb_android" link="/" disabled />,
+    );
+    expect(screen.getByRole('link').hasAttribute('href')).toBe(false);
+    rerender(<BmbActionIcon icon="bmb_android" link="data:text/plain,hello" />);
+    expect(screen.getByRole('link').hasAttribute('href')).toBe(false);
+  });
   afterEach(() => {
     globalThis.fetch = original;
   });

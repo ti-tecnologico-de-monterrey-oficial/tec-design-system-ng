@@ -40,6 +40,8 @@ export type { BmbSkeletonProps } from './lib/component/bmb-skeleton';
 export { BmbLegend } from './lib/component/bmb-legend';
 export type { BmbLegendProps } from './lib/component/bmb-legend';
 
+export { BmbTextLink } from './lib/component/bmb-text-link/BmbTextLin';
+export type { BmbTextLinkProps } from './lib/component/bmb-text-link/BmbTextLin';
 export { BmbCheckExternalLinkButton } from './lib/component/bmb-check-external-link-button';
 export type { BmbCheckExternalLinkButtonProps } from './lib/component/bmb-check-external-link-button';
 export {

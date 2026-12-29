@@ -1,5 +1,6 @@
 ﻿import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { getActionIcon } from '../../_shared/logic/components/action-icon';
+import { isAllowedLink } from '../../_shared/logic/components/check-external-link-button';
 import { isExternalLink, isImage } from '../../_shared/logic/utils';
 import type { IBmbTargetLink } from '../../_shared/types';
 import { BmbCheckExternalLinkButton } from '../bmb-check-external-link-button';
@@ -140,7 +141,7 @@ export function BmbActionIcon({
     <BmbTooltipBase text={tooltip}>
       <span className="bmb_action-icon">
         <span data-testid={testId} className="bmb_action-icon-button-link">
-          {link && !isExternalLink(link) ? (
+          {link && !disabled && !isExternalLink(link) && isAllowedLink(link) ? (
             <InternalLink link={link} label={linkLabel} idElement={idElement}>
               {content}
             </InternalLink>
