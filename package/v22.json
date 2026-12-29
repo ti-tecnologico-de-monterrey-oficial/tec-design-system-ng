@@ -117,9 +117,6 @@
     "vite-plugin-dts": "4.5.0"
   },
   "overrides": {
-    "@angular/build@22.0.4": {
-      "vite": "$vite"
-    },
     "semver@^7": "7.8.6",
     "terser@^5": "5.51.3"
   },
