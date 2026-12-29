@@ -16,8 +16,6 @@ import { BmbItemDefaultComponent } from '../bmb-item/bmb-item-default/bmb-item-d
 import { BmbItemHyperlinkComponent } from '../bmb-item/bmb-item-hyperlink/bmb-item-hyperlink.component';
 import { BmbItemActionsComponent } from '../bmb-item/bmb-item-actions/bmb-item-actions.component';
 import { BmbItemInformativeTextComponent } from '../bmb-item/bmb-item-informative-text/bmb-item-informative-text.component';
-import { BmbInteractiveItemDefaultComponent } from '../bmb-interactive-item/bmb-interactive-item-default/bmb-interactive-item-default.component';
-import { BmbInteractiveItemChevronComponent } from '../bmb-interactive-item/bmb-interactive-item-chevron/bmb-interactive-item-chevron.component';
 
 export default {
   title: 'Components/Menus/Action menu',
@@ -30,8 +28,6 @@ export default {
         BmbItemHyperlinkComponent,
         BmbItemInformativeTextComponent,
         BmbItemActionsComponent,
-        BmbInteractiveItemDefaultComponent,
-        BmbInteractiveItemChevronComponent,
       ],
     }),
   ],
