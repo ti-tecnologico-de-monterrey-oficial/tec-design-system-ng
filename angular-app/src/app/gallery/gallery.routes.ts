@@ -1,4 +1,5 @@
-import type { Routes } from '@angular/router';
+import type { ActivatedRouteSnapshot, Routes } from '@angular/router';
+import { GALLERY_CATEGORIES, findGalleryItem } from './gallery-catalog';
 
 export const galleryRoutes: Routes = [
   {
@@ -18,7 +19,8 @@ export const galleryRoutes: Routes = [
   },
   {
     path: 'catalogo/:category',
-    title: 'Catálogo | Laboratorio Bamboo',
+    title: (route: ActivatedRouteSnapshot) =>
+      `${GALLERY_CATEGORIES.find((category) => category.id === route.paramMap.get('category'))?.indexTitle ?? 'Categoría no disponible'} | Laboratorio Bamboo`,
     loadComponent: () =>
       import('./pages/gallery-search/gallery-search').then(
         (m) => m.GallerySearch,
@@ -34,7 +36,8 @@ export const galleryRoutes: Routes = [
   },
   {
     path: ':section/:slug',
-    title: 'Galería | Bamboo',
+    title: (route: ActivatedRouteSnapshot) =>
+      `${findGalleryItem(route.paramMap.get('section') ?? '', route.paramMap.get('slug') ?? '')?.title ?? 'Recurso no disponible'} | Laboratorio Bamboo`,
     loadComponent: () =>
       import('./pages/gallery-item/gallery-item').then(
         (m) => m.GalleryItemPage,

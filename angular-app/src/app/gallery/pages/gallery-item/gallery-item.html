@@ -1,115 +1,415 @@
 @if (item(); as item) {
-  <div bmbVerticalLayout gapSize="l">
-    <bmb-title-content
-      bmbVerticalLayoutItem
-      [componentTitle]="item.title"
-      [subtitle]="sectionTitle()"
-      [icon]="item.icon"
-      [bgIconAppearance]="item.color"
-      titleSize="6"
-      [transparentBgC]="true"
-    />
-    <bmb-simple-text bmbVerticalLayoutItem [text]="item.description" />
-
-    <bmb-home-card
-      bmbVerticalLayoutItem
-      componentTitle="Reglas clave"
-      [showRightButton]="false"
-    >
-      <div bmbVerticalLayout gapSize="s">
-        @for (rule of item.rules; track rule) {
-          <bmb-item-default bmbVerticalLayoutItem icon="check_circle" [label]="rule" />
-        }
-        @if (item.referenceUrl) {
-          <div bmbVerticalLayoutItem>
-            <bmb-text-link
-              textLink="Ver el patrón completo en Bamboo"
-              [link]="item.referenceUrl"
-              target="_blank"
-            />
-          </div>
-        }
+  @if (
+    item.section === 'patrones' && item.slug === 'alineacion-contenido-tablas'
+  ) {
+    <ng-template #numericHeader let-column="column">
+      <div bmbLayout margin="none" justify="end">{{ column.label }}</div>
+    </ng-template>
+    <ng-template #numericCell let-row="row" let-column="column">
+      <div bmbLayout margin="none" justify="end">{{ row[column.dataKey] }}</div>
+    </ng-template>
+    <ng-template #amountCell let-row="row">
+      <div bmbLayout margin="none" justify="end">
+        {{ formatAmount(row.amount) }}
       </div>
-    </bmb-home-card>
+    </ng-template>
+    <ng-template #leftAmountCell let-row="row">
+      <div bmbLayout margin="none" justify="start">
+        {{ formatAmount(row.amount) }}
+      </div>
+    </ng-template>
+    <ng-template #selectionHeader let-column="column">
+      <div bmbLayout margin="none" justify="center">{{ column.label }}</div>
+    </ng-template>
+    <ng-template #selectionCell let-row="row">
+      <div bmbLayout margin="none" justify="center">
+        <bmb-checkbox
+          [ariaLabel]="'Seleccionar ' + row.material"
+          [checked]="selectedMaterials().includes(row.folio)"
+          (checkedChange)="selectMaterial(row.folio, $event)"
+        />
+      </div>
+    </ng-template>
 
-    @for (example of item.examples; track example.id) {
-      <bmb-divider bmbVerticalLayoutItem />
-      <bmb-title-content
-        bmbVerticalLayoutItem
-        [componentTitle]="example.title"
-        [subtitle]="example.description"
-        [transparentBgC]="true"
-      />
+    <div bmbVerticalLayout gapSize="m">
+      <bmb-card bmbVerticalLayoutItem margin="none">
+        <bmb-card-content padding="m">
+          <div bmbLayout margin="none" alignItems="center" gapSize="m">
+            <div bmbLayoutItem [colSm]="4" [colLg]="6">
+              <div bmbVerticalLayout gapSize="s">
+                <bmb-tag bmbVerticalLayoutItem text="Patrón" />
+                <h1 bmbVerticalLayoutItem class="font-regular-5">
+                  {{ item.title }}
+                </h1>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  [text]="item.description"
+                  [size]="3"
+                />
+              </div>
+            </div>
+            <div bmbLayoutItem [colSm]="4" [colLg]="6">
+              <div
+                bmbLayout
+                margin="none"
+                justify="end"
+                gapSize="m"
+                alignItems="center"
+              >
+                @if (item.referenceUrl; as referenceUrl) {
+                  <bmb-text-link
+                    textLink="Ver documentación oficial"
+                    textLinkStyle="underlined"
+                    [link]="referenceUrl"
+                    target="_blank"
+                  />
+                }
+                <button
+                  bmbButton
+                  type="button"
+                  appearance="secondary-outlined"
+                  size="small"
+                  (click)="downloadPatternSource()"
+                >
+                  Descargar código fuente
+                </button>
+              </div>
+            </div>
+          </div>
+        </bmb-card-content>
+      </bmb-card>
 
-      @if (example.preview === 'fullscreen') {
-        <bmb-home-card
-          bmbVerticalLayoutItem
-          componentTitle="Vista previa en pantalla completa"
-          icon="open_in_new"
-          bgIconAppearance="blue-primary"
-          [showRightButton]="false"
-        >
-          <div bmbVerticalLayout gapSize="m">
-            <bmb-simple-text
+      <bmb-card bmbVerticalLayoutItem margin="none">
+        <bmb-card-content padding="m">
+          <div bmbVerticalLayout gapSize="s">
+            <h2
               bmbVerticalLayoutItem
-              text="Este ejemplo incluye su propio header y sidebar, por eso se abre en una pestaña nueva."
-            />
-            <div bmbVerticalLayoutItem>
-              <bmb-text-link
-                textLink="Abrir ejemplo"
-                [link]="previewUrl(example)"
-                target="_blank"
-                icon="open_in_new"
+              class="font-regular-5"
+              id="material-preview-title"
+            >
+              Vista previa
+            </h2>
+            <div
+              bmbVerticalLayoutItem
+              role="region"
+              aria-labelledby="material-preview-title"
+            >
+              <bmb-table
+                [columns]="materialColumns()"
+                [data]="materials()"
+                [config]="tableConfig"
+                [wrap]="false"
               />
             </div>
           </div>
-        </bmb-home-card>
-      } @else {
-        <div bmbVerticalLayoutItem>
-          <div
-            bmbVerticalLayout
-            alignItems="stretch"
-            [layoutHeight]="exampleHeight(example)"
-          >
-            <ng-container *ngComponentOutlet="example.component" />
-          </div>
-        </div>
-      }
+        </bmb-card-content>
+      </bmb-card>
 
       <div bmbVerticalLayoutItem>
-        <div bmbLayout margin="none" gapSize="m" [flow]="primaryOnRight">
-          <button
-            type="button"
-            bmbButton
-            appearance="primary"
-            icon="download"
-            [isMobile]="true"
-            (click)="downloadCode(example)"
-          >
-            Descargar código
-          </button>
-          <button
-            type="button"
-            bmbButton
-            appearance="secondary-outlined"
-            icon="content_copy"
-            [isMobile]="true"
-            (click)="copyCode(example)"
-          >
-            Copiar código
-          </button>
+        <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="8" margin="none">
+            <bmb-card-content padding="m">
+              <div bmbVerticalLayout gapSize="s">
+                <h2 bmbVerticalLayoutItem class="font-regular-5">
+                  Cuándo usarlo
+                </h2>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  text="Texto, identificadores y fechas a la izquierda; cantidades y montos a la derecha. Centra los controles gráficos y coloca las acciones al final."
+                  [size]="3"
+                />
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  text="Conserva estas reglas al ordenar, filtrar o desplazar la tabla, también en móvil."
+                  [size]="3"
+                />
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  text="EN MÓVIL · Conserva las alineaciones aunque la tabla tenga desplazamiento horizontal."
+                  [size]="3"
+                  weight="bold"
+                />
+              </div>
+            </bmb-card-content>
+          </bmb-card>
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="4" margin="none">
+            <bmb-card-content padding="m">
+              <div bmbVerticalLayout gapSize="s">
+                <h2 bmbVerticalLayoutItem class="font-regular-5">
+                  Editar contenido
+                </h2>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  text="Cambia el importe de la primera fila."
+                  [size]="3"
+                />
+                <bmb-input
+                  bmbVerticalLayoutItem
+                  label="Importe"
+                  inputId="pattern-amount"
+                  name="pattern-amount"
+                  placeholder="$1,245.00"
+                  [control]="amountControl"
+                  [showError]="amountError()"
+                  errorMessage="Escribe un importe válido, no negativo y con hasta dos decimales."
+                />
+                <div bmbVerticalLayoutItem>
+                  <div bmbLayout margin="none" gapSize="s">
+                    <button
+                      bmbButton
+                      type="button"
+                      appearance="primary"
+                      size="small"
+                      (click)="applyAmount()"
+                    >
+                      Aplicar cambios
+                    </button>
+                    <button
+                      bmbButton
+                      type="button"
+                      appearance="transparent"
+                      size="small"
+                      (click)="resetAmount()"
+                    >
+                      Restablecer
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </bmb-card-content>
+          </bmb-card>
         </div>
       </div>
 
+      <div bmbVerticalLayoutItem>
+        <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="6" margin="none">
+            <bmb-card-content padding="m">
+              <div bmbVerticalLayout gapSize="s">
+                <bmb-badge
+                  bmbVerticalLayoutItem
+                  text="RECOMENDADO"
+                  appearance="semantic-success"
+                />
+                <h2
+                  bmbVerticalLayoutItem
+                  class="font-bold-5"
+                  id="recommended-title"
+                >
+                  Cada dato tiene su propio eje
+                </h2>
+                <div
+                  bmbVerticalLayoutItem
+                  role="region"
+                  aria-labelledby="recommended-title"
+                >
+                  <bmb-table
+                    [columns]="recommendedColumns()"
+                    [data]="enrollments"
+                    [config]="tableConfig"
+                    [wrap]="false"
+                  />
+                </div>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  text="La matrícula identifica; el importe permite comparar magnitudes."
+                  [size]="3"
+                />
+              </div>
+            </bmb-card-content>
+          </bmb-card>
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="6" margin="none">
+            <bmb-card-content padding="m">
+              <div bmbVerticalLayout gapSize="s">
+                <bmb-badge
+                  bmbVerticalLayoutItem
+                  text="EVITA ESTO"
+                  appearance="semantic-error"
+                />
+                <h2
+                  bmbVerticalLayoutItem
+                  class="font-bold-5"
+                  id="incorrect-title"
+                >
+                  La simetría dificulta comparar
+                </h2>
+                <div
+                  bmbVerticalLayoutItem
+                  role="region"
+                  aria-labelledby="incorrect-title"
+                >
+                  <bmb-table
+                    [columns]="incorrectColumns()"
+                    [data]="enrollments"
+                    [config]="tableConfig"
+                    [wrap]="false"
+                  />
+                </div>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  text="Invertir las alineaciones hace más difícil escanear ambos datos."
+                  [size]="3"
+                />
+              </div>
+            </bmb-card-content>
+          </bmb-card>
+        </div>
+      </div>
+
+      <bmb-card bmbVerticalLayoutItem margin="none">
+        <bmb-card-content padding="m">
+          <div bmbLayout margin="none" gapSize="m" alignItems="center">
+            <bmb-tag text="TU TURNO" />
+            <div bmbLayoutItem [isDynamicItem]="true" [colGrow]="1">
+              <div bmbVerticalLayout gapSize="s">
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  text="¿Una matrícula de seis dígitos se alinea como una cantidad?"
+                  [size]="3"
+                  weight="bold"
+                />
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  text="No. Identifica un registro: alinéala a la izquierda."
+                  [size]="3"
+                />
+              </div>
+            </div>
+          </div>
+        </bmb-card-content>
+      </bmb-card>
       @if (feedback(); as feedback) {
-        @if (feedback.exampleId === example.id) {
-          <bmb-toast
+        <bmb-toast
+          bmbVerticalLayoutItem
+          role="status"
+          [appearance]="feedback.appearance"
+          [description]="feedback.message"
+        />
+      }
+      <bmb-text-link
+        bmbVerticalLayoutItem
+        textLink="Volver al índice de patrones"
+        link="/catalogo/patrones"
+        target="_self"
+      />
+    </div>
+  } @else {
+    <div bmbVerticalLayout gapSize="l">
+      <bmb-title-content
+        bmbVerticalLayoutItem
+        [componentTitle]="item.title"
+        [subtitle]="sectionTitle()"
+        [icon]="item.icon"
+        [bgIconAppearance]="item.color"
+        titleSize="6"
+        [transparentBgC]="true"
+      />
+      <bmb-simple-text bmbVerticalLayoutItem [text]="item.description" />
+
+      <bmb-home-card
+        bmbVerticalLayoutItem
+        componentTitle="Reglas clave"
+        [showRightButton]="false"
+      >
+        <div bmbVerticalLayout gapSize="s">
+          @for (rule of item.rules; track rule) {
+            <bmb-item-default
+              bmbVerticalLayoutItem
+              icon="check_circle"
+              [label]="rule"
+            />
+          }
+          @if (item.referenceUrl) {
+            <div bmbVerticalLayoutItem>
+              <bmb-text-link
+                textLink="Ver el patrón completo en Bamboo"
+                [link]="item.referenceUrl"
+                target="_blank"
+              />
+            </div>
+          }
+        </div>
+      </bmb-home-card>
+
+      @for (example of item.examples; track example.id) {
+        <bmb-divider bmbVerticalLayoutItem />
+        <bmb-title-content
+          bmbVerticalLayoutItem
+          [componentTitle]="example.title"
+          [subtitle]="example.description"
+          [transparentBgC]="true"
+        />
+
+        @if (example.preview === 'fullscreen') {
+          <bmb-home-card
             bmbVerticalLayoutItem
-            [appearance]="feedback.appearance"
-            [description]="feedback.message"
-          />
+            componentTitle="Vista previa en pantalla completa"
+            icon="open_in_new"
+            bgIconAppearance="blue-primary"
+            [showRightButton]="false"
+          >
+            <div bmbVerticalLayout gapSize="m">
+              <bmb-simple-text
+                bmbVerticalLayoutItem
+                text="Este ejemplo incluye su propio header y sidebar, por eso se abre en una pestaña nueva."
+              />
+              <div bmbVerticalLayoutItem>
+                <bmb-text-link
+                  textLink="Abrir ejemplo"
+                  [link]="previewUrl(example)"
+                  target="_blank"
+                  icon="open_in_new"
+                />
+              </div>
+            </div>
+          </bmb-home-card>
+        } @else {
+          <div bmbVerticalLayoutItem>
+            <div
+              bmbVerticalLayout
+              alignItems="stretch"
+              [layoutHeight]="exampleHeight(example)"
+            >
+              <ng-container *ngComponentOutlet="example.component" />
+            </div>
+          </div>
+        }
+
+        <div bmbVerticalLayoutItem>
+          <div bmbLayout margin="none" gapSize="m" [flow]="primaryOnRight">
+            <button
+              type="button"
+              bmbButton
+              appearance="primary"
+              icon="download"
+              [isMobile]="true"
+              (click)="downloadCode(example)"
+            >
+              Descargar código
+            </button>
+            <button
+              type="button"
+              bmbButton
+              appearance="secondary-outlined"
+              icon="content_copy"
+              [isMobile]="true"
+              (click)="copyCode(example)"
+            >
+              Copiar código
+            </button>
+          </div>
+        </div>
+
+        @if (feedback(); as feedback) {
+          @if (feedback.exampleId === example.id) {
+            <bmb-toast
+              bmbVerticalLayoutItem
+              [appearance]="feedback.appearance"
+              [description]="feedback.message"
+            />
+          }
         }
       }
-    }
-  </div>
+    </div>
+  }
 }

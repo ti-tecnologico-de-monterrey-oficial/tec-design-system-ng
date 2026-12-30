@@ -1,5 +1,6 @@
 import type { SidebarElement } from 'ui-angular';
 import {
+  GALLERY_CATEGORIES,
   GALLERY_SECTIONS,
   galleryItemUrl,
   galleryItemsBySection,
@@ -28,24 +29,11 @@ export const galleryNavigation: SidebarElement[][] = [
 export const laboratoryNavigation: SidebarElement[][] = [
   [
     { id: 1, icon: 'home', title: 'Inicio', link: '/' },
-    {
-      id: 2,
-      icon: 'widgets',
-      title: 'Componentes',
-      link: '/catalogo/componentes',
-    },
-    {
-      id: 3,
-      icon: 'dashboard_customize',
-      title: 'Organismos',
-      link: '/catalogo/organismos',
-    },
-    { id: 4, icon: 'web', title: 'Plantillas', link: '/catalogo/plantillas' },
-    {
-      id: 5,
-      icon: 'account_tree',
-      title: 'Patrones',
-      link: '/catalogo/patrones',
-    },
+    ...GALLERY_CATEGORIES.map((category, index) => ({
+      id: index + 2,
+      icon: category.icon,
+      title: category.title,
+      link: category.link,
+    })),
   ],
 ];

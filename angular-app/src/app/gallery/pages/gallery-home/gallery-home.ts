@@ -15,6 +15,7 @@ import {
   BmbVerticalLayoutDirective,
   BmbVerticalLayoutItemDirective,
 } from 'ui-angular';
+import { GALLERY_CATEGORIES } from '../../gallery-catalog';
 
 @Component({
   selector: 'app-gallery-home',
@@ -39,32 +40,7 @@ import {
 })
 export class GalleryHome {
   readonly showButtonDemo = signal(false);
-  readonly categories = [
-    {
-      title: 'Componentes',
-      icon: 'widgets',
-      description: 'Controles y elementos básicos de una interfaz.',
-      link: '/catalogo/componentes',
-    },
-    {
-      title: 'Organismos',
-      icon: 'dashboard_customize',
-      description: 'Componentes que trabajan juntos para resolver una tarea.',
-      link: '/catalogo/organismos',
-    },
-    {
-      title: 'Plantillas',
-      icon: 'web',
-      description: 'Estructuras reutilizables para organizar pantallas.',
-      link: '',
-    },
-    {
-      title: 'Patrones',
-      icon: 'account_tree',
-      description: 'Soluciones para decisiones de diseño recurrentes.',
-      link: '/catalogo/patrones',
-    },
-  ];
+  readonly categories = GALLERY_CATEGORIES;
   readonly examples = [
     {
       title: 'Observa',
