@@ -1,14 +1,85 @@
-<div class="bmb_template-single-home-card">
-  <bmb-top-bar
-    [userInformation]="userInformation"
-    lang="es"
-    [mitec]="true"
-    appName="Bamboo"
-    appSubTitle="Galería"
-  />
-  <main class="bmb_template-single-home-card-main">
-    <bmb-theme [showControls]="false" initialTheme="dark" />
-    <router-outlet />
-  </main>
-  <bmb-sidebar [elements]="navigation" componentTitle="Galería" />
+<div class="bmb_template-margin-for-sidebar">
+  <bmb-card type="transparent" margin="none" borderRadius="l">
+    <bmb-card-content padding="l">
+      <div bmbVerticalLayout gapSize="m" layoutHeight="calc(100dvh - 82px)">
+        <header bmbVerticalLayoutItem role="banner">
+          <bmb-card margin="none">
+            <bmb-card-content padding="m">
+              <div bmbLayout margin="none" gapSize="m" alignItems="center">
+                <div bmbLayoutItem [colSm]="4" [colLg]="4">
+                  <bmb-simple-text text="Bamboo Lab" [size]="5" />
+                </div>
+                <div bmbLayoutItem [colSm]="4" [colLg]="8">
+                  <div bmbLayout margin="none" gapSize="m" alignItems="center">
+                    <search bmbLayoutItem [colSm]="4" [colLg]="8">
+                      <div
+                        bmbLayout
+                        margin="none"
+                        gapSize="s"
+                        alignItems="center"
+                      >
+                        <div bmbLayoutItem [colSm]="3" [colLg]="9">
+                          <label
+                            for="laboratory-search"
+                            class="cdk-visually-hidden"
+                            >Buscar recursos</label
+                          >
+                          <bmb-search-input
+                            inputId="laboratory-search"
+                            name="Buscar recursos"
+                            placeholder="Buscar componentes, patrones y más"
+                            [data]="searchSuggestions"
+                            (onValueChange)="search($event)"
+                            (onClearField)="search('')"
+                          />
+                        </div>
+                        <div bmbLayoutItem [colSm]="1" [colLg]="3">
+                          <button
+                            bmbButton
+                            type="button"
+                            appearance="secondary-outlined"
+                            size="small"
+                            (click)="search()"
+                          >
+                            Buscar
+                          </button>
+                        </div>
+                      </div>
+                    </search>
+                    <div bmbLayoutItem [colSm]="4" [colLg]="4">
+                      <div
+                        bmbLayout
+                        margin="none"
+                        gapSize="s"
+                        alignItems="center"
+                      >
+                        <label
+                          for="laboratory-dark-theme"
+                          class="font-regular-4"
+                        >
+                          Tema oscuro
+                        </label>
+                        <bmb-switch
+                          inputId="laboratory-dark-theme"
+                          name="laboratory-dark-theme"
+                          ariaLabel="Tema oscuro"
+                          [isChecked]="themeService.theme() === 'dark'"
+                          (change)="setDarkTheme($event)"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </bmb-card-content>
+          </bmb-card>
+        </header>
+        <bmb-divider bmbVerticalLayoutItem />
+        <main bmbVerticalLayoutItem [rowGrow]="1">
+          <router-outlet />
+        </main>
+      </div>
+    </bmb-card-content>
+  </bmb-card>
+  <bmb-sidebar [elements]="navigation" componentTitle="Catálogo Bamboo" />
 </div>

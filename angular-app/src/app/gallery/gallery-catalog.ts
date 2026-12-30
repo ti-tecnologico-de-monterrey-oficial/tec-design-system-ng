@@ -25,6 +25,50 @@ import quickViewEstadoVacioSource from './examples/patrones/quick-view-estado-va
 
 export type GallerySectionId = 'organismos' | 'patrones';
 
+export interface GalleryCategory {
+  id: GallerySectionId | 'componentes' | 'plantillas';
+  title: string;
+  indexTitle: string;
+  description: string;
+  icon: string;
+  link: string;
+}
+
+export const GALLERY_CATEGORIES: GalleryCategory[] = [
+  {
+    id: 'componentes',
+    title: 'Componentes',
+    indexTitle: 'Índice de componentes',
+    icon: 'widgets',
+    description: 'Controles y elementos básicos de una interfaz.',
+    link: '/catalogo/componentes',
+  },
+  {
+    id: 'organismos',
+    title: 'Organismos',
+    indexTitle: 'Índice de organismos',
+    icon: 'dashboard_customize',
+    description: 'Componentes que trabajan juntos para resolver una tarea.',
+    link: '/catalogo/organismos',
+  },
+  {
+    id: 'plantillas',
+    title: 'Plantillas',
+    indexTitle: 'Plantillas',
+    icon: 'web',
+    description: 'Estructuras reutilizables para organizar pantallas.',
+    link: '/catalogo/plantillas',
+  },
+  {
+    id: 'patrones',
+    title: 'Patrones',
+    indexTitle: 'Índice de patrones',
+    icon: 'account_tree',
+    description: 'Soluciones para decisiones de diseño recurrentes.',
+    link: '/catalogo/patrones',
+  },
+];
+
 export interface GallerySection {
   id: GallerySectionId;
   title: string;
@@ -54,8 +98,76 @@ export interface GalleryItem {
   color: IBmbColor;
   rules: string[];
   referenceUrl?: string;
+  group?: string;
+  indexTitle?: string;
   examples: GalleryExample[];
 }
+
+export interface GallerySearchItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  section: string;
+  label: string;
+  link: string;
+  keywords?: string;
+  group?: string;
+  indexTitle?: string;
+}
+
+export const GALLERY_COMPONENTS: GallerySearchItem[] = [
+  {
+    id: 'button',
+    group: 'Button',
+    title: 'Button',
+    description: 'Ejecuta una acción, como guardar o continuar.',
+    icon: 'buttons_alt',
+    section: 'componentes',
+    label: 'Componente · Button · Button',
+    link: 'https://develop--65c3b4d1f966b98bb1f4e774.chromatic.com/?path=/docs/components-buttons-button--documentation',
+  },
+  {
+    id: 'button-group',
+    group: 'Button',
+    title: 'Button group',
+    description: 'Agrupa acciones relacionadas en un mismo conjunto.',
+    icon: 'view_column',
+    section: 'componentes',
+    label: 'Componente · Button · Button group',
+    link: 'https://develop--65c3b4d1f966b98bb1f4e774.chromatic.com/?path=/docs/components-buttons-button-group--documentation',
+  },
+  {
+    id: 'button-icon',
+    group: 'Button',
+    title: 'Button icon',
+    description: 'Ejecuta una acción con un icono en lugar de texto.',
+    icon: 'touch_app',
+    section: 'componentes',
+    label: 'Componente · Button · Button icon',
+    link: '/reserva-salas/pages/buttons/button-icon',
+  },
+  {
+    id: 'card-button',
+    group: 'Button',
+    title: 'Card button',
+    description: 'Abre un destino o contenido a partir de una tarjeta.',
+    icon: 'space_dashboard',
+    section: 'componentes',
+    label: 'Componente · Button · Card button',
+    link: '/reserva-salas/pages/buttons/card-button',
+  },
+  {
+    id: 'container-button',
+    group: 'Button',
+    title: 'Container button',
+    description: 'Presenta un acceso con título y contexto en una fila.',
+    icon: 'view_agenda',
+    section: 'componentes',
+    label: 'Componente · Button · Container button',
+    link: '/reserva-salas/pages/buttons/container-button-default',
+  },
+];
 
 export const GALLERY_SECTIONS: GallerySection[] = [
   {
@@ -132,7 +244,26 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     ],
   },
   {
+    slug: 'alineacion-contenido-tablas',
+    section: 'patrones',
+    title: 'Alineación de contenido de tablas',
+    description:
+      'Alinea cada columna según el tipo de dato, incluido su encabezado.',
+    icon: 'table_chart',
+    color: 'blue-primary',
+    referenceUrl:
+      'https://develop--65c3b4d1f966b98bb1f4e774.chromatic.com/?path=/docs/components-containers-table--documentation',
+    group: 'Tablas',
+    rules: [
+      'Texto, identificadores y fechas a la izquierda; cantidades y montos a la derecha.',
+      'Centra los controles gráficos y coloca las acciones al final.',
+      'Conserva estas reglas al ordenar, filtrar o desplazar la tabla, también en móvil.',
+    ],
+    examples: [],
+  },
+  {
     slug: 'botones-y-ctas',
+    group: 'Botones',
     section: 'patrones',
     title: 'Botones y CTAs',
     description:
@@ -173,6 +304,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     slug: 'navegacion-contextual',
+    group: 'Navegación',
     section: 'patrones',
     title: 'Navegación contextual',
     description:
@@ -216,6 +348,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     slug: 'navegacion-stand-alone',
+    group: 'Navegación',
     section: 'patrones',
     title: 'Navegación en sitios stand alone',
     description:
@@ -245,6 +378,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     slug: 'quick-view-bento',
+    group: 'Quick view',
     section: 'patrones',
     title: 'Quick view (Bento)',
     description:
@@ -283,7 +417,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     ],
   },
   {
-    slug: 'button-icons-en-headers',
+    slug: 'acciones-secundarias-tablas',
+    group: 'Tablas',
+    indexTitle: 'Acciones secundarias en tablas',
     section: 'patrones',
     title: 'Button icons en headers',
     description:
@@ -327,6 +463,22 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 export function galleryItemUrl(item: GalleryItem): string {
   return `/${item.section}/${item.slug}`;
 }
+
+export const GALLERY_SEARCH_ITEMS: GallerySearchItem[] = [
+  ...GALLERY_COMPONENTS,
+  ...GALLERY_ITEMS.map((item) => ({
+    id: `${item.section}-${item.slug}`,
+    title: item.title,
+    description: item.description,
+    keywords: item.rules.join(' '),
+    group: item.group,
+    indexTitle: item.indexTitle,
+    icon: item.icon,
+    section: item.section,
+    label: `${item.section === 'patrones' ? 'Patrón' : 'Organismo'} · ${item.title}`,
+    link: galleryItemUrl(item),
+  })),
+];
 
 export function galleryItemsBySection(
   section: GallerySectionId,

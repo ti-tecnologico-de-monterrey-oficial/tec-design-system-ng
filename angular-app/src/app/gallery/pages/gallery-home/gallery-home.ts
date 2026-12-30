@@ -1,25 +1,29 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
-  BmbContainerButtonComponent,
+  BmbBoxIconComponent,
+  BmbCardComponent,
+  BmbCardContentComponent,
   BmbLayoutDirective,
   BmbLayoutItemDirective,
-  BmbTitleContentComponent,
+  BmbSimpleTextComponent,
+  BmbTagComponent,
+  BmbTextLinkComponent,
   BmbVerticalLayoutDirective,
   BmbVerticalLayoutItemDirective,
 } from 'ui-angular';
-import {
-  GALLERY_SECTIONS,
-  galleryItemUrl,
-  galleryItemsBySection,
-} from '../../gallery-catalog';
+import { GALLERY_CATEGORIES } from '../../gallery-catalog';
 
 @Component({
   selector: 'app-gallery-home',
   imports: [
-    BmbContainerButtonComponent,
+    BmbBoxIconComponent,
+    BmbCardComponent,
+    BmbCardContentComponent,
     BmbLayoutDirective,
     BmbLayoutItemDirective,
-    BmbTitleContentComponent,
+    BmbSimpleTextComponent,
+    BmbTagComponent,
+    BmbTextLinkComponent,
     BmbVerticalLayoutDirective,
     BmbVerticalLayoutItemDirective,
   ],
@@ -27,10 +31,27 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryHome {
-  readonly sections = GALLERY_SECTIONS.map((section) => ({
-    ...section,
-    items: galleryItemsBySection(section.id),
-  }));
-
-  readonly itemUrl = galleryItemUrl;
+  readonly categories = GALLERY_CATEGORIES;
+  readonly examples = [
+    {
+      title: 'Observa',
+      icon: 'visibility',
+      description: 'Identifica la regla en una tabla con datos de ejemplo.',
+    },
+    {
+      title: 'Compara',
+      icon: 'compare_arrows',
+      description: 'Contrasta la solución recomendada con un error común.',
+    },
+    {
+      title: 'Practica',
+      icon: 'task_alt',
+      description: 'Responde una pregunta y lleva la regla a tu próxima tabla.',
+    },
+    {
+      title: 'Consulta',
+      icon: 'manage_search',
+      description: 'Realiza búsquedas',
+    },
+  ];
 }
