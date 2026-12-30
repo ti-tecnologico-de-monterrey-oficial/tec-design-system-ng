@@ -436,8 +436,42 @@ test('laboratorio: opens the table pattern from the native accordion index', asy
     .click();
   await expect(page).toHaveURL(/\/patrones\/button-icons-en-headers$/);
   await expect(
-    page.getByRole('heading', { name: 'Button icons en headers', exact: true }),
+    page.getByRole('heading', {
+      name: 'Acciones secundarias en tablas',
+      level: 1,
+      exact: true,
+    }),
   ).toBeVisible();
+});
+
+test('laboratorio: secondary table actions are named, edit and group in a menu', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1148 });
+  await page.goto('/patrones/button-icons-en-headers');
+  const main = page.getByRole('main');
+  const preview = main.getByRole('region', { name: 'Vista previa' });
+  await expect(preview.getByRole('row')).toHaveCount(4);
+  const edit = preview.getByRole('button', {
+    name: 'Editar Inventario de materiales',
+  });
+  await edit.focus();
+  await edit.press('Enter');
+  const field = main.getByRole('textbox', { name: 'Documento *' });
+  await expect(field).toHaveValue('Inventario de materiales');
+  await field.fill('Inventario general');
+  await main.getByRole('button', { name: 'Aplicar cambios' }).click();
+  await expect(
+    preview.getByRole('cell', { name: 'Inventario general' }).first(),
+  ).toBeVisible();
+  await main.getByRole('button', { name: 'Restablecer' }).click();
+  await expect(
+    preview.getByRole('cell', { name: 'Guía del laboratorio' }).first(),
+  ).toBeVisible();
+  await expect(
+    main.getByRole('heading', { name: 'Acciones agrupadas', level: 3 }),
+  ).toBeVisible();
+  await expect(main.getByText('EVITA ESTO')).toBeVisible();
 });
 
 test('laboratorio: edits table amounts without losing identifiers, alignment or selection', async ({

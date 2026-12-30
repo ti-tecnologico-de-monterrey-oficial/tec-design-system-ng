@@ -30,51 +30,49 @@
       <div bmbVerticalLayoutItem>
         <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
           @for (category of categories; track category.title) {
-            <bmb-card bmbLayoutItem [colSm]="4" [colLg]="3" margin="none">
-              <bmb-card-content padding="m">
-                <div bmbVerticalLayout gapSize="s">
-                  <div bmbVerticalLayoutItem>
-                    <div
-                      bmbLayout
-                      margin="none"
-                      gapSize="s"
-                      alignItems="center"
-                      [avoidRowWrap]="true"
-                    >
-                      <bmb-box-icon
-                        [iconName]="category.icon"
-                        boxColor="blue-primary"
-                        boxSize="small"
-                        aria-hidden="true"
-                      />
-                      <h3 class="font-bold-5">{{ category.title }}</h3>
-                    </div>
-                  </div>
-                  <bmb-simple-text
-                    bmbVerticalLayoutItem
-                    [text]="category.description"
-                    [size]="3"
-                  />
-                  <div bmbVerticalLayoutItem>
-                    @if (
-                      category.id === 'componentes' ||
-                      category.id === 'plantillas'
-                    ) {
-                      <bmb-tag text="Próximamente" />
-                    } @else {
-                      <bmb-text-link
-                        [textLink]="
-                          'Ver ' + category.title.toLocaleLowerCase('es') + '.'
-                        "
-                        icon=""
-                        [link]="category.link"
-                        target="_self"
-                      />
-                    }
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="3" margin="none">
+            <bmb-card-content padding="m">
+              <div bmbVerticalLayout gapSize="s">
+                <div bmbVerticalLayoutItem>
+                  <div
+                    bmbLayout
+                    margin="none"
+                    gapSize="s"
+                    alignItems="center"
+                    [avoidRowWrap]="true"
+                  >
+                    <bmb-box-icon
+                      [iconName]="category.icon"
+                      boxColor="blue-primary"
+                      boxSize="small"
+                      aria-hidden="true"
+                    />
+                    <h3 class="font-bold-5">{{ category.title }}</h3>
                   </div>
                 </div>
-              </bmb-card-content>
-            </bmb-card>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  [text]="category.description"
+                  [size]="3"
+                />
+                <div bmbVerticalLayoutItem>
+                  @if ( category.id === 'componentes' || category.id ===
+                  'plantillas' ) {
+                  <bmb-tag text="Próximamente" />
+                  } @else {
+                  <bmb-text-link
+                    [textLink]="
+                          'Ver ' + category.title.toLocaleLowerCase('es') + '.'
+                        "
+                    icon=""
+                    [link]="category.link"
+                    target="_self"
+                  />
+                  }
+                </div>
+              </div>
+            </bmb-card-content>
+          </bmb-card>
           }
         </div>
       </div>
@@ -94,43 +92,35 @@
       <div bmbVerticalLayoutItem>
         <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
           @for (example of examples; track example.title) {
-            <bmb-card bmbLayoutItem [colSm]="4" [colLg]="3" margin="none">
-              <bmb-card-content padding="m">
-                <div bmbVerticalLayout gapSize="s">
-                  <div bmbVerticalLayoutItem>
-                    <div
-                      bmbLayout
-                      margin="none"
-                      gapSize="s"
-                      alignItems="center"
-                      [avoidRowWrap]="true"
-                    >
-                      <bmb-box-icon
-                        [iconName]="example.icon"
-                        boxColor="blue-primary"
-                        boxSize="small"
-                        aria-hidden="true"
-                      />
-                      @if (example.link) {
-                        <bmb-text-link
-                          [textLink]="example.title"
-                          icon=""
-                          [link]="example.link"
-                          target="_self"
-                        />
-                      } @else {
-                        <h3 class="font-bold-5">{{ example.title }}</h3>
-                      }
-                    </div>
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="3" margin="none">
+            <bmb-card-content padding="m">
+              <div bmbVerticalLayout gapSize="s">
+                <div bmbVerticalLayoutItem>
+                  <div
+                    bmbLayout
+                    margin="none"
+                    gapSize="s"
+                    alignItems="center"
+                    [avoidRowWrap]="true"
+                  >
+                    <bmb-box-icon
+                      [iconName]="example.icon"
+                      boxColor="blue-primary"
+                      boxSize="small"
+                      aria-hidden="true"
+                    />
+
+                    <h3 class="font-bold-5">{{ example.title }}</h3>
                   </div>
-                  <bmb-simple-text
-                    bmbVerticalLayoutItem
-                    [text]="example.description"
-                    [size]="3"
-                  />
                 </div>
-              </bmb-card-content>
-            </bmb-card>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  [text]="example.description"
+                  [size]="3"
+                />
+              </div>
+            </bmb-card-content>
+          </bmb-card>
           }
         </div>
       </div>

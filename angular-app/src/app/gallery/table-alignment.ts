@@ -35,6 +35,12 @@ export const ENROLLMENT_SAMPLES = [
   { enrollment: '008517', amount: 980.5 },
 ];
 
+export const DOCUMENT_SAMPLES = [
+  { name: 'Guía del laboratorio', folio: '00127', date: '03 dic 2026' },
+  { name: 'Inventario de materiales', folio: '01402', date: '05 dic 2026' },
+  { name: 'Reporte mensual', folio: '03091', date: '09 dic 2026' },
+];
+
 const currency = new Intl.NumberFormat('es-MX', {
   style: 'currency',
   currency: 'MXN',

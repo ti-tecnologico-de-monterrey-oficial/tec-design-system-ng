@@ -52,7 +52,6 @@ export class GalleryHome {
       title: 'Consulta',
       icon: 'manage_search',
       description: 'Realiza búsquedas',
-      link: '/buscar',
     },
   ];
 }
