@@ -120,6 +120,19 @@ describe('BmbActionIcon', () => {
     },
   );
 
+  it.each([
+    'HTTPS://tec.mx',
+    '//tec.mx',
+    '  https://tec.mx  ',
+    'MAILTO:a@tec.mx',
+  ])('preserves external navigation attributes for %s', (link) => {
+    render(<BmbActionIcon icon="bmb_android" link={link} target="_self" />);
+    const anchor = screen.getByRole('link');
+    expect(anchor.getAttribute('href')).toBe(link);
+    expect(anchor.getAttribute('target')).toBe('_self');
+    expect(anchor.getAttribute('rel')).toBe('noopener noreferrer');
+  });
+
   it('uses exact internal links and secure external links', () => {
     const { rerender } = render(
       <BmbActionIcon icon="bmb_android" link="/" testId="internal" />,
@@ -160,6 +173,14 @@ describe('BmbActionIcon', () => {
     expect(screen.getByText('3')).toBeTruthy();
     fireEvent.click(button);
     expect(change).not.toHaveBeenCalled();
+  });
+  it('blocks disabled internal links and unsupported protocols', () => {
+    const { rerender } = render(
+      <BmbActionIcon icon="bmb_android" link="/" disabled />,
+    );
+    expect(screen.getByRole('link').hasAttribute('href')).toBe(false);
+    rerender(<BmbActionIcon icon="bmb_android" link="data:text/plain,hello" />);
+    expect(screen.getByRole('link').hasAttribute('href')).toBe(false);
   });
   afterEach(() => {
     globalThis.fetch = original;

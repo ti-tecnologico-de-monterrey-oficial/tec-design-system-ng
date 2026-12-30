@@ -1,5 +1,6 @@
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import {
+  isAllowedLink,
   isButton,
   isButtonExternalLink,
 } from '../../_shared/logic/components/check-external-link-button';
@@ -33,7 +34,8 @@ export function BmbCheckExternalLinkButton({
   buttonKeyPress,
   children,
 }: Readonly<BmbCheckExternalLinkButtonProps>) {
-  const external = isButtonExternalLink(link);
+  const enabled = !disabled && Boolean(link) && isAllowedLink(link);
+  const external = enabled && isButtonExternalLink(link);
 
   return (
     <span className="bmb_check-external-link-button">
@@ -68,7 +70,9 @@ export function BmbCheckExternalLinkButton({
           aria-label={linkLabel}
           id={idElement}
           className={elementClass}
-          href={link}
+          href={enabled ? link : undefined}
+          role={enabled ? undefined : 'link'}
+          aria-disabled={enabled ? undefined : true}
           target={external ? target || '_blank' : undefined}
           rel={external ? 'noopener noreferrer' : undefined}
         >

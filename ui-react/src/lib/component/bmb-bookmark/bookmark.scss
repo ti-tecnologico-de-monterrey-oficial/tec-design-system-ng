@@ -17,6 +17,7 @@
     width: 24px;
     height: 24px;
     background-color: currentColor;
-    mask: url('@material-symbols/svg-400/rounded/bookmark-fill.svg') center / contain no-repeat;
+    mask: url('/assets/icons/material-rounded/bookmark-fill.svg') center /
+      contain no-repeat;
   }
 }

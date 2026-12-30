@@ -11,14 +11,9 @@ export const hasTextOverflow = (
     element.scrollHeight > element.clientHeight);
 
 export const isExternalLink = (link: string): boolean => {
-  return (
-    link.startsWith('http://') ||
-    link.startsWith('https://') ||
-    link.startsWith('#') ||
-    link.startsWith('tel:') ||
-    link.startsWith('mailto:') ||
-    link.startsWith('app:')
-  );
+  // Match URL parsing for whitespace, scheme casing and network-path references.
+  const normalized = link.trim().replace(/[\t\n\r]/g, '');
+  return /^(?:https?:|mailto:|tel:|app:|#|[\\/]{2})/i.test(normalized);
 };
 
 export const orderDayNames = (
