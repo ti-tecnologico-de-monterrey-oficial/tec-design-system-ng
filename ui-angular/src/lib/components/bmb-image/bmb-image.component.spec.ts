@@ -37,6 +37,35 @@ describe('BmbImageComponent', () => {
     expect(host.querySelector('bmb-simple-text')).toBeNull();
   });
 
+  it('renders caption markup as plain text and hides duplicate text from assistive technology', () => {
+    const text = '<strong>Fresh fruit</strong>';
+    componentRef.setInput('alt', text);
+    componentRef.setInput('showCaption', true);
+    fixture.detectChanges();
+    const caption = fixture.nativeElement.querySelector('.bmb_image-caption');
+    expect(caption.textContent.trim()).toBe(text);
+    expect(caption.querySelector('strong')).toBeNull();
+    expect(caption.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('updates the caption with the slide and removes the overlay when disabled', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const caption = () => host.querySelector('.bmb_image-caption');
+    componentRef.setInput('images', [
+      { src: 'one.jpg', alt: 'One' },
+      { src: 'two.jpg', alt: 'Two' },
+    ]);
+    componentRef.setInput('showCaption', true);
+    fixture.detectChanges();
+    expect(caption()?.textContent?.trim()).toBe('One');
+    component.next();
+    fixture.detectChanges();
+    expect(caption()?.textContent?.trim()).toBe('Two');
+    componentRef.setInput('showCaption', false);
+    fixture.detectChanges();
+    expect(caption()).toBeNull();
+  });
+
   it('should have default values for inputs', () => {
     expect(component.src()).toBe('');
     expect(component.mobileSrc()).toBeUndefined();

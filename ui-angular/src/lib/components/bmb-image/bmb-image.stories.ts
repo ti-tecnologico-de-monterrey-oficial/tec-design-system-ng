@@ -104,7 +104,8 @@ ${getBasicExampleBlock('BmbImageComponent')}
     alt: DBmbImageParamDesc.alt,
     showCaption: {
       control: 'boolean',
-      description: 'Displays the active image alt text over the image.',
+      description:
+        'Shows the active image’s alt text at the lower left over a gradient. Blank text hides the caption and gradient.',
       table: {
         defaultValue: { summary: 'false' },
         type: { summary: 'boolean' },
@@ -212,13 +213,22 @@ ${getBasicExampleBlock('BmbImageComponent')}
     enableCursorPointer: false,
     hasBackdrop: false,
     testId: 'bmb-image',
-    showCaption: false
+    showCaption: false,
   },
 } as Meta<typeof BmbImageComponent>;
 
 type Story = StoryObj<BmbImageComponent>;
 
 export const Default: Story = {};
+
+export const WithCaption: Story = {
+  args: {
+    showCaption: true,
+    alt: 'Fresh fruit',
+    mobileSrc: undefined,
+    ratio: '4 / 3',
+  },
+};
 
 export const Carousel: Story = {
   name: 'Carousel',
