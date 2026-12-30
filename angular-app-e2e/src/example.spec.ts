@@ -434,7 +434,7 @@ test('laboratorio: opens the table pattern from the native accordion index', asy
       exact: true,
     })
     .click();
-  await expect(page).toHaveURL(/\/patrones\/button-icons-en-headers$/);
+  await expect(page).toHaveURL(/\/patrones\/acciones-secundarias-tablas$/);
   await expect(
     page.getByRole('heading', {
       name: 'Acciones secundarias en tablas',
@@ -448,7 +448,7 @@ test('laboratorio: secondary table actions are named, edit and group in a menu',
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1148 });
-  await page.goto('/patrones/button-icons-en-headers');
+  await page.goto('/patrones/acciones-secundarias-tablas');
   const main = page.getByRole('main');
   const preview = main.getByRole('region', { name: 'Vista previa' });
   await expect(preview.getByRole('row')).toHaveCount(4);

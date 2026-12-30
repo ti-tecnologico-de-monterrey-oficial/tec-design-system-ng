@@ -35,6 +35,14 @@ export const galleryRoutes: Routes = [
       ),
   },
   {
+    path: 'patrones/acciones-secundarias-tablas',
+    title: 'Acciones secundarias en tablas | Laboratorio Bamboo',
+    loadComponent: () =>
+      import('./pages/gallery-table-actions/gallery-table-actions').then(
+        (m) => m.GalleryTableActionsPage,
+      ),
+  },
+  {
     path: ':section/:slug',
     title: (route: ActivatedRouteSnapshot) =>
       `${findGalleryItem(route.paramMap.get('section') ?? '', route.paramMap.get('slug') ?? '')?.title ?? 'Recurso no disponible'} | Laboratorio Bamboo`,

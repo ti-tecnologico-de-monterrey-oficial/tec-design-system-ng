@@ -417,7 +417,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     ],
   },
   {
-    slug: 'button-icons-en-headers',
+    slug: 'acciones-secundarias-tablas',
     group: 'Tablas',
     indexTitle: 'Acciones secundarias en tablas',
     section: 'patrones',

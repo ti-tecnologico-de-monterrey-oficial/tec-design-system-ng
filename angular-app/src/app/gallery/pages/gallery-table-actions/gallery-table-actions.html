@@ -1,0 +1,364 @@
+@if (item(); as item) {
+  <ng-template #actionsHeader let-column="column">
+    <div bmbLayout margin="none" justify="end">{{ column.label }}</div>
+  </ng-template>
+  <ng-template #actionsCell let-row="row">
+    @let index = documents().indexOf(row);
+    <div bmbLayout margin="none" justify="end" gapSize="xs">
+      <bmb-tooltip text="Editar">
+        <button
+          bmbButton
+          type="button"
+          appearance="transparent"
+          size="micro"
+          icon="edit"
+          [iconSize]="20"
+          [attr.aria-label]="'Editar ' + row.name"
+          (click)="editDocument(index)"
+        ></button>
+      </bmb-tooltip>
+      <bmb-tooltip text="Descargar">
+        <button
+          bmbButton
+          type="button"
+          appearance="transparent"
+          size="micro"
+          icon="download"
+          [iconSize]="20"
+          [attr.aria-label]="'Descargar ' + row.name"
+          (click)="downloadDocument(index)"
+        ></button>
+      </bmb-tooltip>
+    </div>
+  </ng-template>
+
+  <div bmbVerticalLayout gapSize="m">
+    <bmb-card bmbVerticalLayoutItem margin="none">
+      <bmb-card-content padding="m">
+        <div bmbLayout margin="none" alignItems="center" gapSize="m">
+          <div bmbLayoutItem [colSm]="4" [colLg]="6">
+            <div bmbVerticalLayout gapSize="s">
+              <bmb-tag bmbVerticalLayoutItem text="Patrón" />
+              <h1 bmbVerticalLayoutItem class="font-regular-5">
+                {{ item.indexTitle }}
+              </h1>
+              <bmb-simple-text
+                bmbVerticalLayoutItem
+                text="Coloca las acciones de fila al final, sin competir con los datos."
+                [size]="3"
+              />
+            </div>
+          </div>
+          <div bmbLayoutItem [colSm]="4" [colLg]="6">
+            <div
+              bmbLayout
+              margin="none"
+              justify="end"
+              gapSize="m"
+              alignItems="center"
+            >
+              @if (item.referenceUrl; as referenceUrl) {
+                <bmb-text-link
+                  textLink="Ver documentación oficial"
+                  icon=""
+                  [link]="referenceUrl"
+                  target="_blank"
+                />
+              }
+              <button
+                bmbButton
+                type="button"
+                appearance="secondary-outlined"
+                size="small"
+                (click)="downloadPatternSource()"
+              >
+                Descargar código fuente
+              </button>
+            </div>
+          </div>
+        </div>
+      </bmb-card-content>
+    </bmb-card>
+
+    <div bmbVerticalLayoutItem>
+      <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
+        <bmb-card bmbLayoutItem [colSm]="4" [colLg]="7" margin="none">
+          <bmb-card-content padding="m">
+            <div bmbVerticalLayout gapSize="m">
+              <h2
+                bmbVerticalLayoutItem
+                class="font-regular-5"
+                id="actions-preview-title"
+              >
+                Vista previa
+              </h2>
+              <div
+                bmbVerticalLayoutItem
+                role="region"
+                aria-labelledby="actions-preview-title"
+              >
+                <div bmbVerticalLayout gapSize="s">
+                  <h3 bmbVerticalLayoutItem class="font-bold-5">
+                    Acciones visibles
+                  </h3>
+                  <bmb-table
+                    bmbVerticalLayoutItem
+                    [columns]="documentColumns()"
+                    [data]="documents()"
+                    [config]="tableConfig"
+                    [wrap]="false"
+                  />
+                </div>
+              </div>
+              <div bmbVerticalLayoutItem>
+                <div bmbVerticalLayout gapSize="s">
+                  <h3 bmbVerticalLayoutItem class="font-bold-5">
+                    Acciones agrupadas
+                  </h3>
+                  <div bmbVerticalLayoutItem>
+                    <bmb-dropdown-menu
+                      icon="more_horiz"
+                      [items]="groupedActions"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </bmb-card-content>
+        </bmb-card>
+        <bmb-card bmbLayoutItem [colSm]="4" [colLg]="5" margin="none">
+          <bmb-card-content padding="m">
+            <div bmbVerticalLayout gapSize="s">
+              <h2 bmbVerticalLayoutItem class="font-regular-5">
+                Editar contenido
+              </h2>
+              <bmb-simple-text
+                bmbVerticalLayoutItem
+                text="Cambia el nombre del documento de ejemplo."
+                [size]="3"
+              />
+              <bmb-input
+                bmbVerticalLayoutItem
+                label="Documento"
+                inputId="pattern-document"
+                name="pattern-document"
+                placeholder="Guía del laboratorio"
+                [control]="documentControl"
+                [showError]="documentError()"
+                errorMessage="Escribe un nombre para el documento."
+              />
+              <div bmbVerticalLayoutItem>
+                <div bmbLayout margin="none" gapSize="s">
+                  <button
+                    bmbButton
+                    type="button"
+                    appearance="primary"
+                    size="small"
+                    (click)="applyDocumentName()"
+                  >
+                    Aplicar cambios
+                  </button>
+                  <button
+                    bmbButton
+                    type="button"
+                    appearance="transparent"
+                    size="small"
+                    (click)="resetDocumentName()"
+                  >
+                    Restablecer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </bmb-card-content>
+        </bmb-card>
+      </div>
+    </div>
+
+    <bmb-card bmbVerticalLayoutItem margin="none">
+      <bmb-card-content padding="m">
+        <div bmbVerticalLayout gapSize="s">
+          <h2 bmbVerticalLayoutItem class="font-regular-5">Cuándo usarlo</h2>
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            text="Mantén el mismo tamaño y color para todas las acciones de fila. Usa Tooltip si el icono no basta para entender la acción."
+            [size]="3"
+          />
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            text="Agrupa las acciones en un menú cuando ya no caben sin estorbar la lectura."
+            [size]="3"
+          />
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            text="EN MÓVIL · Prioriza la información y conserva el área táctil de los controles."
+            [size]="3"
+            weight="bold"
+          />
+        </div>
+      </bmb-card-content>
+    </bmb-card>
+
+    <div bmbVerticalLayoutItem>
+      <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
+        <bmb-card bmbLayoutItem [colSm]="4" [colLg]="6" margin="none">
+          <bmb-card-content padding="m">
+            <div bmbVerticalLayout gapSize="s">
+              <bmb-badge
+                bmbVerticalLayoutItem
+                text="RECOMENDADO"
+                appearance="semantic-success"
+              />
+              <h2 bmbVerticalLayoutItem class="font-bold-5">
+                La información conserva el protagonismo
+              </h2>
+              <div bmbVerticalLayoutItem>
+                <div
+                  bmbLayout
+                  margin="none"
+                  gapSize="s"
+                  alignItems="center"
+                  justify="spaceBetween"
+                >
+                  <bmb-simple-text text="Historial académico" [size]="3" />
+                  <div bmbLayout margin="none" gapSize="xs">
+                    <button
+                      bmbButton
+                      type="button"
+                      appearance="transparent"
+                      size="micro"
+                      icon="edit"
+                      [iconSize]="20"
+                      aria-label="Editar Historial académico"
+                    ></button>
+                    <button
+                      bmbButton
+                      type="button"
+                      appearance="transparent"
+                      size="micro"
+                      icon="delete"
+                      [iconSize]="20"
+                      aria-label="Eliminar Historial académico"
+                    ></button>
+                    <bmb-tooltip text="Descargar">
+                      <button
+                        bmbButton
+                        type="button"
+                        appearance="transparent"
+                        size="micro"
+                        icon="download"
+                        [iconSize]="20"
+                        aria-label="Descargar Historial académico"
+                      ></button>
+                    </bmb-tooltip>
+                  </div>
+                </div>
+              </div>
+              <bmb-simple-text
+                bmbVerticalLayoutItem
+                text="Usa un tooltip cuando el significado del icono no sea evidente."
+                [size]="3"
+              />
+            </div>
+          </bmb-card-content>
+        </bmb-card>
+        <bmb-card bmbLayoutItem [colSm]="4" [colLg]="6" margin="none">
+          <bmb-card-content padding="m">
+            <div bmbVerticalLayout gapSize="s">
+              <bmb-badge
+                bmbVerticalLayoutItem
+                text="EVITA ESTO"
+                appearance="semantic-error"
+              />
+              <h2 bmbVerticalLayoutItem class="font-bold-5">
+                El color compite con los datos
+              </h2>
+              <div bmbVerticalLayoutItem>
+                <div
+                  bmbLayout
+                  margin="none"
+                  gapSize="s"
+                  alignItems="center"
+                  justify="spaceBetween"
+                >
+                  <bmb-simple-text text="Historial académico" [size]="3" />
+                  <div bmbLayout margin="none" gapSize="xs">
+                    <button
+                      bmbButton
+                      type="button"
+                      appearance="primary"
+                      size="micro"
+                      icon="edit"
+                      [iconSize]="20"
+                      aria-label="Editar Historial académico (ejemplo incorrecto)"
+                    ></button>
+                    <button
+                      bmbButton
+                      type="button"
+                      appearance="destructive"
+                      size="micro"
+                      icon="delete"
+                      [iconSize]="20"
+                      aria-label="Eliminar Historial académico (ejemplo incorrecto)"
+                    ></button>
+                    <button
+                      bmbButton
+                      type="button"
+                      appearance="secondary-filled"
+                      size="micro"
+                      icon="download"
+                      [iconSize]="20"
+                      aria-label="Descargar Historial académico (ejemplo incorrecto)"
+                    ></button>
+                  </div>
+                </div>
+              </div>
+              <bmb-simple-text
+                bmbVerticalLayoutItem
+                text="Sin etiqueta de ayuda. No uses verde para editar, rojo para eliminar ni azul para descargar."
+                [size]="3"
+              />
+            </div>
+          </bmb-card-content>
+        </bmb-card>
+      </div>
+    </div>
+
+    <bmb-card bmbVerticalLayoutItem margin="none">
+      <bmb-card-content padding="m">
+        <div bmbLayout margin="none" gapSize="m" alignItems="center">
+          <bmb-tag text="TU TURNO" />
+          <div bmbLayoutItem [isDynamicItem]="true" [colGrow]="1">
+            <div bmbVerticalLayout gapSize="s">
+              <bmb-simple-text
+                bmbVerticalLayoutItem
+                text="¿Qué harías si tres iconos le quitan espacio al nombre del documento?"
+                [size]="3"
+                weight="bold"
+              />
+              <bmb-simple-text
+                bmbVerticalLayoutItem
+                text="Agrúpalos en un menú para que el nombre conserve su espacio."
+                [size]="3"
+              />
+            </div>
+          </div>
+        </div>
+      </bmb-card-content>
+    </bmb-card>
+    @if (feedback(); as feedback) {
+      <bmb-toast
+        bmbVerticalLayoutItem
+        role="status"
+        [appearance]="feedback.appearance"
+        [description]="feedback.message"
+      />
+    }
+    <bmb-text-link
+      bmbVerticalLayoutItem
+      textLink="Volver al índice de patrones"
+      link="/catalogo/patrones"
+      target="_self"
+    />
+  </div>
+}
