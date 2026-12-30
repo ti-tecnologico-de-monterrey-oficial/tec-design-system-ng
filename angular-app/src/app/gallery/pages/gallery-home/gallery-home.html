@@ -1,42 +1,129 @@
-<div bmbVerticalLayout gapSize="xl">
-  <bmb-title-content
-    bmbVerticalLayoutItem
-    componentTitle="Galería Bamboo"
-    subtitle="Organismos y patrones UX listos para usar en tus aplicaciones Angular."
-    icon="collections_bookmark"
-    bgIconAppearance="blue-primary"
-    titleSize="6"
-    [transparentBgC]="true"
-  />
-
-  @for (section of sections; track section.id) {
-    <div bmbVerticalLayoutItem>
-      <div bmbVerticalLayout gapSize="m">
-        <bmb-title-content
+<div bmbVerticalLayout gapSize="l">
+  <bmb-card bmbVerticalLayoutItem margin="none">
+    <bmb-card-content padding="m">
+      <div bmbVerticalLayout gapSize="s">
+        <bmb-tag bmbVerticalLayoutItem text="Bamboo Design System" />
+        <h1 bmbVerticalLayoutItem class="font-bold-6">Laboratorio Bamboo</h1>
+        <bmb-simple-text
           bmbVerticalLayoutItem
-          [componentTitle]="section.title"
-          [subtitle]="section.description"
-          [icon]="section.icon"
-          [bgIconAppearance]="section.color"
-          [transparentBgC]="true"
+          [size]="3"
+          text="Aprende con ejemplos: explora los recursos de Bamboo, prueba su contenido y consulta cómo reutilizarlos."
         />
-        <div bmbVerticalLayoutItem>
-          <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
-            @for (item of section.items; track item.slug) {
-              <div bmbLayoutItem [colSm]="4" [colLg]="6" [colXl]="4">
-                <bmb-container-button
-                  [componentTitle]="item.title"
-                  [subtitle]="item.description"
-                  [iconLeft]="item.icon"
-                  iconRight="chevron_right"
-                  [link]="itemUrl(item)"
-                  target="_self"
+      </div>
+    </bmb-card-content>
+  </bmb-card>
+
+  <section bmbVerticalLayoutItem aria-labelledby="gallery-categories-title">
+    <div bmbVerticalLayout gapSize="m">
+      <h2
+        bmbVerticalLayoutItem
+        class="font-bold-6"
+        id="gallery-categories-title"
+      >
+        Explora el catálogo por categoría
+      </h2>
+      <bmb-simple-text
+        bmbVerticalLayoutItem
+        text="Cuatro tipos de recursos, desde piezas individuales hasta flujos completos."
+        [size]="3"
+      />
+      <div bmbVerticalLayoutItem>
+        <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
+          @for (category of categories; track category.title) {
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="3" margin="none">
+            <bmb-card-content padding="m">
+              <div bmbVerticalLayout gapSize="s">
+                <div bmbVerticalLayoutItem>
+                  <div
+                    bmbLayout
+                    margin="none"
+                    gapSize="s"
+                    alignItems="center"
+                    [avoidRowWrap]="true"
+                  >
+                    <bmb-box-icon
+                      [iconName]="category.icon"
+                      boxColor="blue-primary"
+                      boxSize="small"
+                      aria-hidden="true"
+                    />
+                    <h3 class="font-bold-5">{{ category.title }}</h3>
+                  </div>
+                </div>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  [text]="category.description"
+                  [size]="3"
                 />
+                <div bmbVerticalLayoutItem>
+                  @if ( category.id === 'componentes' || category.id ===
+                  'plantillas' ) {
+                  <bmb-tag text="Próximamente" />
+                  } @else {
+                  <bmb-text-link
+                    [textLink]="
+                          'Ver ' + category.title.toLocaleLowerCase('es') + '.'
+                        "
+                    icon=""
+                    [link]="category.link"
+                    target="_self"
+                  />
+                  }
+                </div>
               </div>
-            }
-          </div>
+            </bmb-card-content>
+          </bmb-card>
+          }
         </div>
       </div>
     </div>
-  }
+  </section>
+
+  <section bmbVerticalLayoutItem aria-labelledby="gallery-examples-title">
+    <div bmbVerticalLayout gapSize="m">
+      <h2 bmbVerticalLayoutItem class="font-bold-6" id="gallery-examples-title">
+        Ejemplos para empezar
+      </h2>
+      <bmb-simple-text
+        bmbVerticalLayoutItem
+        text="Abre un ejemplo para ver en qué contexto se usa."
+        [size]="3"
+      />
+      <div bmbVerticalLayoutItem>
+        <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
+          @for (example of examples; track example.title) {
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="3" margin="none">
+            <bmb-card-content padding="m">
+              <div bmbVerticalLayout gapSize="s">
+                <div bmbVerticalLayoutItem>
+                  <div
+                    bmbLayout
+                    margin="none"
+                    gapSize="s"
+                    alignItems="center"
+                    [avoidRowWrap]="true"
+                  >
+                    <bmb-box-icon
+                      [iconName]="example.icon"
+                      boxColor="blue-primary"
+                      boxSize="small"
+                      aria-hidden="true"
+                    />
+
+                    <h3 class="font-bold-5">{{ example.title }}</h3>
+                  </div>
+                </div>
+                <bmb-simple-text
+                  bmbVerticalLayoutItem
+                  [text]="example.description"
+                  [size]="3"
+                />
+              </div>
+            </bmb-card-content>
+          </bmb-card>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
 </div>

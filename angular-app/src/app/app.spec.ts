@@ -17,9 +17,10 @@ describe('App', () => {
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
   });
 
-  it('should serve the gallery at the root, the dashboard and the playground on their own paths', () => {
+  it('should preserve the laboratory, document preview, dashboard and room reservation routes', () => {
     expect(appRoutes.map(({ path }) => path)).toEqual([
-      'sandbox',
+      'template/pdf-js',
+      'reserva-salas',
       'dashboard',
       'vista-previa/:exampleId',
       '',
