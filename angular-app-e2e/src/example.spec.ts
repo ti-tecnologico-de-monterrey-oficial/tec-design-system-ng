@@ -132,7 +132,7 @@ test('laboratorio: renders the Figma index for each sidebar category', async ({
     name: 'Navegación lateral',
   });
   for (const category of [
-    { slug: 'componentes', title: 'Componentes', count: 5 },
+    { slug: 'componentes', title: 'Componentes', count: 0 },
     { slug: 'organismos', title: 'Organismos', count: 2 },
     { slug: 'plantillas', title: 'Plantillas', count: 0 },
     { slug: 'patrones', title: 'Patrones', count: 6 },
@@ -165,10 +165,6 @@ test('laboratorio: renders the Figma index for each sidebar category', async ({
           exact: true,
         })
         .click();
-    } else if (category.slug === 'componentes') {
-      await expect(
-        page.getByRole('button', { name: 'Button', exact: true }),
-      ).toHaveAttribute('aria-expanded', 'true');
     } else {
       await expect(page.getByRole('status')).toHaveText(
         `${category.count} recursos publicados`,
@@ -179,13 +175,7 @@ test('laboratorio: renders the Figma index for each sidebar category', async ({
     });
     await expect(resources.getByRole('listitem')).toHaveCount(category.count);
     await expect(resources.locator('bmb-accordion')).toHaveCount(
-      category.slug === 'patrones'
-        ? 4
-        : category.slug === 'organismos'
-          ? 2
-          : category.slug === 'componentes'
-            ? 1
-            : 0,
+      category.slug === 'patrones' ? 4 : category.slug === 'organismos' ? 2 : 0,
     );
     await expect(
       page.getByRole('heading', {
@@ -193,7 +183,7 @@ test('laboratorio: renders the Figma index for each sidebar category', async ({
         exact: true,
       }),
     ).toHaveCount(0);
-    if (category.slug === 'plantillas') {
+    if (['componentes', 'plantillas'].includes(category.slug)) {
       await expect(
         page.getByText(
           'Próximamente: esta categoría todavía no está disponible.',
@@ -221,31 +211,51 @@ test('laboratorio: renders the Figma index for each sidebar category', async ({
   await expect(page).toHaveURL(/\/catalogo\/plantillas$/);
 });
 
-test('laboratorio: shares native accordion structure across component and organism indexes', async ({
+test('laboratorio: defers the component index without hiding global search results', async ({
   page,
 }) => {
-  await page.goto('/catalogo/componentes');
-  const buttons = page.getByRole('button', { name: 'Button', exact: true });
-  const card = page.getByRole('link', {
-    name: 'Componente · Card button',
-    exact: true,
-  });
-  await expect(buttons).toHaveAttribute('aria-expanded', 'true');
-  await buttons.click();
-  await expect(buttons).toHaveAttribute('aria-expanded', 'false');
-  await expect(card).not.toBeVisible();
-  await buttons.focus();
-  await buttons.press('Enter');
-  await expect(buttons).toHaveAttribute('aria-expanded', 'true');
+  for (const url of [
+    '/catalogo/componentes',
+    '/catalogo/componentes?q=Button',
+  ]) {
+    await page.goto(url);
+    await expect(
+      page.getByRole('heading', {
+        name: 'Índice de componentes',
+        level: 1,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        'Próximamente: esta categoría todavía no está disponible.',
+        { exact: true },
+      ),
+    ).toBeVisible();
+    const resources = page.getByRole('region', {
+      name: 'Recursos de Componentes',
+    });
+    await expect(resources.getByRole('listitem')).toHaveCount(0);
+    await expect(page.locator('bmb-accordion')).toHaveCount(0);
+    await expect(
+      page.getByRole('link', { name: 'Volver al inicio' }),
+    ).toBeVisible();
+  }
+  await page.goto('/buscar');
   await expect(
-    page.getByRole('link', {
-      name: 'Componente · Button',
-      exact: true,
-    }),
-  ).toHaveAttribute('target', '_blank');
-  await card.click();
-  await expect(page).toHaveURL(/\/reserva-salas\/pages\/buttons\/card-button$/);
+    page
+      .getByRole('region', {
+        name: 'Coincidencias del catálogo',
+      })
+      .getByRole('listitem'),
+  ).toHaveCount(5);
+  await expect(page.getByRole('link', { name: 'Ver componente.' })).toHaveCount(
+    5,
+  );
+});
 
+test('laboratorio: preserves organism accordions when visiting the pending component index', async ({
+  page,
+}) => {
   await page.goto('/catalogo/organismos');
   const calendar = page.getByRole('button', {
     name: 'Calendario',
@@ -272,7 +282,11 @@ test('laboratorio: shares native accordion structure across component and organi
   await navigation
     .getByRole('link', { name: 'Componentes', exact: true })
     .click();
-  await expect(buttons).toHaveAttribute('aria-expanded', 'true');
+  await expect(
+    page.getByText('Próximamente: esta categoría todavía no está disponible.', {
+      exact: true,
+    }),
+  ).toBeVisible();
   await navigation.hover();
   await navigation
     .getByRole('link', { name: 'Organismos', exact: true })
@@ -292,19 +306,6 @@ test('laboratorio: shares native accordion structure across component and organi
       name: 'Centro de notificaciones',
       exact: true,
       level: 2,
-    }),
-  ).toBeVisible();
-
-  await page.goto('/catalogo/componentes?q=recurso-inexistente');
-  await expect(
-    page.getByRole('heading', {
-      name: 'Índice de componentes',
-      exact: true,
-    }),
-  ).toBeVisible();
-  await expect(
-    page.getByText('No se encontraron recursos. Prueba con otra búsqueda.', {
-      exact: true,
     }),
   ).toBeVisible();
 });

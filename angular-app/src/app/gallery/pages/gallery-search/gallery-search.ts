@@ -72,7 +72,7 @@ export class GallerySearch {
       (this.category() ? 'Categoría no disponible' : 'Resultados de búsqueda'),
   );
   readonly isAccordionIndex = computed(() =>
-    ['componentes', 'organismos', 'patrones'].includes(this.category()),
+    ['organismos', 'patrones'].includes(this.category()),
   );
   private readonly isInitialSearch = computed(
     () =>
@@ -86,6 +86,7 @@ export class GallerySearch {
       (this.category() ? '' : 'Button'),
   );
   readonly results = computed(() => {
+    if (this.category() === 'componentes') return [];
     if (this.isInitialSearch()) return GALLERY_COMPONENTS;
     const query = normalizeSearch(this.query());
     return GALLERY_SEARCH_ITEMS.filter(
@@ -138,7 +139,10 @@ export class GallerySearch {
   readonly emptyMessage = computed(() => {
     if (this.category() && !this.categoryInfo())
       return 'La categoría solicitada no existe.';
-    if (this.category() === 'plantillas' && !this.query()) {
+    if (
+      this.category() === 'componentes' ||
+      (this.category() === 'plantillas' && !this.query())
+    ) {
       return 'Próximamente: esta categoría todavía no está disponible.';
     }
     return this.category() && !this.query()

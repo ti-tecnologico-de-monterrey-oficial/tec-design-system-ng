@@ -28,9 +28,7 @@
                   >
                     <bmb-text-link
                       [textLink]="
-                        (item.section === 'componentes'
-                          ? 'Componente · '
-                          : 'Ejemplo · ') + (item.indexTitle ?? item.title)
+                        'Ejemplo · ' + (item.indexTitle ?? item.title)
                       "
                       icon="arrow_forward"
                       iconPosition="left"
@@ -77,7 +75,9 @@
     <section
       bmbVerticalLayoutItem
       [attr.aria-label]="
-        category() ? 'Recursos de ' + pageTitle() : 'Coincidencias del catálogo'
+        category()
+          ? 'Recursos de ' + (categoryInfo()?.title ?? pageTitle())
+          : 'Coincidencias del catálogo'
       "
     >
       <div bmbVerticalLayout gapSize="m" role="list">
@@ -154,9 +154,11 @@
     <bmb-simple-text
       bmbVerticalLayoutItem
       [text]="
-        category()
-          ? 'El índice incluye los recursos publicados de esta categoría.'
-          : 'La búsqueda incluye los ejemplos publicados de la biblioteca.'
+        category() === 'componentes'
+          ? 'El índice de componentes se implementará próximamente.'
+          : category()
+            ? 'El índice incluye los recursos publicados de esta categoría.'
+            : 'La búsqueda incluye los ejemplos publicados de la biblioteca.'
       "
       [size]="3"
     />
