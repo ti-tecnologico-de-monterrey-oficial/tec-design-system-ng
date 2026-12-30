@@ -1,23 +1,55 @@
 import { test, expect } from '@playwright/test';
 
-test('laboratorio: serves the Figma home with Bamboo components', async ({
+test('laboratorio: keeps the home and search results on separate pages', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1440, height: 916 });
   await page.goto('/');
-
   await expect(
     page.getByRole('heading', { name: 'Laboratorio Bamboo', exact: true }),
   ).toBeVisible();
+  await expect(page).toHaveTitle('Inicio | Laboratorio Bamboo');
   await expect(
-    page.getByRole('heading', { name: 'Explora el catálogo por categoría' }),
+    page.getByRole('heading', { name: 'Resultados de búsqueda', exact: true }),
+  ).toHaveCount(0);
+
+  await page
+    .getByRole('link', { name: 'Búsqueda con resultado', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/buscar$/);
+  await expect(page).toHaveTitle('Resultados de búsqueda | Laboratorio Bamboo');
+  await expect(
+    page.getByRole('heading', { name: 'Laboratorio Bamboo', exact: true }),
+  ).toHaveCount(0);
+
+  await page
+    .getByRole('link', { name: 'Volver al inicio', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(
+    page.getByRole('heading', { name: 'Laboratorio Bamboo', exact: true }),
   ).toBeVisible();
+});
+
+test('laboratorio: serves the five Button search results from Figma', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 916 });
+  await page.goto('/buscar');
+
   await expect(
-    page.getByRole('heading', { name: 'Ejemplos para empezar' }),
+    page.getByRole('heading', { name: 'Resultados de búsqueda', exact: true }),
   ).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText(
+    '5 coincidencias para «Button»',
+  );
+  const results = page.getByRole('region', {
+    name: 'Coincidencias del catálogo',
+  });
+  await expect(results.getByRole('listitem')).toHaveCount(5);
+  await expect(results.locator('bmb-box-icon svg')).toHaveCount(5);
   await expect(
-    page.locator('bmb-tag', { hasText: 'Próximamente' }),
-  ).toHaveCount(3);
+    results.getByRole('link', { name: 'Ver componente.' }),
+  ).toHaveCount(5);
   await expect(
     page.getByRole('navigation', { name: 'Navegación lateral' }),
   ).toBeVisible();
@@ -31,7 +63,27 @@ test('laboratorio: searches resources and handles no matches', async ({
     .getByRole('textbox', { name: 'Buscar recursos', exact: true })
     .fill('NAVEGACIÓN');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
-  await expect(page.locator('bmb-container-button')).toHaveCount(2);
+  await expect(page).toHaveURL(/\/buscar\?q=/);
+  await expect(
+    page.getByRole('heading', { name: 'Resultados de búsqueda', exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page
+      .getByRole('region', { name: 'Coincidencias del catálogo' })
+      .getByRole('listitem'),
+  ).toHaveCount(2);
+
+  await page
+    .getByRole('textbox', { name: 'Buscar recursos', exact: true })
+    .fill('tooltip');
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+  await expect(
+    page.getByRole('listitem', {
+      name: 'Patrón · Button icons en headers',
+      exact: true,
+    }),
+  ).toBeVisible();
 
   await page
     .getByRole('textbox', { name: 'Buscar recursos', exact: true })
@@ -40,21 +92,37 @@ test('laboratorio: searches resources and handles no matches', async ({
   await expect(
     page.getByText('No se encontraron recursos. Prueba con otra búsqueda.'),
   ).toBeVisible();
+  await page.getByRole('button', { name: 'close', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('recursos disponibles');
+  await expect(
+    page.getByText('Organismo · Calendario', { exact: true }),
+  ).toBeVisible();
 });
 
-test('laboratorio: opens patterns and identifies the button as a demo', async ({
+test('laboratorio: reuses component demos and category navigation', async ({
   page,
 }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Ver patrones.' }).click();
-  await expect(page).toHaveURL(/\/catalogo\/patrones$/);
-  await expect(page.locator('bmb-container-button')).toHaveCount(5);
+  await page.goto('/buscar');
   await page
-    .getByRole('button', { name: 'Guardar cambios', exact: true })
+    .getByRole('listitem', {
+      name: 'Componente · Button · Card button',
+      exact: true,
+    })
+    .getByRole('link', { name: 'Ver componente.' })
     .click();
-  await expect(page.getByRole('status')).toContainText(
-    'No guarda información.',
-  );
+  await expect(page).toHaveURL(/\/reserva-salas\/pages\/buttons\/card-button$/);
+  await expect(page).toHaveTitle('Card button');
+  await page.goto('/');
+  const navigation = page.getByRole('navigation', {
+    name: 'Navegación lateral',
+  });
+  await navigation.hover();
+  await navigation.getByRole('link', { name: 'Patrones', exact: true }).click();
+  await expect(
+    page
+      .getByRole('region', { name: 'Coincidencias del catálogo' })
+      .getByRole('listitem'),
+  ).toHaveCount(5);
 });
 
 test('laboratorio: persists the selected theme and reflows on mobile', async ({
@@ -77,6 +145,13 @@ test('laboratorio: persists the selected theme and reflows on mobile', async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
     page.getByRole('heading', { name: 'Laboratorio Bamboo', exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.goto('/buscar');
+  await expect(
+    page.getByRole('heading', { name: 'Resultados de búsqueda', exact: true }),
   ).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),

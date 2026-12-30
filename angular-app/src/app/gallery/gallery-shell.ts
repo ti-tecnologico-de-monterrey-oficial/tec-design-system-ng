@@ -20,7 +20,7 @@ import {
   BmbVerticalLayoutItemDirective,
   ThemeService,
 } from 'ui-angular';
-import { GALLERY_ITEMS } from './gallery-catalog';
+import { GALLERY_SEARCH_ITEMS } from './gallery-catalog';
 import { laboratoryNavigation } from './gallery-navigation';
 
 @Component({
@@ -48,7 +48,7 @@ export class GalleryShell {
   readonly themeService = inject(ThemeService);
   readonly searchInput = viewChild.required(BmbSearchInputComponent);
   readonly navigation = laboratoryNavigation;
-  readonly searchSuggestions = GALLERY_ITEMS.map((item) => item.title);
+  readonly searchSuggestions = GALLERY_SEARCH_ITEMS.map((item) => item.title);
 
   constructor() {
     this.themeService.setInitialTheme('dark');
@@ -56,8 +56,8 @@ export class GalleryShell {
 
   search(value: string = this.searchInput().filterControl.value ?? ''): void {
     this.searchInput().closeList();
-    void this.router.navigate(['/'], {
-      queryParams: { q: value.trim() || null },
+    void this.router.navigate(['/buscar'], {
+      queryParams: { q: value.trim() },
     });
   }
 

@@ -57,6 +57,65 @@ export interface GalleryItem {
   examples: GalleryExample[];
 }
 
+export interface GallerySearchItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  section: string;
+  label: string;
+  link: string;
+  keywords?: string;
+}
+
+export const GALLERY_COMPONENTS: GallerySearchItem[] = [
+  {
+    id: 'button',
+    title: 'Button',
+    description: 'Ejecuta una acción, como guardar o continuar.',
+    icon: 'buttons_alt',
+    section: 'componentes',
+    label: 'Componente · Button · Button',
+    link: 'https://develop--65c3b4d1f966b98bb1f4e774.chromatic.com/?path=/docs/components-buttons-button--documentation',
+  },
+  {
+    id: 'button-group',
+    title: 'Button group',
+    description: 'Agrupa acciones relacionadas en un mismo conjunto.',
+    icon: 'view_column',
+    section: 'componentes',
+    label: 'Componente · Button · Button group',
+    link: 'https://develop--65c3b4d1f966b98bb1f4e774.chromatic.com/?path=/docs/components-buttons-button-group--documentation',
+  },
+  {
+    id: 'button-icon',
+    title: 'Button icon',
+    description: 'Ejecuta una acción con un icono en lugar de texto.',
+    icon: 'touch_app',
+    section: 'componentes',
+    label: 'Componente · Button · Button icon',
+    link: '/reserva-salas/pages/buttons/button-icon',
+  },
+  {
+    id: 'card-button',
+    title: 'Card button',
+    description: 'Abre un destino o contenido a partir de una tarjeta.',
+    icon: 'space_dashboard',
+    section: 'componentes',
+    label: 'Componente · Button · Card button',
+    link: '/reserva-salas/pages/buttons/card-button',
+  },
+  {
+    id: 'container-button',
+    title: 'Container button',
+    description: 'Presenta un acceso con título y contexto en una fila.',
+    icon: 'view_agenda',
+    section: 'componentes',
+    label: 'Componente · Button · Container button',
+    link: '/reserva-salas/pages/buttons/container-button-default',
+  },
+];
+
 export const GALLERY_SECTIONS: GallerySection[] = [
   {
     id: 'organismos',
@@ -327,6 +386,20 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 export function galleryItemUrl(item: GalleryItem): string {
   return `/${item.section}/${item.slug}`;
 }
+
+export const GALLERY_SEARCH_ITEMS: GallerySearchItem[] = [
+  ...GALLERY_COMPONENTS,
+  ...GALLERY_ITEMS.map((item) => ({
+    id: `${item.section}-${item.slug}`,
+    title: item.title,
+    description: item.description,
+    keywords: item.rules.join(' '),
+    icon: item.icon,
+    section: item.section,
+    label: `${item.section === 'patrones' ? 'Patrón' : 'Organismo'} · ${item.title}`,
+    link: galleryItemUrl(item),
+  })),
+];
 
 export function galleryItemsBySection(
   section: GallerySectionId,

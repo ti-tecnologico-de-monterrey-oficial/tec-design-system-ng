@@ -55,9 +55,9 @@ Puedes ver todos los componentes aqui: [Bamboo](https://develop--65c3b4d1f966b98
 
 ### Laboratorio Bamboo en Angular
 
-La pantalla inicial de `angular-app` implementa el [diseño del laboratorio](https://www.figma.com/design/P5lj8olttOndgYGfH9gHYg/Laboratorio-PPRD?node-id=119-11050) usando componentes y directivas de `ui-angular`, sin componentes ni estilos personalizados. Ejecuta `npm run dev:angular` y abre el inicio de la aplicación.
+`angular-app` separa el [inicio del laboratorio](https://www.figma.com/design/P5lj8olttOndgYGfH9gHYg/Laboratorio-PPRD?node-id=119-11050) en `/` y el [diseño de resultados de búsqueda](https://www.figma.com/design/P5lj8olttOndgYGfH9gHYg/Laboratorio-PPRD?node-id=119-11053) en `/buscar`, usando componentes y directivas de `ui-angular`, sin controles ni estilos personalizados. Ejecuta `npm run dev:angular` y abre el inicio de la aplicación.
 
-La búsqueda consulta los recursos existentes, las categorías se abren desde la navegación y el switch conserva la preferencia de tema. El botón destacado es una demostración: no persiste datos. La sidebar conserva su comportamiento nativo de expansión con hover o foco; no se fuerza la apertura permanente del diseño. Las rutas de ejemplos, dashboard y reserva de salas se mantienen.
+El inicio conserva la introducción, las categorías y los ejemplos. El buscador abre `/buscar?q=...`; `/buscar` sin parámetros muestra los cinco componentes de Button de la referencia. Las nuevas búsquedas consultan componentes y ejemplos publicados del catálogo; al limpiar el campo se muestran todos los recursos en la página de búsqueda. Los enlaces reutilizan demos locales y la documentación de Storybook. Las categorías se abren desde la navegación y el switch conserva la preferencia de tema. La sidebar conserva su comportamiento nativo de expansión con hover o foco; no se fuerza la apertura permanente del diseño. Las rutas `/buscar/:query`, de ejemplos, dashboard y reserva de salas se mantienen.
 
 Maximiza la influencia de tus proyectos al ajustarlos ágil y eficientemente a las necesidades de todas las personas.
 

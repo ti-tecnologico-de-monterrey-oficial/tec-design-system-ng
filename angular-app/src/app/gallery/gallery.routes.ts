@@ -9,16 +9,28 @@ export const galleryRoutes: Routes = [
       import('./pages/gallery-home/gallery-home').then((m) => m.GalleryHome),
   },
   {
+    path: 'buscar',
+    title: 'Resultados de búsqueda | Laboratorio Bamboo',
+    loadComponent: () =>
+      import('./pages/gallery-search/gallery-search').then(
+        (m) => m.GallerySearch,
+      ),
+  },
+  {
     path: 'catalogo/:category',
     title: 'Catálogo | Laboratorio Bamboo',
     loadComponent: () =>
-      import('./pages/gallery-home/gallery-home').then((m) => m.GalleryHome),
+      import('./pages/gallery-search/gallery-search').then(
+        (m) => m.GallerySearch,
+      ),
   },
   {
     path: 'buscar/:query',
     title: 'Búsqueda | Laboratorio Bamboo',
     loadComponent: () =>
-      import('./pages/gallery-home/gallery-home').then((m) => m.GalleryHome),
+      import('./pages/gallery-search/gallery-search').then(
+        (m) => m.GallerySearch,
+      ),
   },
   {
     path: ':section/:slug',

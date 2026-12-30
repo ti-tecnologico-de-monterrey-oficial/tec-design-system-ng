@@ -1,17 +1,8 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import {
   BmbButtonDirective,
   BmbCardComponent,
   BmbCardContentComponent,
-  BmbContainerButtonComponent,
   BmbLayoutDirective,
   BmbLayoutItemDirective,
   BmbSimpleHeaderComponent,
@@ -24,12 +15,10 @@ import {
   BmbVerticalLayoutDirective,
   BmbVerticalLayoutItemDirective,
 } from 'ui-angular';
-import { GALLERY_ITEMS, galleryItemUrl } from '../../gallery-catalog';
 
 @Component({
   selector: 'app-gallery-home',
   imports: [
-    BmbContainerButtonComponent,
     BmbButtonDirective,
     BmbCardComponent,
     BmbCardContentComponent,
@@ -49,56 +38,31 @@ import { GALLERY_ITEMS, galleryItemUrl } from '../../gallery-catalog';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryHome {
-  private readonly route = inject(ActivatedRoute);
-  private readonly queryParams = toSignal(this.route.queryParamMap, {
-    initialValue: this.route.snapshot.queryParamMap,
-  });
-  private readonly params = toSignal(this.route.paramMap, {
-    initialValue: this.route.snapshot.paramMap,
-  });
-  readonly query = computed(
-    () =>
-      (this.queryParams().get('q') ?? this.params().get('query'))?.trim() ?? '',
-  );
-  readonly category = computed(() => this.params().get('category') ?? '');
-  readonly showCatalog = computed(() => !!this.query() || !!this.category());
-  readonly results = computed(() => {
-    const query = this.query()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLocaleLowerCase('es');
-    return GALLERY_ITEMS.filter((item) => {
-      const text = `${item.title} ${item.description} ${item.rules.join(' ')}`
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLocaleLowerCase('es');
-      return (
-        (!this.category() || item.section === this.category()) &&
-        text.includes(query)
-      );
-    });
-  });
   readonly showButtonDemo = signal(false);
   readonly categories = [
     {
       title: 'Componentes',
       icon: 'widgets',
       description: 'Controles y elementos básicos de una interfaz.',
+      link: '/catalogo/componentes',
     },
     {
       title: 'Organismos',
       icon: 'dashboard_customize',
       description: 'Componentes que trabajan juntos para resolver una tarea.',
+      link: '/catalogo/organismos',
     },
     {
       title: 'Plantillas',
       icon: 'web',
       description: 'Estructuras reutilizables para organizar pantallas.',
+      link: '',
     },
     {
       title: 'Patrones',
       icon: 'account_tree',
       description: 'Soluciones para decisiones de diseño recurrentes.',
+      link: '/catalogo/patrones',
     },
   ];
   readonly examples = [
@@ -121,9 +85,7 @@ export class GalleryHome {
       title: 'Búsqueda con resultado',
       icon: 'manage_search',
       description: 'Patrón · Consulta y coincidencias',
-      link: '/buscar/botones',
+      link: '/buscar',
     },
   ];
-
-  readonly itemUrl = galleryItemUrl;
 }

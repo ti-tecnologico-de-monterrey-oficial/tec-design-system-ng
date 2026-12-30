@@ -80,11 +80,13 @@
                     [size]="3"
                   />
                   <div bmbVerticalLayoutItem>
-                    @if (category.title === 'Patrones') {
+                    @if (category.link) {
                       <bmb-text-link
-                        textLink="Ver patrones."
+                        [textLink]="
+                          'Ver ' + category.title.toLocaleLowerCase('es') + '.'
+                        "
                         textLinkStyle="underlined"
-                        link="/catalogo/patrones"
+                        [link]="category.link"
                         target="_self"
                       />
                     } @else {
@@ -148,51 +150,4 @@
       </div>
     </div>
   </section>
-
-  @if (showCatalog()) {
-    <section bmbVerticalLayoutItem aria-live="polite">
-      <div bmbVerticalLayout gapSize="m">
-        <bmb-title
-          bmbVerticalLayoutItem
-          [componentTitle]="
-            query() ? 'Resultados para: ' + query() : 'Catálogo: ' + category()
-          "
-          titleSize="6"
-        />
-        @if (results().length) {
-          <div bmbVerticalLayoutItem>
-            <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
-              @for (item of results(); track item.slug) {
-                <div bmbLayoutItem [colSm]="4" [colLg]="6" [colXl]="4">
-                  <bmb-container-button
-                    [componentTitle]="item.title"
-                    [subtitle]="item.description"
-                    [iconLeft]="item.icon"
-                    iconRight="chevron_right"
-                    [link]="itemUrl(item)"
-                    target="_self"
-                  />
-                </div>
-              }
-            </div>
-          </div>
-        } @else {
-          <bmb-simple-text
-            bmbVerticalLayoutItem
-            [text]="
-              category() === 'componentes' || category() === 'plantillas'
-                ? 'Próximamente: esta categoría todavía no está disponible.'
-                : 'No se encontraron recursos. Prueba con otra búsqueda.'
-            "
-          />
-        }
-        <bmb-text-link
-          bmbVerticalLayoutItem
-          textLink="Volver al inicio"
-          link="/"
-          target="_self"
-        />
-      </div>
-    </section>
-  }
 </div>

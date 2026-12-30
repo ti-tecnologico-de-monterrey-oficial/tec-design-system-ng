@@ -1,0 +1,104 @@
+<div bmbVerticalLayout gapSize="l">
+  <bmb-card bmbVerticalLayoutItem margin="none">
+    <bmb-card-content padding="m">
+      <div bmbVerticalLayout gapSize="s">
+        <bmb-tag bmbVerticalLayoutItem text="Búsqueda global" />
+        <h1 bmbVerticalLayoutItem class="font-bold-6">
+          Resultados de búsqueda
+        </h1>
+        <bmb-simple-text
+          bmbVerticalLayoutItem
+          [size]="3"
+          [text]="summary()"
+          role="status"
+        />
+      </div>
+    </bmb-card-content>
+  </bmb-card>
+  <bmb-divider bmbVerticalLayoutItem [removeMargin]="true" />
+
+  <section bmbVerticalLayoutItem aria-label="Coincidencias del catálogo">
+    <div bmbVerticalLayout gapSize="m" role="list">
+      @for (item of results(); track item.id) {
+        <div
+          bmbVerticalLayoutItem
+          role="listitem"
+          [attr.aria-label]="item.label"
+        >
+          <div bmbLayout margin="none" gapSize="m" alignItems="center">
+            <div bmbLayoutItem [colSm]="4" [colLg]="8">
+              <div
+                bmbLayout
+                margin="none"
+                gapSize="m"
+                alignItems="center"
+                [avoidRowWrap]="true"
+              >
+                <bmb-box-icon
+                  [iconName]="item.icon"
+                  [iconImageAlt]="item.title"
+                  boxColor="black-primary"
+                  boxShape="square"
+                  boxSize="regular"
+                />
+                <div bmbLayoutItem [isDynamicItem]="true" [colGrow]="1">
+                  <div bmbVerticalLayout gapSize="s">
+                    <bmb-simple-text
+                      bmbVerticalLayoutItem
+                      [text]="item.description"
+                      [size]="3"
+                    />
+                    <div bmbVerticalLayoutItem>
+                      <bmb-text-link
+                        textLink="Ver componente."
+                        textLinkStyle="underlined"
+                        [link]="item.link"
+                        [testId]="'search-result-' + item.id"
+                        [target]="
+                          item.link.startsWith('https://') ? '_blank' : '_self'
+                        "
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div bmbLayoutItem [colSm]="4" [colLg]="4">
+              <div bmbLayout margin="none" justify="end">
+                <bmb-tag [text]="item.label" />
+              </div>
+            </div>
+          </div>
+        </div>
+        @if (!$last) {
+          <bmb-divider
+            bmbVerticalLayoutItem
+            type="dashed"
+            [removeMargin]="true"
+          />
+        }
+      } @empty {
+        <bmb-simple-text
+          bmbVerticalLayoutItem
+          [text]="
+            category() === 'plantillas'
+              ? 'Próximamente: esta categoría todavía no está disponible.'
+              : 'No se encontraron recursos. Prueba con otra búsqueda.'
+          "
+        />
+      }
+    </div>
+  </section>
+
+  <bmb-simple-text
+    bmbVerticalLayoutItem
+    text="La búsqueda incluye los ejemplos publicados de la biblioteca."
+    [size]="3"
+  />
+  <bmb-text-link
+    bmbVerticalLayoutItem
+    textLink="Volver al inicio"
+    link="/"
+    target="_self"
+  />
+</div>
