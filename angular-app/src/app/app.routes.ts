@@ -2,6 +2,12 @@ import type { Route } from '@angular/router';
 
 export const appRoutes: Route[] = [
   {
+    path: 'pages/image',
+    title: 'BmbImage | Bamboo',
+    loadComponent: () =>
+      import('./pages/image-page/image-page').then((m) => m.ImagePage),
+  },
+  {
     path: 'template/pdf-js',
     title: 'Document preview',
     loadComponent: () =>
