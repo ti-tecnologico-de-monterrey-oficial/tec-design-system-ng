@@ -1,6 +1,45 @@
-@if (isAccordionIndex()) {
-  <div bmbVerticalLayout gapSize="l">
-    <h1 bmbVerticalLayoutItem class="font-regular-5">{{ pageTitle() }}</h1>
+<div bmbVerticalLayout gapSize="l">
+  @if (!isAccordionIndex() || category() === 'patrones') {
+    <bmb-card bmbVerticalLayoutItem margin="none">
+      <bmb-card-content padding="m">
+        <div bmbVerticalLayout gapSize="s">
+          <bmb-tag
+            bmbVerticalLayoutItem
+            [text]="
+              category() === 'patrones'
+                ? 'Bamboo Lab'
+                : category()
+                  ? 'Índice del catálogo'
+                  : 'Búsqueda global'
+            "
+          />
+          <h1 bmbVerticalLayoutItem class="font-bold-6">
+            {{
+              category() === 'patrones'
+                ? 'Detalle del componente: Tablas'
+                : pageTitle()
+            }}
+          </h1>
+          <bmb-simple-text
+            bmbVerticalLayoutItem
+            [size]="3"
+            [text]="
+              category() === 'patrones'
+                ? 'Ejemplos de alineación de contenido y acciones secundarias en tablas.'
+                : summary()
+            "
+            [attr.role]="category() === 'patrones' ? null : 'status'"
+          />
+        </div>
+      </bmb-card-content>
+    </bmb-card>
+  }
+  @if (isAccordionIndex()) {
+    @if (category() === 'patrones') {
+      <h2 bmbVerticalLayoutItem class="font-regular-5">{{ pageTitle() }}</h2>
+    } @else {
+      <h1 bmbVerticalLayoutItem class="font-regular-5">{{ pageTitle() }}</h1>
+    }
     <section
       bmbVerticalLayoutItem
       [attr.aria-label]="'Recursos de ' + categoryInfo()?.title"
@@ -48,28 +87,15 @@
         }
       </div>
     </section>
-  </div>
-} @else {
-  <div bmbVerticalLayout gapSize="l">
-    <bmb-card bmbVerticalLayoutItem margin="none">
-      <bmb-card-content padding="m">
-        <div bmbVerticalLayout gapSize="s">
-          <bmb-tag
-            bmbVerticalLayoutItem
-            [text]="category() ? 'Índice del catálogo' : 'Búsqueda global'"
-          />
-          <h1 bmbVerticalLayoutItem class="font-bold-6">
-            {{ pageTitle() }}
-          </h1>
-          <bmb-simple-text
-            bmbVerticalLayoutItem
-            [size]="3"
-            [text]="summary()"
-            role="status"
-          />
-        </div>
-      </bmb-card-content>
-    </bmb-card>
+    @if (category() === 'patrones') {
+      <bmb-text-link
+        bmbVerticalLayoutItem
+        textLink="Volver al inicio"
+        link="/"
+        target="_self"
+      />
+    }
+  } @else {
     <bmb-divider bmbVerticalLayoutItem [removeMargin]="true" />
 
     <section
@@ -117,7 +143,7 @@
                               ? 'Ver componente.'
                               : 'Ver ejemplo.'
                           "
-                          textLinkStyle="underlined"
+                          icon=""
                           [link]="item.link"
                           [testId]="'search-result-' + item.id"
                           [target]="
@@ -168,5 +194,5 @@
       link="/"
       target="_self"
     />
-  </div>
-}
+  }
+</div>

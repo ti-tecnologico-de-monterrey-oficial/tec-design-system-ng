@@ -1,64 +1,31 @@
 <div bmbVerticalLayout gapSize="l">
   <bmb-card bmbVerticalLayoutItem margin="none">
     <bmb-card-content padding="m">
-      <div bmbLayout margin="none" gapSize="l" alignItems="center">
-        <div bmbLayoutItem [colSm]="4" [colLg]="9">
-          <div bmbVerticalLayout gapSize="s">
-            <bmb-tag bmbVerticalLayoutItem text="Bamboo Design System" />
-            <h1 bmbVerticalLayoutItem class="font-bold-6">
-              Laboratorio Bamboo
-            </h1>
-            <bmb-simple-text
-              bmbVerticalLayoutItem
-              [size]="3"
-              text="Aprende con ejemplos: explora los recursos de Bamboo, prueba su contenido y consulta cómo reutilizarlos."
-            />
-          </div>
-        </div>
-        <div bmbLayoutItem [colSm]="4" [colLg]="3">
-          <div bmbVerticalLayout gapSize="s">
-            <bmb-simple-header
-              bmbVerticalLayoutItem
-              componentTitle="EJEMPLO DESTACADO"
-              icon="info"
-              (onIconClick)="showButtonDemo.set(true)"
-            />
-            <div bmbVerticalLayoutItem>
-              <button
-                bmbButton
-                type="button"
-                appearance="primary"
-                size="small"
-                (click)="showButtonDemo.set(true)"
-              >
-                Guardar cambios
-              </button>
-            </div>
-          </div>
-        </div>
+      <div bmbVerticalLayout gapSize="s">
+        <bmb-tag bmbVerticalLayoutItem text="Bamboo Design System" />
+        <h1 bmbVerticalLayoutItem class="font-bold-6">Laboratorio Bamboo</h1>
+        <bmb-simple-text
+          bmbVerticalLayoutItem
+          [size]="3"
+          text="Aprende con ejemplos: explora los recursos de Bamboo, prueba su contenido y consulta cómo reutilizarlos."
+        />
       </div>
     </bmb-card-content>
   </bmb-card>
 
-  @if (showButtonDemo()) {
-    <bmb-toast
-      bmbVerticalLayoutItem
-      role="status"
-      componentTitle="Ejemplo de Button"
-      description="Este botón demuestra la acción principal de Bamboo. No guarda información."
-      [isClosable]="true"
-      (onClose)="showButtonDemo.set(false)"
-    />
-  }
-
-  <section bmbVerticalLayoutItem>
+  <section bmbVerticalLayoutItem aria-labelledby="gallery-categories-title">
     <div bmbVerticalLayout gapSize="m">
-      <bmb-title
+      <h2
         bmbVerticalLayoutItem
-        componentTitle="Explora el catálogo por categoría"
-        subtitle="Cuatro tipos de recursos, desde piezas individuales hasta flujos completos."
-        titleSize="6"
-        subtitleSize="3"
+        class="font-bold-6"
+        id="gallery-categories-title"
+      >
+        Explora el catálogo por categoría
+      </h2>
+      <bmb-simple-text
+        bmbVerticalLayoutItem
+        text="Cuatro tipos de recursos, desde piezas individuales hasta flujos completos."
+        [size]="3"
       />
       <div bmbVerticalLayoutItem>
         <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
@@ -66,31 +33,43 @@
             <bmb-card bmbLayoutItem [colSm]="4" [colLg]="3" margin="none">
               <bmb-card-content padding="m">
                 <div bmbVerticalLayout gapSize="s">
-                  <bmb-title-content
-                    bmbVerticalLayoutItem
-                    [componentTitle]="category.title"
-                    [icon]="category.icon"
-                    titleSize="5"
-                    titleFontWeight="700"
-                    [transparentBgC]="true"
-                  />
+                  <div bmbVerticalLayoutItem>
+                    <div
+                      bmbLayout
+                      margin="none"
+                      gapSize="s"
+                      alignItems="center"
+                      [avoidRowWrap]="true"
+                    >
+                      <bmb-box-icon
+                        [iconName]="category.icon"
+                        boxColor="blue-primary"
+                        boxSize="small"
+                        aria-hidden="true"
+                      />
+                      <h3 class="font-bold-5">{{ category.title }}</h3>
+                    </div>
+                  </div>
                   <bmb-simple-text
                     bmbVerticalLayoutItem
                     [text]="category.description"
                     [size]="3"
                   />
                   <div bmbVerticalLayoutItem>
-                    @if (category.link) {
+                    @if (
+                      category.id === 'componentes' ||
+                      category.id === 'plantillas'
+                    ) {
+                      <bmb-tag text="Próximamente" />
+                    } @else {
                       <bmb-text-link
                         [textLink]="
                           'Ver ' + category.title.toLocaleLowerCase('es') + '.'
                         "
-                        textLinkStyle="underlined"
+                        icon=""
                         [link]="category.link"
                         target="_self"
                       />
-                    } @else {
-                      <bmb-tag text="Próximamente" />
                     }
                   </div>
                 </div>
@@ -102,14 +81,15 @@
     </div>
   </section>
 
-  <section bmbVerticalLayoutItem>
+  <section bmbVerticalLayoutItem aria-labelledby="gallery-examples-title">
     <div bmbVerticalLayout gapSize="m">
-      <bmb-title
+      <h2 bmbVerticalLayoutItem class="font-bold-6" id="gallery-examples-title">
+        Ejemplos para empezar
+      </h2>
+      <bmb-simple-text
         bmbVerticalLayoutItem
-        componentTitle="Ejemplos para empezar"
-        subtitle="Abre un ejemplo para ver en qué contexto se usa."
-        titleSize="6"
-        subtitleSize="3"
+        text="Abre un ejemplo para ver en qué contexto se usa."
+        [size]="3"
       />
       <div bmbVerticalLayoutItem>
         <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
@@ -118,24 +98,30 @@
               <bmb-card-content padding="m">
                 <div bmbVerticalLayout gapSize="s">
                   <div bmbVerticalLayoutItem>
-                    @if (example.link) {
-                      <bmb-text-link
-                        [textLink]="example.title"
-                        [icon]="example.icon"
-                        iconPosition="left"
-                        [link]="example.link"
-                        target="_self"
+                    <div
+                      bmbLayout
+                      margin="none"
+                      gapSize="s"
+                      alignItems="center"
+                      [avoidRowWrap]="true"
+                    >
+                      <bmb-box-icon
+                        [iconName]="example.icon"
+                        boxColor="blue-primary"
+                        boxSize="small"
+                        aria-hidden="true"
                       />
-                    } @else {
-                      <bmb-title-content
-                        [componentTitle]="example.title"
-                        [icon]="example.icon"
-                        [iconSize]="20"
-                        titleSize="5"
-                        titleFontWeight="700"
-                        [transparentBgC]="true"
-                      />
-                    }
+                      @if (example.link) {
+                        <bmb-text-link
+                          [textLink]="example.title"
+                          icon=""
+                          [link]="example.link"
+                          target="_self"
+                        />
+                      } @else {
+                        <h3 class="font-bold-5">{{ example.title }}</h3>
+                      }
+                    </div>
                   </div>
                   <bmb-simple-text
                     bmbVerticalLayoutItem

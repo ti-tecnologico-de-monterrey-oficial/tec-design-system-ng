@@ -13,9 +13,7 @@ test('laboratorio: keeps the home and search results on separate pages', async (
     page.getByRole('heading', { name: 'Resultados de búsqueda', exact: true }),
   ).toHaveCount(0);
 
-  await page
-    .getByRole('link', { name: 'Búsqueda con resultado', exact: true })
-    .click();
+  await page.getByRole('link', { name: 'Consulta', exact: true }).click();
   await expect(page).toHaveURL(/\/buscar$/);
   await expect(page).toHaveTitle('Resultados de búsqueda | Laboratorio Bamboo');
   await expect(
@@ -29,6 +27,82 @@ test('laboratorio: keeps the home and search results on separate pages', async (
   await expect(
     page.getByRole('heading', { name: 'Laboratorio Bamboo', exact: true }),
   ).toBeVisible();
+});
+
+test('laboratorio: shows pending home categories and an accessible Consulta link', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(main.getByText('Próximamente', { exact: true })).toHaveCount(2);
+  await expect(
+    main.getByRole('link', { name: 'Ver componentes.' }),
+  ).toHaveCount(0);
+  await expect(main.getByRole('link', { name: 'Ver plantillas.' })).toHaveCount(
+    0,
+  );
+  await expect(
+    main.getByRole('link', { name: 'Ver organismos.' }),
+  ).toBeVisible();
+  await expect(main.getByRole('link', { name: 'Ver patrones.' })).toBeVisible();
+  await expect(
+    main.getByRole('button', { name: 'Guardar cambios' }),
+  ).toHaveCount(0);
+  for (const name of ['Observa', 'Compara', 'Practica']) {
+    await expect(
+      main.getByRole('heading', { name, level: 3, exact: true }),
+    ).toBeVisible();
+  }
+  const search = page.getByRole('textbox', {
+    name: 'Buscar recursos',
+    exact: true,
+  });
+  await expect(search).toBeVisible();
+  const searchLabel = await page
+    .locator('label[for="laboratory-search"]')
+    .boundingBox();
+  if (!searchLabel) throw new Error('The accessible search label is missing');
+  expect(searchLabel.width).toBeLessThanOrEqual(1);
+  expect(searchLabel.height).toBeLessThanOrEqual(1);
+  await expect(
+    page.getByRole('banner').getByText('Bamboo Lab', { exact: true }),
+  ).toBeVisible();
+  const consulta = main.getByRole('link', { name: 'Consulta', exact: true });
+  await consulta.focus();
+  await consulta.press('Enter');
+  await expect(page).toHaveURL(/\/buscar$/);
+});
+
+test('laboratorio: keeps the updated screens accessible and within the mobile viewport', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const screen of [
+    { url: '/', title: 'Laboratorio Bamboo' },
+    { url: '/buscar', title: 'Resultados de búsqueda' },
+    { url: '/catalogo/patrones', title: 'Detalle del componente: Tablas' },
+    {
+      url: '/patrones/alineacion-contenido-tablas',
+      title: 'Alineación de contenido de tablas',
+    },
+  ]) {
+    await page.goto(screen.url);
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(
+      main.getByRole('heading', { name: screen.title, level: 1, exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('textbox', { name: 'Buscar recursos', exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('checkbox', { name: 'Tema oscuro', exact: true }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(390);
+  }
 });
 
 test('laboratorio: serves the five Button search results from Figma', async ({
@@ -120,7 +194,7 @@ test('laboratorio: reuses component demos and category navigation', async ({
   await navigation.hover();
   await navigation.getByRole('link', { name: 'Patrones', exact: true }).click();
   await expect(
-    page.getByRole('heading', { name: 'Índice de patrones', level: 1 }),
+    page.getByRole('heading', { name: 'Índice de patrones', level: 2 }),
   ).toBeVisible();
 });
 
@@ -150,7 +224,7 @@ test('laboratorio: renders the Figma index for each sidebar category', async ({
     await expect(
       page.getByRole('heading', {
         name: pageTitle,
-        level: 1,
+        level: category.slug === 'patrones' ? 2 : 1,
         exact: true,
       }),
     ).toBeVisible();
@@ -206,7 +280,11 @@ test('laboratorio: renders the Figma index for each sidebar category', async ({
   ).toBeVisible();
   await page.goto('/');
   await page
-    .getByRole('link', { name: 'Ver plantillas.', exact: true })
+    .getByRole('button', { name: 'chevron_right', exact: true })
+    .click();
+  await navigation.hover();
+  await navigation
+    .getByRole('link', { name: 'Plantillas', exact: true })
     .click();
   await expect(page).toHaveURL(/\/catalogo\/plantillas$/);
 });
@@ -314,6 +392,20 @@ test('laboratorio: opens the table pattern from the native accordion index', asy
   page,
 }) => {
   await page.goto('/catalogo/patrones');
+  await expect(
+    page.getByRole('heading', {
+      name: 'Detalle del componente: Tablas',
+      level: 1,
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: 'Índice de patrones',
+      level: 2,
+      exact: true,
+    }),
+  ).toBeVisible();
   const tables = page.getByRole('button', { name: 'Tablas', exact: true });
   const alignment = page.getByRole('link', {
     name: 'Ejemplo · Alineación de contenido de tablas',
@@ -351,7 +443,51 @@ test('laboratorio: opens the table pattern from the native accordion index', asy
 test('laboratorio: edits table amounts without losing identifiers, alignment or selection', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 1148 });
   await page.goto('/patrones/alineacion-contenido-tablas');
+  const previewCard = page
+    .getByRole('main')
+    .locator('bmb-card')
+    .filter({
+      has: page.getByRole('heading', {
+        name: 'Vista previa',
+        level: 2,
+        exact: true,
+      }),
+    });
+  const editorCard = page
+    .getByRole('main')
+    .locator('bmb-card')
+    .filter({
+      has: page.getByRole('heading', {
+        name: 'Editar contenido',
+        level: 2,
+        exact: true,
+      }),
+    });
+  const guideCard = page
+    .getByRole('main')
+    .locator('bmb-card')
+    .filter({
+      has: page.getByRole('heading', {
+        name: 'Cuándo usarlo',
+        level: 2,
+        exact: true,
+      }),
+    });
+  const [previewBox, editorBox, guideBox] = await Promise.all([
+    previewCard.boundingBox(),
+    editorCard.boundingBox(),
+    guideCard.boundingBox(),
+  ]);
+  if (!previewBox || !editorBox || !guideBox)
+    throw new Error('The table pattern layout is missing');
+  expect(Math.abs(previewBox.y - editorBox.y)).toBeLessThanOrEqual(1);
+  expect(editorBox.x).toBeGreaterThanOrEqual(previewBox.x + previewBox.width);
+  expect(guideBox.y).toBeGreaterThanOrEqual(
+    Math.max(previewBox.y + previewBox.height, editorBox.y + editorBox.height),
+  );
+  expect(guideBox.width).toBeGreaterThan(previewBox.width + editorBox.width);
   const preview = page.getByRole('region', {
     name: 'Vista previa',
     exact: true,
@@ -397,7 +533,7 @@ test('laboratorio: edits table amounts without losing identifiers, alignment or 
   await amount.fill('2,500.75');
   await page
     .getByRole('button', { name: 'Aplicar cambios', exact: true })
-    .click();
+    .press('Enter');
   await expect(firstRow.getByRole('cell').nth(4)).toHaveText('$2,500.75');
   await expect(selection).toBeChecked();
   for (const invalid of ['-12.50', '1.999', '12,34.50', '']) {
@@ -433,6 +569,19 @@ test('laboratorio: edits table amounts without losing identifiers, alignment or 
   expect(source).toContain('BmbTablesComponent');
   expect(source).toContain('@ti-tecnologico-de-monterrey-oficial/ds-ng');
   await page.setViewportSize({ width: 390, height: 844 });
+  const [mobilePreview, mobileEditor, mobileGuide] = await Promise.all([
+    previewCard.boundingBox(),
+    editorCard.boundingBox(),
+    guideCard.boundingBox(),
+  ]);
+  if (!mobilePreview || !mobileEditor || !mobileGuide)
+    throw new Error('The mobile table layout is missing');
+  expect(mobileEditor.y).toBeGreaterThanOrEqual(
+    mobilePreview.y + mobilePreview.height,
+  );
+  expect(mobileGuide.y).toBeGreaterThanOrEqual(
+    mobileEditor.y + mobileEditor.height,
+  );
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);

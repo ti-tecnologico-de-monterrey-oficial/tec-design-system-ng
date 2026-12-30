@@ -59,7 +59,7 @@
                 @if (item.referenceUrl; as referenceUrl) {
                   <bmb-text-link
                     textLink="Ver documentación oficial"
-                    textLinkStyle="underlined"
+                    icon=""
                     [link]="referenceUrl"
                     target="_blank"
                   />
@@ -79,60 +79,34 @@
         </bmb-card-content>
       </bmb-card>
 
-      <bmb-card bmbVerticalLayoutItem margin="none">
-        <bmb-card-content padding="m">
-          <div bmbVerticalLayout gapSize="s">
-            <h2
-              bmbVerticalLayoutItem
-              class="font-regular-5"
-              id="material-preview-title"
-            >
-              Vista previa
-            </h2>
-            <div
-              bmbVerticalLayoutItem
-              role="region"
-              aria-labelledby="material-preview-title"
-            >
-              <bmb-table
-                [columns]="materialColumns()"
-                [data]="materials()"
-                [config]="tableConfig"
-                [wrap]="false"
-              />
-            </div>
-          </div>
-        </bmb-card-content>
-      </bmb-card>
-
       <div bmbVerticalLayoutItem>
         <div bmbLayout margin="none" gapSize="m" alignItems="stretch">
-          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="8" margin="none">
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="7" margin="none">
             <bmb-card-content padding="m">
               <div bmbVerticalLayout gapSize="s">
-                <h2 bmbVerticalLayoutItem class="font-regular-5">
-                  Cuándo usarlo
+                <h2
+                  bmbVerticalLayoutItem
+                  class="font-regular-5"
+                  id="material-preview-title"
+                >
+                  Vista previa
                 </h2>
-                <bmb-simple-text
+                <div
                   bmbVerticalLayoutItem
-                  text="Texto, identificadores y fechas a la izquierda; cantidades y montos a la derecha. Centra los controles gráficos y coloca las acciones al final."
-                  [size]="3"
-                />
-                <bmb-simple-text
-                  bmbVerticalLayoutItem
-                  text="Conserva estas reglas al ordenar, filtrar o desplazar la tabla, también en móvil."
-                  [size]="3"
-                />
-                <bmb-simple-text
-                  bmbVerticalLayoutItem
-                  text="EN MÓVIL · Conserva las alineaciones aunque la tabla tenga desplazamiento horizontal."
-                  [size]="3"
-                  weight="bold"
-                />
+                  role="region"
+                  aria-labelledby="material-preview-title"
+                >
+                  <bmb-table
+                    [columns]="materialColumns()"
+                    [data]="materials()"
+                    [config]="tableConfig"
+                    [wrap]="false"
+                  />
+                </div>
               </div>
             </bmb-card-content>
           </bmb-card>
-          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="4" margin="none">
+          <bmb-card bmbLayoutItem [colSm]="4" [colLg]="5" margin="none">
             <bmb-card-content padding="m">
               <div bmbVerticalLayout gapSize="s">
                 <h2 bmbVerticalLayoutItem class="font-regular-5">
@@ -180,6 +154,30 @@
           </bmb-card>
         </div>
       </div>
+
+      <bmb-card bmbVerticalLayoutItem margin="none">
+        <bmb-card-content padding="m">
+          <div bmbVerticalLayout gapSize="s">
+            <h2 bmbVerticalLayoutItem class="font-regular-5">Cuándo usarlo</h2>
+            <bmb-simple-text
+              bmbVerticalLayoutItem
+              text="Texto, identificadores y fechas a la izquierda; cantidades y montos a la derecha. Centra los controles gráficos y coloca las acciones al final."
+              [size]="3"
+            />
+            <bmb-simple-text
+              bmbVerticalLayoutItem
+              text="Conserva estas reglas al ordenar, filtrar o desplazar la tabla, también en móvil."
+              [size]="3"
+            />
+            <bmb-simple-text
+              bmbVerticalLayoutItem
+              text="EN MÓVIL · Conserva las alineaciones aunque la tabla tenga desplazamiento horizontal."
+              [size]="3"
+              weight="bold"
+            />
+          </div>
+        </bmb-card-content>
+      </bmb-card>
 
       <div bmbVerticalLayoutItem>
         <div bmbLayout margin="none" gapSize="m" alignItems="stretch">

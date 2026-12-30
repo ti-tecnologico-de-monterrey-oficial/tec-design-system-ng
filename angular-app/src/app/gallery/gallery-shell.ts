@@ -14,7 +14,7 @@ import {
   BmbLayoutItemDirective,
   BmbSearchInputComponent,
   BmbSidebarComponent,
-  BmbSimpleHeaderComponent,
+  BmbSimpleTextComponent,
   BmbSwitchComponent,
   BmbVerticalLayoutDirective,
   BmbVerticalLayoutItemDirective,
@@ -35,7 +35,7 @@ import { laboratoryNavigation } from './gallery-navigation';
     BmbLayoutDirective,
     BmbLayoutItemDirective,
     BmbSearchInputComponent,
-    BmbSimpleHeaderComponent,
+    BmbSimpleTextComponent,
     BmbSwitchComponent,
     BmbVerticalLayoutDirective,
     BmbVerticalLayoutItemDirective,
@@ -63,9 +63,5 @@ export class GalleryShell {
 
   setDarkTheme(isDark: boolean): void {
     this.themeService.setThemeAndSaveInLocal(isDark ? 'dark' : 'light');
-  }
-
-  goHome(): void {
-    void this.router.navigate(['/']);
   }
 }

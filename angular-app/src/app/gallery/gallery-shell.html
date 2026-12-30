@@ -2,16 +2,12 @@
   <bmb-card type="transparent" margin="none" borderRadius="l">
     <bmb-card-content padding="l">
       <div bmbVerticalLayout gapSize="m" layoutHeight="calc(100dvh - 82px)">
-        <header bmbVerticalLayoutItem>
+        <header bmbVerticalLayoutItem role="banner">
           <bmb-card margin="none">
             <bmb-card-content padding="m">
               <div bmbLayout margin="none" gapSize="m" alignItems="center">
                 <div bmbLayoutItem [colSm]="4" [colLg]="4">
-                  <bmb-simple-header
-                    componentTitle="Bamboo Lab"
-                    icon="home"
-                    (onIconClick)="goHome()"
-                  />
+                  <bmb-simple-text text="Bamboo Lab" [size]="5" />
                 </div>
                 <div bmbLayoutItem [colSm]="4" [colLg]="8">
                   <div bmbLayout margin="none" gapSize="m" alignItems="center">
@@ -23,7 +19,9 @@
                         alignItems="center"
                       >
                         <div bmbLayoutItem [colSm]="3" [colLg]="9">
-                          <label for="laboratory-search" class="font-regular-3"
+                          <label
+                            for="laboratory-search"
+                            class="cdk-visually-hidden"
                             >Buscar recursos</label
                           >
                           <bmb-search-input

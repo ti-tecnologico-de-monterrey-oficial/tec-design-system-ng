@@ -1,17 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
-  BmbButtonDirective,
+  BmbBoxIconComponent,
   BmbCardComponent,
   BmbCardContentComponent,
   BmbLayoutDirective,
   BmbLayoutItemDirective,
-  BmbSimpleHeaderComponent,
   BmbSimpleTextComponent,
   BmbTagComponent,
   BmbTextLinkComponent,
-  BmbTitleComponent,
-  BmbTitleContentComponent,
-  BmbToastComponent,
   BmbVerticalLayoutDirective,
   BmbVerticalLayoutItemDirective,
 } from 'ui-angular';
@@ -20,18 +16,14 @@ import { GALLERY_CATEGORIES } from '../../gallery-catalog';
 @Component({
   selector: 'app-gallery-home',
   imports: [
-    BmbButtonDirective,
+    BmbBoxIconComponent,
     BmbCardComponent,
     BmbCardContentComponent,
     BmbLayoutDirective,
     BmbLayoutItemDirective,
-    BmbSimpleHeaderComponent,
     BmbSimpleTextComponent,
     BmbTagComponent,
     BmbTextLinkComponent,
-    BmbTitleComponent,
-    BmbTitleContentComponent,
-    BmbToastComponent,
     BmbVerticalLayoutDirective,
     BmbVerticalLayoutItemDirective,
   ],
@@ -39,7 +31,6 @@ import { GALLERY_CATEGORIES } from '../../gallery-catalog';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryHome {
-  readonly showButtonDemo = signal(false);
   readonly categories = GALLERY_CATEGORIES;
   readonly examples = [
     {
@@ -58,9 +49,9 @@ export class GalleryHome {
       description: 'Responde una pregunta y lleva la regla a tu próxima tabla.',
     },
     {
-      title: 'Búsqueda con resultado',
+      title: 'Consulta',
       icon: 'manage_search',
-      description: 'Patrón · Consulta y coincidencias',
+      description: 'Realiza búsquedas',
       link: '/buscar',
     },
   ];
