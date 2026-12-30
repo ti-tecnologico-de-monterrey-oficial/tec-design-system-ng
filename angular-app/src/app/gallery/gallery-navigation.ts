@@ -24,3 +24,28 @@ export const galleryNavigation: SidebarElement[][] = [
   ],
   [{ id: 4, icon: 'dashboard', title: 'Dashboard', link: '/dashboard' }],
 ];
+
+export const laboratoryNavigation: SidebarElement[][] = [
+  [
+    { id: 1, icon: 'home', title: 'Inicio', link: '/' },
+    {
+      id: 2,
+      icon: 'widgets',
+      title: 'Componentes',
+      link: '/catalogo/componentes',
+    },
+    {
+      id: 3,
+      icon: 'dashboard_customize',
+      title: 'Organismos',
+      link: '/catalogo/organismos',
+    },
+    { id: 4, icon: 'web', title: 'Plantillas', link: '/catalogo/plantillas' },
+    {
+      id: 5,
+      icon: 'account_tree',
+      title: 'Patrones',
+      link: '/catalogo/patrones',
+    },
+  ],
+];

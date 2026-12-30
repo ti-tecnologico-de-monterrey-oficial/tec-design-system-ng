@@ -53,6 +53,12 @@ Puedes ver todos los componentes aqui: [Bamboo](https://develop--65c3b4d1f966b98
 
 ## Recursos
 
+### Laboratorio Bamboo en Angular
+
+La pantalla inicial de `angular-app` implementa el [diseño del laboratorio](https://www.figma.com/design/P5lj8olttOndgYGfH9gHYg/Laboratorio-PPRD?node-id=119-11050) usando componentes y directivas de `ui-angular`, sin componentes ni estilos personalizados. Ejecuta `npm run dev:angular` y abre el inicio de la aplicación.
+
+La búsqueda consulta los recursos existentes, las categorías se abren desde la navegación y el switch conserva la preferencia de tema. El botón destacado es una demostración: no persiste datos. La sidebar conserva su comportamiento nativo de expansión con hover o foco; no se fuerza la apertura permanente del diseño. Las rutas de ejemplos, dashboard y reserva de salas se mantienen.
+
 Maximiza la influencia de tus proyectos al ajustarlos ágil y eficientemente a las necesidades de todas las personas.
 
 Exploraremos minuciosamente cada componente, utilizando ejemplos concretos del diseño de productos para aplicación y web. El propósito es brindarte una guía visual detallada que te permita iniciar con éxito la creación de tus propios desarrollos.
